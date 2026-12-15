@@ -357,10 +357,7 @@ include 'header.php';
     </div>
 </div>
 
-<section id="our-work" class="py-20 md:py-24 bg-[#FFFBF5] text-gray-900 relative overflow-hidden border-t border-gray-200">
-    <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none"></div>
-    <div class="absolute top-1/2 -left-20 w-96 h-96 bg-orange-500/10 rounded-full blur-[140px] pointer-events-none"></div>
-    <div class="absolute bottom-0 right-0 w-96 h-96 bg-yellow-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+<section id="our-work" class="py-20 md:py-24 bg-[#fdfcfb] text-gray-900 relative overflow-hidden border-t border-gray-200">
 
     <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-6 relative z-10">
         
@@ -692,11 +689,16 @@ include 'header.php';
                     <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">The Design Difference</span>
                     <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
                 </div>
-                <h2 class="font-modernica text-2xl sm:text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-tight mb-4">
-                    Boring old template website <span class="text-gray-400">vs.</span> <span class="text-orange-600">the MIJ Digital touch.</span>
+                <h2 class="font-modernica text-xl sm:text-3xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-tight mb-3">
+                    <span class="relative inline-block text-gray-400 px-1">
+                        <span>Old Template</span>
+                        <span aria-hidden="true" class="pointer-events-none absolute -left-1 -right-1 top-1/2 h-[3px] sm:h-[4px] bg-red-500/90 -rotate-3 rounded-full"></span>
+                    </span>
+                    <span class="text-gray-400 mx-1">vs.</span>
+                    <span class="text-orange-600">MIJ Digital.</span>
                 </h2>
-                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
-                    Beautiful design alone doesn't sell. Every MIJ Digital website is engineered on the proven <strong>A.I.D.A.</strong> framework, guiding each visitor from first impression to confident purchase.
+                <p class="text-gray-600 text-xs sm:text-base leading-relaxed">
+                    Engineered on the proven <strong>A.I.D.A.</strong> framework to turn visitors into customers.
                 </p>
             </div>
 
@@ -1266,8 +1268,8 @@ include 'header.php';
 
             <a href="https://www.facebook.com/profile.php?id=61585014656403" target="_blank" rel="noopener noreferrer"
                class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-[#1877F2] shadow-sm hover:shadow-lg transition-all duration-300">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
-                    <i class="fab fa-facebook-f"></i>
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white border border-gray-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                    <img src="/assets/fb-logo.webp" alt="Facebook" width="44" height="44" loading="lazy" class="w-full h-full object-cover">
                 </div>
                 <div class="min-w-0">
                     <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">Facebook Page</div>
@@ -1299,8 +1301,8 @@ include 'header.php';
 
             <a href="https://share.google/6m5qfy7g6bOgKh0IL" target="_blank" rel="noopener noreferrer"
                class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-orange-600 shadow-sm hover:shadow-lg transition-all duration-300">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
-                    <i class="fab fa-google"></i>
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white border border-gray-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                    <img src="/assets/gbp-logo.webp" alt="Google Business Profile" width="44" height="44" loading="lazy" class="w-full h-full object-cover">
                 </div>
                 <div class="min-w-0">
                     <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">Google Business</div>
@@ -1321,8 +1323,8 @@ include 'header.php';
 
             <a href="https://x.com/systemmij" target="_blank" rel="noopener noreferrer"
                class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-black shadow-sm hover:shadow-lg transition-all duration-300">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gray-900 text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
-                    <i class="fa-brands fa-x-twitter"></i>
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-black border border-gray-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                    <img src="/assets/x-logo.webp" alt="X" width="44" height="44" loading="lazy" class="w-full h-full object-cover">
                 </div>
                 <div class="min-w-0">
                     <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">X</div>
