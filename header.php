@@ -76,15 +76,46 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "ProfessionalService",
+          "@type": ["ProfessionalService", "Organization", "LocalBusiness"],
           "@id": "https://mijdigital.my/#organization",
           "name": "MIJ Digital ENT",
+          "alternateName": "MIJ Digital",
           "url": "https://mijdigital.my",
-          "logo": "https://mijdigital.my/mij-logo.webp",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://mijdigital.my/mij-logo.webp",
+            "width": 200,
+            "height": 100
+          },
           "image": "https://mijdigital.my/hero.webp",
-          "description": "Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia.",
+          "description": "Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia. Percuma 1 tahun domain & cloud hosting.",
+          "founder": {
+            "@type": "Person",
+            "name": "Ikhwan Jamal",
+            "jobTitle": "Founder & Senior Lecturer",
+            "url": "https://people.utm.my/ikhwanjamal"
+          },
+          "email": "info@mijdigital.my",
+          "telephone": "+601155886905",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Johor Bahru",
+            "addressRegion": "Johor",
+            "addressCountry": "MY"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+601155886905",
+            "contactType": "customer service",
+            "email": "info@mijdigital.my",
+            "areaServed": "MY",
+            "availableLanguage": ["Malay", "English"]
+          },
           "priceRange": "RM 999 - RM 5000",
-          "areaServed": "MY",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Malaysia"
+          },
           "knowsAbout": [
             "Web Development",
             "Personal Branding Website",
@@ -99,27 +130,64 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
               {
                 "@type": "Offer",
                 "name": "Personal Branding Website",
+                "description": "Laman web profil profesional termasuk 1 tahun domain, cloud hosting, dan sokongan teknikal.",
+                "url": "https://mijdigital.my/pricing",
                 "price": "999",
                 "priceCurrency": "MYR"
               },
               {
                 "@type": "Offer",
                 "name": "Corporate Branding Website",
+                "description": "Laman web korporat moden untuk PKS dan syarikat di Malaysia dengan SEO & peta lokasi.",
+                "url": "https://mijdigital.my/pricing",
                 "price": "4999",
                 "priceCurrency": "MYR"
               },
               {
                 "@type": "Offer",
                 "name": "Custom Business System",
+                "description": "Sistem pengurusan perniagaan tersuai seperti CRM, POS, tempahan, dan automasi.",
+                "url": "https://mijdigital.my/services#business-system",
                 "priceCurrency": "MYR"
               }
             ]
           },
           "sameAs": [
+            "https://people.utm.my/ikhwanjamal",
             "https://www.instagram.com/ikhwanjamal90?igsh=ejdmb2NvMjh2b2V1",
             "https://www.threads.com/@ikhwanjamal90?invite=0",
             "https://www.strava.com/athletes/186812023",
             "https://tradingsafe.mijdigital.my"
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mijdigital.my/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Utama",
+              "item": "https://mijdigital.my/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Servis",
+              "item": "https://mijdigital.my/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Portfolio",
+              "item": "https://mijdigital.my/portfolio"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Harga",
+              "item": "https://mijdigital.my/pricing"
+            }
           ]
         },
         {

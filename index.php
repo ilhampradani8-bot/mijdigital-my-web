@@ -106,9 +106,9 @@ include 'header.php';
         <div class="mb-6 text-left" data-aos="fade-up">
             <div class="flex items-center gap-2.5 mb-2">
                 <span class="w-8 h-[2px] bg-white inline-block"></span>
-                <span class="text-orange-500 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.testi_badge[lang]"></span>
+                <span class="text-orange-500 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.testi_badge[lang]">Testimoni</span>
             </div>
-            <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight leading-tight max-w-3xl" x-text="text.testi_head[lang]"></h2>
+            <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight leading-tight max-w-3xl" x-text="text.testi_head[lang]">Apa kata mereka tentang website kami.</h2>
         </div>
 
         <div class="swiper testimonialSwiper !pt-0 !pb-10" data-aos="fade-up" data-aos-delay="100">
@@ -338,11 +338,11 @@ include 'header.php';
                 
                 <div class="flex items-center gap-2.5 mb-3">
                     <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.work_badge ? text.work_badge[lang] : 'PORTFOLIO'"></span>
+                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.work_badge ? text.work_badge[lang] : 'PORTFOLIO'">PORTFOLIO</span>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-                    <h2 class="font-modernica text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 uppercase tracking-tight leading-none" x-text="text.work_head[lang]"></h2>
+                    <h2 class="font-modernica text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 uppercase tracking-tight leading-none" x-text="text.work_head[lang]">Karya Terbaik Kami</h2>
                     
                     <a href="/portfolio" aria-label="Lihat Semua Portfolio" class="inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs tracking-[0.15em] uppercase rounded-full border border-white/90 shadow-[6px_6px_14px_#d1d5db,-6px_-6px_14px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-300 group whitespace-nowrap active:scale-95">
                         <span x-text="text.nav_portfolio ? text.nav_portfolio[lang] : 'PORTFOLIO'">Portfolio</span>
@@ -352,7 +352,7 @@ include 'header.php';
                     </a>
                 </div>
 
-                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed max-w-md" x-text="text.work_desc[lang]"></p>
+                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed max-w-md" x-text="text.work_desc[lang]">Kami bukan sekadar bina web. Kami bina Aset yang menjana nilai.</p>
             </div>
 
             <div class="lg:col-span-7" data-aos="fade-left">
@@ -433,8 +433,8 @@ include 'header.php';
     <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
         
         <div class="mb-12" data-aos="fade-down">
-            <span class="text-orange-600 font-bold tracking-widest text-xs uppercase mb-3 block" x-text="text.doubt_badge[lang]"></span>
-            <h2 class="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter" x-text="text.doubt_head[lang]"></h2>
+            <span class="text-orange-600 font-bold tracking-widest text-xs uppercase mb-3 block" x-text="text.doubt_badge[lang]">Kenapa Pilih Kami</span>
+            <h2 class="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter" x-text="text.doubt_head[lang]">KERAGUAN ANDA, TERJAWAB.</h2>
         </div>
 
         <div class="swiper mySwiper">
@@ -449,8 +449,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d1_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d1_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d1_q[lang]">LEGIT KE NI?</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d1_a[lang]">100% legit. Saya cuba buat yang terbaik tunai permintaan anda.</p>
                             </div>
                         </div>
                     </div>
@@ -464,8 +464,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d2_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d2_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d2_q[lang]">"Saya buta IT."</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d2_a[lang]">Tak perlu coding. Kami uruskan domain, hosting, dan design untuk anda.</p>
                             </div>
                         </div>
                     </div>
@@ -479,8 +479,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d3_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d3_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d3_q[lang]">"Boleh bayar ansuran?"</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d3_a[lang]">Ya! Deposit 50% untuk mula, baki 50% hanya selepas siap.</p>
                             </div>
                         </div>
                     </div>
@@ -494,8 +494,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766l6.182-1.854a.75.75 0 00.32-1.258l-3.32-3.32a.75.75 0 00-1.258.32l-1.854 6.182c-.14.468-.382.891-.766 1.208l-3.03 2.496zm0 0l-2.784 2.784a2.25 2.25 0 01-3.182 0l-2.88-2.88a2.25 2.25 0 010-3.182l2.784-2.784m0 0l3.03-2.496c.384-.317.807-.559 1.275-.699l6.182-1.854a.75.75 0 011.002 1.002l-1.854 6.182c-.14.468-.382.891-.766 1.208l-2.496 3.03z" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d4_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d4_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d4_q[lang]">"Kalau website rosak?"</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d4_a[lang]">Tenang. Anda dapat 1 Tahun Maintenance &amp; Support Percuma.</p>
                             </div>
                         </div>
                     </div>
@@ -509,8 +509,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d5_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d5_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d5_q[lang]">"Tiada idea nak tulis apa."</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d5_a[lang]">Bagi poin ringkas. Kami susun ayat copywriting profesional untuk anda.</p>
                             </div>
                         </div>
                     </div>
@@ -524,8 +524,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.24a6 6 0 00-2.091 4.14M6.75 19.5a4.5 4.5 0 01-1.41-3.09M21 3.75h-.008v.008H21V3.75z" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d6_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d6_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d6_q[lang]">"Berapa lama boleh siap?"</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d6_a[lang]">Pantas. Web personal siap 3-7 hari, Korporat dalam 7-14 hari.</p>
                             </div>
                         </div>
                     </div>
@@ -540,8 +540,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d1_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d1_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d1_q[lang]">LEGIT KE NI?</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d1_a[lang]">100% legit. Saya cuba buat yang terbaik tunai permintaan anda.</p>
                             </div>
                         </div>
                     </div>
@@ -555,8 +555,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d2_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d2_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d2_q[lang]">"Saya buta IT."</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d2_a[lang]">Tak perlu coding. Kami uruskan domain, hosting, dan design untuk anda.</p>
                             </div>
                         </div>
                     </div>
@@ -570,8 +570,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d3_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d3_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d3_q[lang]">"Boleh bayar ansuran?"</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d3_a[lang]">Ya! Deposit 50% untuk mula, baki 50% hanya selepas siap.</p>
                             </div>
                         </div>
                     </div>
@@ -585,8 +585,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766l6.182-1.854a.75.75 0 00.32-1.258l-3.32-3.32a.75.75 0 00-1.258.32l-1.854 6.182c-.14.468-.382.891-.766 1.208l-3.03 2.496zm0 0l-2.784 2.784a2.25 2.25 0 01-3.182 0l-2.88-2.88a2.25 2.25 0 010-3.182l2.784-2.784m0 0l3.03-2.496c.384-.317.807-.559 1.275-.699l6.182-1.854a.75.75 0 011.002 1.002l-1.854 6.182c-.14.468-.382.891-.766 1.208l-2.496 3.03z" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d4_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d4_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d4_q[lang]">"Kalau website rosak?"</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d4_a[lang]">Tenang. Anda dapat 1 Tahun Maintenance &amp; Support Percuma.</p>
                             </div>
                         </div>
                     </div>
@@ -600,8 +600,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d5_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d5_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d5_q[lang]">"Tiada idea nak tulis apa."</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d5_a[lang]">Bagi poin ringkas. Kami susun ayat copywriting profesional untuk anda.</p>
                             </div>
                         </div>
                     </div>
@@ -615,8 +615,8 @@ include 'header.php';
                                 <svg class="w-8 h-8 text-orange-500 mb-3 stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.24a6 6 0 00-2.091 4.14M6.75 19.5a4.5 4.5 0 01-1.41-3.09M21 3.75h-.008v.008H21V3.75z" />
                                 </svg>
-                                <h3 class="card-3d-title mb-2" x-text="text.d6_q[lang]"></h3>
-                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d6_a[lang]"></p>
+                                <h3 class="card-3d-title mb-2" x-text="text.d6_q[lang]">"Berapa lama boleh siap?"</h3>
+                                <p class="text-xs text-gray-300 font-medium leading-relaxed" x-text="text.d6_a[lang]">Pantas. Web personal siap 3-7 hari, Korporat dalam 7-14 hari.</p>
                             </div>
                         </div>
                     </div>
@@ -640,9 +640,9 @@ include 'header.php';
                     <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
                 </div>
                 <h2 class="font-modernica text-4xl sm:text-5xl md:text-7xl font-black text-gray-900 uppercase tracking-tight leading-none">
-                    <span x-text="text.price_head_1 ? text.price_head_1[lang] : 'YOUR WEBSITE'"></span> <span class="text-orange-600" x-text="text.price_head_2 ? text.price_head_2[lang] : 'STARTS HERE.'"></span>
+                    <span x-text="text.price_head_1 ? text.price_head_1[lang] : 'YOUR WEBSITE'">LAMAN WEB ANDA</span> <span class="text-orange-600" x-text="text.price_head_2 ? text.price_head_2[lang] : 'STARTS HERE.'">BERMULA DI SINI.</span>
                 </h2>
-                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed mt-3 max-w-xl" x-text="text.price_sub ? text.price_sub[lang] : 'Transparent & Flexible Plans Built for Growth.'"></p>
+                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed mt-3 max-w-xl" x-text="text.price_sub ? text.price_sub[lang] : 'Transparent &amp; Flexible Plans Built for Growth.'">Pelan Telus &amp; Fleksibel Rekabentuk Khas Untuk Pertumbuhan.</p>
             </div>
 
             <!-- 3D Cards Container (Mobile Snap Scroll Slider & Desktop Grid) -->
@@ -754,7 +754,7 @@ include 'header.php';
                     <span x-show="lang === 'ENG'">FREQUENTLY <span class="text-orange-600">ASKED</span></span>
                     <span x-show="lang === 'BM'">SOALAN <span class="text-orange-600">LAZIM</span></span>
                 </h2>
-                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed mt-3 max-w-xl" x-text="text.faq_sub[lang]"></p>
+                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed mt-3 max-w-xl" x-text="text.faq_sub[lang]">Jawapan untuk pertanyaan biasa anda.</p>
             </div>
 
             <!-- Compact FAQ Accordion Box (Full Width) -->
@@ -775,7 +775,7 @@ include 'header.php';
                     
                     <div x-show="active === 1" x-collapse>
                         <div class="px-7 py-5 text-slate-600 text-sm md:text-base leading-relaxed bg-slate-50/80 border-t border-slate-100">
-                            <p class="mb-4" x-text="text.a1[lang]"></p>
+                            <p class="mb-4" x-text="text.a1[lang]">Saya seorang suami dan bapa kepada tiga anak, serta berkhidmat sebagai pensyarah kanan di universiti awam di Selatan Malaysia. Di luar kerja, saya gemar mendaki dan berlari separuh maraton. Saya peminat teknologi yang suka meneroka AI dan membina sistem yang memudahkan kerja harian.</p>
                             
                             <div class="flex flex-wrap gap-3 items-center pt-1">
                                 <a href="https://people.utm.my/ikhwanjamal" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-xs font-bold hover:bg-orange-600 transition shadow-md">
@@ -793,27 +793,36 @@ include 'header.php';
                     </div>
                 </div>
 
-                <!-- Questions 2 to 7 Loop -->
-                <template x-for="i in [2, 3, 4, 5, 6, 7]" :key="i">
+                <!-- Questions 2 to 7 (Static HTML for AI/SEO Crawlers + Alpine Accordion) -->
+                <?php
+                $staticFaqs = [
+                    2 => ['q' => 'Berapa lama masa diambil?', 'a' => 'Laman personal ambil 3–7 hari. Laman korporat 7–14 hari. Sistem kompleks bergantung pada keperluan.'],
+                    3 => ['q' => 'Bagaimana dengan bayaran?', 'a' => 'Deposit 50% untuk memulakan projek, dan baki 50% setelah siap dan serahan.'],
+                    4 => ['q' => 'Ada jaminan support?', 'a' => 'Pakej ini termasuk 1 tahun penyelenggaraan percuma (sokongan teknikal untuk pepijat/ralat). Kemaskini konten dan ciri baharu selepas serahan akan dicaj berasingan.'],
+                    5 => ['q' => 'Guna teknologi apa?', 'a' => 'Kami elakkan template WordPress. Kami bina dari kosong menggunakan pendekatan "Mixed-Mode"—menggabungkan framework moden dengan bantuan AI untuk prestasi tinggi dan ketepatan.'],
+                    6 => ['q' => 'Adakah domain & hosting termasuk?', 'a' => 'Ya! Semua pakej Personal dan Korporat termasuk 1 Tahun Percuma Domain (.com/.my) & Cloud Hosting Berkelajuan Tinggi.'],
+                    7 => ['q' => 'Bolehkan saya minta fungsi khas?', 'a' => 'Sudah tentu! Untuk sistem perniagaan khas, gerbang pembayaran, alat tempahan, atau integrasi Web3, pilih pelan Business System untuk solusi khusus.'],
+                ];
+                foreach ($staticFaqs as $idx => $faqItem): ?>
                     <div class="card bg-transparent border-0">
                         <div class="card-header p-0">
-                            <button @click="active === i ? active = null : active = i" 
+                            <button @click="active === <?php echo $idx; ?> ? active = null : active = <?php echo $idx; ?>" 
                                     class="w-full px-6 py-4.5 flex items-center justify-between text-left focus:outline-none hover:bg-orange-500/10 hover:pl-8 transition-all duration-300 group cursor-pointer">
                                 <div class="flex items-center gap-4">
-                                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-orange-600 text-white font-bold text-xs shrink-0 shadow-sm" x-text="i"></span>
-                                    <h3 class="font-bold text-base md:text-lg text-slate-800 group-hover:text-orange-600 transition-colors uppercase tracking-wide" x-text="text['q'+i] ? text['q'+i][lang] : ''"></h3>
+                                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-orange-600 text-white font-bold text-xs shrink-0 shadow-sm"><?php echo $idx; ?></span>
+                                    <h3 class="font-bold text-base md:text-lg text-slate-800 group-hover:text-orange-600 transition-colors uppercase tracking-wide" x-text="text.q<?php echo $idx; ?> ? text.q<?php echo $idx; ?>[lang] : ''"><?php echo htmlspecialchars($faqItem['q']); ?></h3>
                                 </div>
-                                <span class="text-2xl font-black text-slate-400 group-hover:text-orange-600 transition-transform duration-300 ml-4 shrink-0" :class="active === i ? 'rotate-45 text-orange-600' : ''">+</span>
+                                <span class="text-2xl font-black text-slate-400 group-hover:text-orange-600 transition-transform duration-300 ml-4 shrink-0" :class="active === <?php echo $idx; ?> ? 'rotate-45 text-orange-600' : ''">+</span>
                             </button>
                         </div>
                         
-                        <div x-show="active === i" x-collapse>
+                        <div x-show="active === <?php echo $idx; ?>" x-collapse>
                             <div class="px-7 py-5 text-slate-600 text-sm md:text-base leading-relaxed bg-slate-50/80 border-t border-slate-100">
-                                <p x-text="text['a'+i] ? text['a'+i][lang] : ''"></p>
+                                <p x-text="text.a<?php echo $idx; ?> ? text.a<?php echo $idx; ?>[lang] : ''"><?php echo htmlspecialchars($faqItem['a']); ?></p>
                             </div>
                         </div>
                     </div>
-                </template>
+                <?php endforeach; ?>
 
             </div>
         </div>
@@ -836,7 +845,7 @@ include 'header.php';
                     <span x-show="lang === 'BM'">SEDIA <span class="text-orange-600">MELUNCUR?</span></span>
                 </h2>
                 
-                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed mb-8 max-w-lg" x-text="text.footer_sub ? text.footer_sub[lang] : 'Tell us what you need or type a quick message below.'"></p>
+                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed mb-8 max-w-lg" x-text="text.footer_sub ? text.footer_sub[lang] : 'Tell us what you need or type a quick message below.'">Beritahu apa yang anda perlukan atau taip mesej ringkas di bawah.</p>
 
                 <!-- WhatsApp Capsule Input Box (Kapsul Ketik WA) -->
                 <div class="mb-6">
