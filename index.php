@@ -411,7 +411,8 @@ include 'header.php';
                     <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.nav_services ? text.nav_services[lang] : 'Services'">Services</span>
                 </div>
                 <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-tight">
-                    3 Core <span class="text-orange-600">Digital Solutions</span>
+                    <span x-show="lang === 'ENG'">3 Core <span class="text-orange-600">Digital Solutions</span></span>
+                    <span x-show="lang === 'BM'" style="display: none;">3 Solusi <span class="text-orange-600">Digital Utama</span></span>
                 </h2>
             </div>
             <a href="/services" class="inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs tracking-[0.15em] uppercase rounded-full border border-white/90 shadow-[6px_6px_14px_#d1d5db,-6px_-6px_14px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-300 group whitespace-nowrap self-start md:self-auto active:scale-95">
@@ -445,7 +446,10 @@ include 'header.php';
                      decoding="async"
                      class="w-full h-auto max-w-[320px] mx-auto block select-none">
                 <h3 class="mt-2 sm:mt-4 font-modernica font-black text-[11px] sm:text-base md:text-lg text-gray-900 group-hover:text-orange-600 transition uppercase tracking-tight" x-text="text.s1_title ? text.s1_title[lang] : 'Personal Branding'">Personal Branding</h3>
-                <p class="hidden sm:block text-xs text-gray-500 mt-1">High-converting profile websites</p>
+                <p class="hidden sm:block text-xs text-gray-500 mt-1">
+                    <span x-show="lang === 'ENG'">High-converting profile websites</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Laman web profil profesional berkonversi tinggi</span>
+                </p>
             </a>
 
             <!-- 2. Corporate Branding -->
@@ -456,7 +460,10 @@ include 'header.php';
                      decoding="async"
                      class="w-full h-auto max-w-[340px] mx-auto block select-none">
                 <h3 class="mt-2 sm:mt-4 font-modernica font-black text-[11px] sm:text-base md:text-lg text-gray-900 group-hover:text-orange-600 transition uppercase tracking-tight" x-text="text.s2_title ? text.s2_title[lang] : 'Corporate Branding'">Corporate Branding</h3>
-                <p class="hidden sm:block text-xs text-gray-500 mt-1">Corporate digital identity</p>
+                <p class="hidden sm:block text-xs text-gray-500 mt-1">
+                    <span x-show="lang === 'ENG'">Corporate digital identity</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Identiti digital korporat profesional</span>
+                </p>
             </a>
 
             <!-- 3. Business System -->
@@ -467,7 +474,10 @@ include 'header.php';
                      decoding="async"
                      class="w-full h-auto max-w-[320px] mx-auto block select-none">
                 <h3 class="mt-2 sm:mt-4 font-modernica font-black text-[11px] sm:text-base md:text-lg text-gray-900 group-hover:text-orange-600 transition uppercase tracking-tight" x-text="text.s3_title ? text.s3_title[lang] : 'Business System'">Business System</h3>
-                <p class="hidden sm:block text-xs text-gray-500 mt-1">Custom management systems</p>
+                <p class="hidden sm:block text-xs text-gray-500 mt-1">
+                    <span x-show="lang === 'ENG'">Custom management systems</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Sistem pengurusan khas perniagaan</span>
+                </p>
             </a>
         </div>
 
@@ -686,19 +696,24 @@ include 'header.php';
             <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14" data-aos="fade-up">
                 <div class="inline-flex items-center gap-2.5 mb-3">
                     <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">The Design Difference</span>
+                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
+                        <span x-show="lang === 'ENG'">The Design Difference</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Perbezaan Rekaan</span>
+                    </span>
                     <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
                 </div>
                 <h2 class="font-modernica text-xl sm:text-3xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-tight mb-3">
                     <span class="relative inline-block text-gray-400 px-1">
-                        <span>Old Template</span>
+                        <span x-show="lang === 'ENG'">Old Template</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Template Lama</span>
                         <span aria-hidden="true" class="pointer-events-none absolute -left-1 -right-1 top-1/2 h-[3px] sm:h-[4px] bg-red-500/90 -rotate-3 rounded-full"></span>
                     </span>
                     <span class="text-gray-400 mx-1">vs.</span>
                     <span class="text-orange-600">MIJ Digital.</span>
                 </h2>
                 <p class="text-gray-600 text-xs sm:text-base leading-relaxed">
-                    Engineered on the proven <strong>A.I.D.A.</strong> framework to turn visitors into customers.
+                    <span x-show="lang === 'ENG'">Engineered on the proven <strong>A.I.D.A.</strong> framework to turn visitors into customers.</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Dibina dengan rangka kerja <strong>A.I.D.A.</strong> terbukti untuk menukar pelawat menjadi pelanggan.</span>
                 </p>
             </div>
 
@@ -943,10 +958,14 @@ include 'header.php';
         <div class="max-w-7xl mx-auto px-6 mb-4">
             <div class="flex items-center gap-2.5 mb-2">
                 <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">Clients</span>
+                <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
+                    <span x-show="lang === 'ENG'">Clients</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Klien</span>
+                </span>
             </div>
             <h2 class="font-modernica text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 uppercase tracking-tight leading-none">
-                OUR <span class="text-orange-600">CLIENT</span>
+                <span x-show="lang === 'ENG'">OUR <span class="text-orange-600">CLIENT</span></span>
+                <span x-show="lang === 'BM'" style="display: none;">KLIEN <span class="text-orange-600">KAMI</span></span>
             </h2>
         </div>
 
@@ -1243,14 +1262,19 @@ include 'header.php';
             <div>
                 <div class="flex items-center gap-2.5 mb-3">
                     <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">Social Media · Other Business Credibility</span>
+                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
+                        <span x-show="lang === 'ENG'">Social Media &middot; Business Credibility</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Media Sosial &middot; Kredibiliti Perniagaan</span>
+                    </span>
                 </div>
                 <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-none">
-                    VERIFIED <span class="text-orange-600">CHANNELS</span>
+                    <span x-show="lang === 'ENG'">VERIFIED <span class="text-orange-600">CHANNELS</span></span>
+                    <span x-show="lang === 'BM'" style="display: none;">SALURAN <span class="text-orange-600">RASMI</span></span>
                 </h2>
             </div>
             <p class="text-gray-600 text-sm sm:text-base max-w-md">
-                Ikuti saluran rasmi MIJ Digital ENT untuk kemaskini projek, portfolio terkini, dan kredibiliti perniagaan kami.
+                <span x-show="lang === 'ENG'">Follow MIJ Digital ENT official channels for project updates, latest portfolio, and business credibility.</span>
+                <span x-show="lang === 'BM'" style="display: none;">Ikuti saluran rasmi MIJ Digital ENT untuk kemaskini projek, portfolio terkini, dan kredibiliti perniagaan kami.</span>
             </p>
         </div>
 

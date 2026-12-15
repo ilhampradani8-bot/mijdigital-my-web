@@ -46,9 +46,9 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
     <link rel="alternate" hreflang="x-default" href="<?php echo htmlspecialchars($canonicalUrl); ?>">
 
     <!-- Favicon & PWA Webmanifest -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <link rel="icon" type="image/png" href="/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ea580c">
 
@@ -901,11 +901,13 @@ $is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
                                 </a>
                                 <a href="/#your-concerns" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
                                     <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-                                    <span>Your Concerns, Solved</span>
+                                    <span x-show="lang === 'ENG'">Your Concerns, Solved</span>
+                                    <span x-show="lang === 'BM'" style="display: none;">Keraguan Anda, Terjawab</span>
                                 </a>
                                 <a href="/#design-difference" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
                                     <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-                                    <span>The Design Difference</span>
+                                    <span x-show="lang === 'ENG'">The Design Difference</span>
+                                    <span x-show="lang === 'BM'" style="display: none;">Perbezaan Rekaan</span>
                                 </a>
                                 <a href="/#pricing" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
                                     <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg>
@@ -913,11 +915,13 @@ $is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
                                 </a>
                                 <a href="/#audit-promo" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
                                     <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-                                    <span>Free SEO &middot; AEO &middot; GEO Audit</span>
+                                    <span x-show="lang === 'ENG'">Free SEO &middot; AEO &middot; GEO Audit</span>
+                                    <span x-show="lang === 'BM'" style="display: none;">Audit SEO &middot; AEO &middot; GEO Percuma</span>
                                 </a>
                                 <a href="/#our-client" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
                                     <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
-                                    <span>Our Client</span>
+                                    <span x-show="lang === 'ENG'">Our Client</span>
+                                    <span x-show="lang === 'BM'" style="display: none;">Klien Kami</span>
                                 </a>
                                 <a href="/#faq" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
                                     <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
@@ -929,7 +933,8 @@ $is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
                                 </a>
                                 <a href="/#social-credibility" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
                                     <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
-                                    <span>Verified Channels</span>
+                                    <span x-show="lang === 'ENG'">Verified Channels</span>
+                                    <span x-show="lang === 'BM'" style="display: none;">Saluran Rasmi</span>
                                 </a>
                             </div>
                         </div>

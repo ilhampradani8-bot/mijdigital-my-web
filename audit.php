@@ -13,10 +13,12 @@ include 'header.php';
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div class="lg:col-span-7 text-left">
                 <h1 class="font-modernica text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-gray-900 leading-tight mb-4">
-                    Semak Skor <span class="text-orange-600">SEO, GEO &amp; AI</span> Website Anda
+                    <span x-show="lang === 'ENG'">Check Your Website's <span class="text-orange-600">SEO, GEO &amp; AI</span> Score</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Semak Skor <span class="text-orange-600">SEO, GEO &amp; AI</span> Website Anda</span>
                 </h1>
                 <p class="text-gray-600 text-sm sm:text-base max-w-2xl mb-8 leading-relaxed">
-                    Uji bagaimana Google, ChatGPT, Perplexity, dan Gemini membaca laman web anda — lengkap dengan semakan <strong>JSON-LD</strong>, <strong>Security Headers</strong>, <strong>robots.txt AI</strong>, dan <strong>Email DNS (DMARC/MTA-STS)</strong>.
+                    <span x-show="lang === 'ENG'">Test how Google, ChatGPT, Perplexity, and Gemini read your website &mdash; complete with <strong>JSON-LD</strong>, <strong>Security Headers</strong>, <strong>AI robots.txt</strong>, and <strong>Email DNS (DMARC/MTA-STS)</strong> checks.</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Uji bagaimana Google, ChatGPT, Perplexity, dan Gemini membaca laman web anda &mdash; lengkap dengan semakan <strong>JSON-LD</strong>, <strong>Security Headers</strong>, <strong>robots.txt AI</strong>, dan <strong>Email DNS (DMARC/MTA-STS)</strong>.</span>
                 </p>
 
                 <!-- Search Box -->
@@ -25,6 +27,7 @@ include 'header.php';
                     <input id="audit-url-input"
                            type="text"
                            x-model="url"
+                           :placeholder="lang === 'ENG' ? 'Enter URL (e.g. https://mijdigital.my)' : 'Masukkan URL (cth: https://mijdigital.my)'"
                            placeholder="Masukkan URL (cth: https://mijdigital.my)"
                            aria-label="Website URL"
                            required
@@ -36,12 +39,13 @@ include 'header.php';
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
                         </svg>
-                        <span x-text="loading ? 'Mengimbas...' : 'Analisis Percuma →'">Analisis Percuma →</span>
+                        <span x-text="loading ? (lang === 'ENG' ? 'Scanning...' : 'Mengimbas...') : (lang === 'ENG' ? 'Free Analysis →' : 'Analisis Percuma →')">Analisis Percuma →</span>
                     </button>
                 </form>
 
                 <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-gray-500">
-                    <span>Cuba contoh:</span>
+                    <span x-show="lang === 'ENG'">Try example:</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Cuba contoh:</span>
                     <button type="button" @click="url = 'https://mijdigital.my'; runAudit()" class="px-3 py-1 rounded-full bg-white border border-gray-200 hover:border-orange-500 hover:text-orange-600 font-semibold transition cursor-pointer">
                         mijdigital.my
                     </button>

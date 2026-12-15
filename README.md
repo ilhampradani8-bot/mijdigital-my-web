@@ -53,18 +53,23 @@ jobs:
 
 | File / Folder | Fungsi Utama |
 | :--- | :--- |
-| `index.php` | Halaman utama (Hero, CTA Neumorphism, Services overview) |
-| `portfolio.php` | Halaman katalog portofolio proyek klien |
-| `services.php` | Halaman rincian layanan digital & web |
+| `index.php` | Halaman utama (Hero, Reviews, Marquee, Portfolio, 3D Services, Concerns, Design Difference VS, Pricing, Audit Promo, Our Client, FAQ, Contact, Verified Channels) |
+| `portfolio.php` | Halaman katalog portofolio proyek klien (slider hero, marquee, material cards) |
+| `services.php` | Halaman rincian layanan (Personal Branding, Corporate Branding, Business System) |
 | `pricing.php` | Halaman paket harga website |
-| `header.php` | Navigasi atas, Meta SEO, Schema JSON-LD, Favicon, Verification tags |
+| `audit.php` | Halaman checker gratis SEO, GEO & AEO (dengan explainer WebP & analisis live) |
+| `faq.php` | Halaman Tanya Jawab (FAQ) |
+| `header.php` | Navigasi atas (Desktop dropdown & Mobile Makisu 3D), Meta SEO/GEO, Schema JSON-LD, Favicon (`?v=2`), multi-bahasa `ENG`/`BM` |
 | `footer.php` | Bagian bawah website, kontak, copyright |
-| `data.json` | Database flat-file untuk daftar portofolio & harga paket |
-| `lang.json` | Kamus multi-bahasa (Bahasa Melayu & English) |
-| `admin.php` | Panel admin untuk upload dan kelola portofolio tanpa coding |
+| `data.json` | Database flat-file untuk daftar portofolio (termasuk status hide/show) & harga paket |
+| `lang.json` | Kamus multi-bahasa (Bahasa Melayu `BM` & English `ENG`) |
+| `admin.php` | Panel admin untuk upload, hide/show, dan kelola portofolio tanpa coding |
+| `assets/` & `ornamen-3d/` | Aset gambar terkompresi (`.webp` / `.avif`) & animasi WebP |
 | `uploads/` | Direktori penyimpanan gambar screenshot portofolio |
-| `robots.txt` | Aturan crawling untuk Googlebot, Bingbot, dan AI LLM engines |
+| `robots.txt` | Aturan crawling untuk Googlebot, Bingbot, dan AI search crawlers (`OAI-SearchBot`, `Claude-SearchBot`, dll.) |
+| `llms.txt` | Ringkasan entitas & layanan resmi untuk AI assistants / LLM crawlers (GEO) |
 | `sitemap.xml` | Peta situs XML resmi untuk mesin pencari |
+| `.well-known/security.txt` | Informasi kontak keamanan sesuai standar RFC 9116 |
 
 ---
 
