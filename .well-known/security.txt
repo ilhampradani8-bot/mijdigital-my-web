@@ -1,0 +1,4 @@
+Contact: mailto:info@mijdigital.my
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: ms, en
+Canonical: https://mijdigital.my/.well-known/security.txt

@@ -4,6 +4,22 @@ $metaTitle = isset($pageTitle) ? $pageTitle : 'MIJ Digital - Professional Web So
 $metaDescription = isset($pageDescription) ? $pageDescription : 'Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia. Include 1 Tahun Free Domain & Hosting.';
 $metaKeywords = isset($pageKeywords) ? $pageKeywords : 'bina website malaysia, web development, personal branding website, corporate website, sistem perniagaan, web design, mij digital';
 $canonicalUrl = $currentDomain . strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+
+if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false) {
+    $scriptMtime = @filemtime($_SERVER['SCRIPT_FILENAME'] ?? __FILE__) ?: time();
+    $headerMtime = @filemtime(__FILE__) ?: $scriptMtime;
+    $lastMod = max($scriptMtime, $headerMtime);
+    $etag = '"' . md5($lastMod . '|' . $canonicalUrl) . '"';
+    header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $lastMod) . ' GMT');
+    header('ETag: ' . $etag);
+    if (
+        (isset($_SERVER['HTTP_IF_NONE_MATCH']) && trim($_SERVER['HTTP_IF_NONE_MATCH']) === $etag) ||
+        (isset($_SERVER['HTTP_IF_MODIFIED_SINCE']) && @strtotime($_SERVER['HTTP_IF_MODIFIED_SINCE']) >= $lastMod)
+    ) {
+        http_response_code(304);
+        exit;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="ms" class="scroll-smooth">
@@ -125,21 +141,9 @@ $canonicalUrl = $currentDomain . strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
     
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.tailwindcss.com"></script>
+    <script defer src="tailwind-config.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    
-    <script>
-        tailwind.config = { 
-            theme: { 
-                extend: { 
-                    fontFamily: { 
-                        sans: ['Inter', 'sans-serif'], 
-                        display: ['Outfit', 'sans-serif'] 
-                    } 
-                } 
-            } 
-        }
-    </script>
 
     <style>
         /* Essential Performance & FOUC Protection */
@@ -907,13 +911,13 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
             </a>
 
             <!-- Mobile Menu Toggle Button -->
-            <button @click="mobileMenu = !mobileMenu" class="md:hidden w-11 h-11 bg-[#2a303c]/90 text-white rounded-full flex items-center justify-center hover:bg-orange-600 transition shadow-xl border border-white/20 backdrop-blur-xl pointer-events-auto">
+            <button @click="mobileMenu = !mobileMenu" aria-label="Toggle navigation menu" class="md:hidden w-11 h-11 bg-[#2a303c]/90 text-white rounded-full flex items-center justify-center hover:bg-orange-600 transition shadow-xl border border-white/20 backdrop-blur-xl pointer-events-auto">
                 <svg x-show="!mobileMenu" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 <svg x-show="mobileMenu" class="w-5 h-5 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-cloak><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
 
             <!-- Right Floating Gray Glassmorphic Capsule Card (Desktop) -->
-            <div class="hidden md:flex items-center gap-5 nav-neumorph-capsule pointer-events-auto">
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 nav-neumorph-capsule pointer-events-auto">
                 
                 <!-- Nav Links with Active Page Pill Highlight & Glassmorphic Dropdowns -->
                 <div class="flex items-center gap-1.5 relative">
@@ -1016,8 +1020,8 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
                 <div class="flex items-center gap-3">
                     
                     <div class="relative">
-                        <button @click="openLang = !openLang" class="bg-gray-700/80 text-white border border-white/20 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 hover:bg-gray-600 transition shadow-inner">
-                            <span x-text="lang"></span>
+                        <button @click="openLang = !openLang" aria-label="Select language" class="bg-gray-700/80 text-white border border-white/20 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 hover:bg-gray-600 transition shadow-inner">
+                            <span x-text="lang">ENG</span>
                             <svg class="w-3 h-3 text-orange-400 transform transition-transform" :class="openLang ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </button>
                         <div x-show="openLang" @click.away="openLang = false" x-transition class="absolute right-0 mt-4 w-24 bg-[#181d26]/80 border border-white/20 text-white rounded-2xl shadow-[0_20px_45px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.25)] overflow-hidden text-xs font-bold py-1.5 z-50 backdrop-blur-2xl">
@@ -1032,7 +1036,7 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
                     </a>
                 </div>
 
-            </div>
+            </nav>
 
         </div>
 
@@ -1047,7 +1051,7 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
              @click.away="mobileMenu = false"
              class="mt-4 w-full bg-[#1e2430]/80 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-[0_25px_50px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.2)] p-6 flex flex-col gap-3.5 items-center md:hidden pointer-events-auto">
             
-            <a href="index" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_home ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_home[lang]"></a>
+            <a href="index" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_home ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_home[lang]">Home</a>
             <a href="index#testimonials" class="text-xs text-gray-300 hover:text-orange-400 font-semibold">↳ <span x-text="text.testi_badge ? text.testi_badge[lang] : 'Testimonials'">Testimonials</span></a>
             
             <div class="w-full flex flex-col items-center gap-1.5 bg-black/25 p-3 rounded-2xl border border-white/10">
@@ -1057,9 +1061,9 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
                 <a href="services#business-system" class="text-xs text-gray-300 hover:text-white" x-text="text.s3_title ? text.s3_title[lang] : 'Business System'">Business System</a>
             </div>
 
-            <a href="portfolio" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_portfolio ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_portfolio[lang]"></a>
+            <a href="portfolio" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_portfolio ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_portfolio[lang]">Portfolio</a>
             <a href="pricing" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_pricing ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</a>
-            <a href="faq" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_faq ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]"></a>
+            <a href="faq" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_faq ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
             
             <div class="h-px bg-white/15 w-full my-1"></div>
             
@@ -1069,7 +1073,7 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
             </div>
 
             <a href="https://wa.me/601155886905" class="w-full py-3 bg-orange-600 text-white font-bold uppercase tracking-wider text-xs flex justify-center items-center gap-2 rounded-full hover:bg-orange-500 transition shadow-lg">
-                <span x-text="text.nav_chat[lang]"></span> 
+                <span x-text="text.nav_chat[lang]">Chat</span> 
             </a>
         </div>
     </header>

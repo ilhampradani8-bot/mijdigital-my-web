@@ -228,7 +228,7 @@
                         <div class="footer-widget">
                             <div class="footer-logo flex items-center mb-6">
                                 <a href="index" class="inline-block">
-                                    <img src="mij-logo.webp" class="h-16 md:h-20 w-auto object-contain transition-transform duration-200 hover:scale-105" alt="MIJ Digital Logo">
+                                    <img src="mij-logo.webp" width="160" height="80" loading="lazy" class="h-16 md:h-20 w-auto object-contain transition-transform duration-200 hover:scale-105" alt="MIJ Digital Logo">
                                 </a>
                             </div>
                             <div class="footer-text">
@@ -238,10 +238,10 @@
                             </div>
                             <div class="footer-social-icon">
                                 <span x-text="text?.ft_follow?.[lang] || 'Follow Us'">Follow Us</span>
-                                <a href="https://www.instagram.com/ikhwanjamal90?igsh=ejdmb2NvMjh2b2V1" target="_blank" class="instagram-bg" title="Instagram"><i class="fab fa-instagram"></i></a>
-                                <a href="https://www.threads.com/@ikhwanjamal90?invite=0" target="_blank" class="threads-bg" title="Threads"><i class="fa-solid fa-at"></i></a>
-                                <a href="https://www.strava.com/athletes/186812023" target="_blank" class="strava-bg" title="Strava"><i class="fab fa-strava"></i></a>
-                                <a href="https://tradingsafe.mijdigital.my" target="_blank" class="web3-bg" title="TradingSafe Web3 Project"><i class="fas fa-chart-line"></i></a>
+                                <a href="https://www.instagram.com/ikhwanjamal90?igsh=ejdmb2NvMjh2b2V1" target="_blank" class="instagram-bg" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="https://www.threads.com/@ikhwanjamal90?invite=0" target="_blank" class="threads-bg" title="Threads" aria-label="Threads"><i class="fa-solid fa-at"></i></a>
+                                <a href="https://www.strava.com/athletes/186812023" target="_blank" class="strava-bg" title="Strava" aria-label="Strava"><i class="fab fa-strava"></i></a>
+                                <a href="https://tradingsafe.mijdigital.my" target="_blank" class="web3-bg" title="TradingSafe Web3 Project" aria-label="TradingSafe Web3 Project"><i class="fas fa-chart-line"></i></a>
                             </div>
                         </div>
                     </div>
@@ -394,7 +394,8 @@ $data_json_str = file_exists(__DIR__ . '/data.json') ? file_get_contents(__DIR__
     <a href="https://wa.me/601155886905" target="_blank" rel="noopener noreferrer"
        class="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full transition-all duration-300 transform group-hover:scale-110 active:scale-95 border-2 border-white/80 bg-gradient-to-br from-[#f8fafc] via-[#e2e8f0] to-[#cbd5e1]"
        style="box-shadow: 0 10px 25px rgba(0,0,0,0.3), 5px 5px 12px rgba(160,175,195,0.4), -5px -5px 12px rgba(255,255,255,0.9), inset 2px 2px 3px rgba(255,255,255,0.9), inset -2px -2px 3px rgba(0,0,0,0.15);"
-       title="Hubungi MIJ Digital via WhatsApp">
+       title="Hubungi MIJ Digital via WhatsApp"
+       aria-label="Hubungi MIJ Digital via WhatsApp">
         
         <!-- Metallic Beacon Status Ring -->
         <span class="absolute -top-1 -right-1 flex h-4 w-4">

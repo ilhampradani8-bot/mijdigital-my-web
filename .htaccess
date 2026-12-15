@@ -4,13 +4,41 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# 2. Redirect dari URL ber-ekstensi .php ke Clean URL (HANYA untuk request GET)
+# 2. Canonical Host Redirect (www -> non-www)
+RewriteCond %{HTTP_HOST} ^www\.mijdigital\.my$ [NC]
+RewriteRule ^(.*)$ https://mijdigital.my/$1 [L,R=301]
+
+# 3. Redirect dari URL ber-ekstensi .php ke Clean URL (HANYA untuk request GET)
 RewriteCond %{REQUEST_METHOD} GET
 RewriteCond %{REQUEST_URI} !^/(save|upload)\.php$
 RewriteCond %{THE_REQUEST} ^GET\ /([^\ ]+)\.php
 RewriteRule ^([^\ ]+)\.php$ /$1 [R=301,L]
 
-# 3. Serve file .php jika diakses tanpa .php
+# 4. Serve file .php jika diakses tanpa .php
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}\.php -f
 RewriteRule ^(.*)$ $1.php [L]
+
+# 5. Security Headers & Cache Policy
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Content-Security-Policy "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self';"
+
+    <FilesMatch "\.(html|htm|php)$">
+        Header set Cache-Control "public, max-age=300, must-revalidate"
+    </FilesMatch>
+
+    <FilesMatch "^(admin|save|upload)\.php$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    </FilesMatch>
+
+    <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg|ico|css|js|woff2|otf)$">
+        Header set Cache-Control "public, max-age=2592000, immutable"
+    </FilesMatch>
+</IfModule>
+
+FileETag MTime Size

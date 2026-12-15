@@ -34,7 +34,7 @@ include 'header.php';
             <picture>
                 <source srcset="hero.webp" type="image/webp">
                 <img src="hero.jpg" alt="Profile" 
-                     width="1800" height="2400"
+                     width="900" height="1200"
                      class="w-full h-full lg:h-[120%] top-0 lg:-top-[10%] relative object-cover object-top sm:object-center transition-transform duration-100 ease-out will-change-transform group-hover:scale-105"
                      :style="window.innerWidth >= 1024 ? `transform: translateY(${Math.min(scrollY * 0.22, 140)}px)` : 'transform: none'"
                      fetchpriority="high">
@@ -358,7 +358,7 @@ include 'header.php';
             <div class="lg:col-span-7" data-aos="fade-left">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 relative sm:pt-4">
                     
-                    <a href="portfolio.php" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3">
+                    <a href="portfolio.php" aria-label="Personal Branding Portfolio" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3">
                         <div class="relative w-full aspect-square max-w-[210px] mx-auto flex items-center justify-center p-4">
                             
                             <div class="absolute inset-0 bg-gradient-to-br from-[#121215] via-[#1a1a20] to-[#0a0a0c] border-2 border-orange-500/50 rounded-3xl transform -rotate-6 group-hover:rotate-0 group-hover:border-orange-500 group-hover:shadow-[0_15px_35px_rgba(234,88,12,0.3)] transition-all duration-500 overflow-hidden shadow-xl"
@@ -372,13 +372,13 @@ include 'header.php';
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18pt0 0zM12 8v4l3 3" />
                                     </svg>
                                 </div>
-                                <h3 class="font-modernica font-bold text-white text-sm tracking-wide" x-text="text.work_1_title[lang]"></h3>
-                                <p class="text-[11px] text-gray-300 mt-1 line-clamp-2 px-1" x-text="text.work_1_desc[lang]"></p>
+                                <h3 class="font-modernica font-bold text-white text-sm tracking-wide" x-text="text.work_1_title[lang]">Personal Branding</h3>
+                                <p class="text-[11px] text-gray-300 mt-1 line-clamp-2 px-1" x-text="text.work_1_desc[lang]">Website profil profesional untuk membina kredibiliti diri.</p>
                             </div>
                         </div>
                     </a>
 
-                    <a href="portfolio.php" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3 sm:-translate-y-4">
+                    <a href="portfolio.php" aria-label="Corporate Branding Portfolio" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3 sm:-translate-y-4">
                         <div class="relative w-full aspect-square max-w-[210px] mx-auto flex items-center justify-center p-4">
                             
                             <div class="absolute inset-0 bg-gradient-to-br from-[#121215] via-[#1a1a20] to-[#0a0a0c] border-2 border-orange-500/50 rounded-3xl transform rotate-6 group-hover:rotate-0 group-hover:border-orange-500 group-hover:shadow-[0_15px_35px_rgba(234,88,12,0.3)] transition-all duration-500 overflow-hidden shadow-xl"
@@ -392,13 +392,13 @@ include 'header.php';
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5s0 0 0 0m3 0h1.5m-4.5 3h1.5m3 0h1.5m-4.5 3h1.5m3 0h1.5m-4.5 3h1.5m3 0h1.5" />
                                     </svg>
                                 </div>
-                                <h3 class="font-modernica font-bold text-white text-sm tracking-wide" x-text="text.work_2_title[lang]"></h3>
-                                <p class="text-[11px] text-gray-300 mt-1 line-clamp-2 px-1" x-text="text.work_2_desc[lang]"></p>
+                                <h3 class="font-modernica font-bold text-white text-sm tracking-wide" x-text="text.work_2_title[lang]">Corporate Profile</h3>
+                                <p class="text-[11px] text-gray-300 mt-1 line-clamp-2 px-1" x-text="text.work_2_desc[lang]">Laman web korporat moden untuk meningkatkan kepercayaan pelanggan.</p>
                             </div>
                         </div>
                     </a>
 
-                    <a href="https://wa.me/601110051787" target="_blank" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3">
+                    <a href="https://wa.me/601110051787" target="_blank" aria-label="Business System Consultation on WhatsApp" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3">
                         <div class="relative w-full aspect-square max-w-[210px] mx-auto flex items-center justify-center p-4">
                             
                             <div class="absolute inset-0 bg-gradient-to-br from-[#121215] via-[#1a1a20] to-[#0a0a0c] border-2 border-orange-500/50 rounded-3xl transform -rotate-6 group-hover:rotate-0 group-hover:border-orange-500 group-hover:shadow-[0_15px_35px_rgba(234,88,12,0.3)] transition-all duration-500 overflow-hidden shadow-xl"
@@ -412,8 +412,8 @@ include 'header.php';
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6zM13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
                                     </svg>
                                 </div>
-                                <h3 class="font-modernica font-bold text-white text-sm tracking-wide" x-text="text.work_3_title[lang]"></h3>
-                                <p class="text-[11px] text-gray-300 mt-1 line-clamp-2 px-1" x-text="text.work_3_desc[lang]"></p>
+                                <h3 class="font-modernica font-bold text-white text-sm tracking-wide" x-text="text.work_3_title[lang]">Business System</h3>
+                                <p class="text-[11px] text-gray-300 mt-1 line-clamp-2 px-1" x-text="text.work_3_desc[lang]">Sistem pengurusan perniagaan dan automasi tersuai.</p>
                             </div>
                         </div>
                     </a>
@@ -767,7 +767,7 @@ include 'header.php';
                                 class="w-full px-6 py-4.5 flex items-center justify-between text-left focus:outline-none hover:bg-orange-500/10 hover:pl-8 transition-all duration-300 group cursor-pointer">
                             <div class="flex items-center gap-4">
                                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-orange-600 text-white font-bold text-xs shrink-0 shadow-sm">1</span>
-                                <h3 class="font-bold text-base md:text-lg text-slate-800 group-hover:text-orange-600 transition-colors uppercase tracking-wide" x-text="text.q1[lang]"></h3>
+                                <h3 class="font-bold text-base md:text-lg text-slate-800 group-hover:text-orange-600 transition-colors uppercase tracking-wide" x-text="text.q1[lang]">Siapakah Ikhwan Jamal?</h3>
                             </div>
                             <span class="text-2xl font-black text-slate-400 group-hover:text-orange-600 transition-transform duration-300 ml-4 shrink-0" :class="active === 1 ? 'rotate-45 text-orange-600' : ''">+</span>
                         </button>
@@ -785,7 +785,7 @@ include 'header.php';
                                 </a>
 
                                 <a href="https://www.strava.com/athletes/186812023" target="_blank" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white border border-gray-300 hover:border-[#FC4C02] hover:bg-orange-50 transition shadow-sm group">
-                                    <img src="strava.png" alt="Strava" class="h-4 w-auto"> 
+                                    <img src="strava.png" alt="Strava" width="16" height="16" loading="lazy" class="h-4 w-auto"> 
                                     <span class="font-bold text-xs text-gray-700 group-hover:text-[#FC4C02] transition-colors" x-text="text.btn_strava[lang]">Check My Strava</span>
                                 </a>
                             </div>
