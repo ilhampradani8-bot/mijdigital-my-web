@@ -1,7 +1,7 @@
 <?php 
 // Metadata SEO Khusus Halaman Utama (Homepage)
-$pageTitle = 'MIJ Digital ENT | Pakar Pembinaan Website Profesional & Sistem Malaysia'; 
-$pageDescription = 'Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia. Pakej termasuk 1 Tahun Percuma Domain (.com/.my) & Cloud Hosting.';
+$pageTitle = 'MIJ Digital ENT | Bina Website & Sistem Perniagaan Malaysia'; 
+$pageDescription = 'Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia. Percuma 1 tahun domain & cloud hosting.';
 $pageKeywords = 'bina website malaysia, web developer kuala lumpur, personal branding website, corporate website malaysia, sistem perniagaan, web design, mij digital';
 
 // Memanggil bagian atas website (Meta tag, CSS, Menu Navigasi)
@@ -58,10 +58,10 @@ include 'header.php';
                 </p>
             </div>
 
-            <h2 class="font-modernica text-xl sm:text-2xl lg:text-3xl font-bold text-gray-500 mb-2 leading-tight tracking-wide flex items-center" 
+            <p class="font-modernica text-xl sm:text-2xl lg:text-3xl font-bold text-gray-500 mb-2 leading-tight tracking-wide flex items-center" 
                 x-text="text.hero_sub[lang]">
                 SAYA MENDAKI. SAYA BERLARI.
-            </h2>
+            </p>
             
             <h1 class="font-modernica text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.05] mb-6 tracking-tighter text-gray-900">
                 <span class="block" x-text="text.hero_and[lang]">DAN</span>
@@ -85,7 +85,7 @@ include 'header.php';
                     <svg class="w-4 h-4 text-orange-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </a>
                 
-                <a href="portfolio.php" class="group px-8 py-4 bg-white border-2 border-gray-200 text-black font-modernica font-bold text-xs tracking-[0.2em] uppercase hover:border-black transition rounded-full flex items-center gap-2 whitespace-nowrap hover:shadow-lg">
+                <a href="/portfolio" class="group px-8 py-4 bg-white border-2 border-gray-200 text-black font-modernica font-bold text-xs tracking-[0.2em] uppercase hover:border-black transition rounded-full flex items-center gap-2 whitespace-nowrap hover:shadow-lg">
                     <span x-text="text.nav_portfolio[lang]">Portfolio</span>
                 </a>
             </div>
@@ -141,7 +141,7 @@ include 'header.php';
 
                         <div class="mt-auto pt-3 border-t border-gray-800/80 flex items-center justify-between">
                             <div>
-                                <h4 class="font-bold text-white text-sm tracking-wide">Ahmad Zulfikar</h4>
+                                <h3 class="font-bold text-white text-sm tracking-wide">Ahmad Zulfikar</h3>
                                 <p class="text-xs text-orange-500 font-semibold tracking-wide">Financial Consultant</p>
                             </div>
                         </div>
@@ -175,7 +175,7 @@ include 'header.php';
 
                         <div class="mt-auto pt-3 border-t border-gray-800/80 flex items-center justify-between">
                             <div>
-                                <h4 class="font-bold text-white text-sm tracking-wide">Sarah Kamilia</h4>
+                                <h3 class="font-bold text-white text-sm tracking-wide">Sarah Kamilia</h3>
                                 <p class="text-xs text-orange-500 font-semibold tracking-wide">Founder Hijab Brand</p>
                             </div>
                         </div>
@@ -209,7 +209,7 @@ include 'header.php';
 
                         <div class="mt-auto pt-3 border-t border-gray-800/80 flex items-center justify-between">
                             <div>
-                                <h4 class="font-bold text-white text-sm tracking-wide">Dr. Razak</h4>
+                                <h3 class="font-bold text-white text-sm tracking-wide">Dr. Razak</h3>
                                 <p class="text-xs text-orange-500 font-semibold tracking-wide">Dental Clinic Owner</p>
                             </div>
                         </div>
@@ -243,7 +243,7 @@ include 'header.php';
 
                         <div class="mt-auto pt-3 border-t border-gray-800/80 flex items-center justify-between">
                             <div>
-                                <h4 class="font-bold text-white text-sm tracking-wide">Maya R.</h4>
+                                <h3 class="font-bold text-white text-sm tracking-wide">Maya R.</h3>
                                 <p class="text-xs text-orange-500 font-semibold tracking-wide">Agency Owner</p>
                             </div>
                         </div>
@@ -277,7 +277,7 @@ include 'header.php';
 
                         <div class="mt-auto pt-3 border-t border-gray-800/80 flex items-center justify-between">
                             <div>
-                                <h4 class="font-bold text-white text-sm tracking-wide">Khairul A.</h4>
+                                <h3 class="font-bold text-white text-sm tracking-wide">Khairul A.</h3>
                                 <p class="text-xs text-orange-500 font-semibold tracking-wide">Property Agent</p>
                             </div>
                         </div>
@@ -311,7 +311,7 @@ include 'header.php';
 
                         <div class="mt-auto pt-3 border-t border-gray-800/80 flex items-center justify-between">
                             <div>
-                                <h4 class="font-bold text-white text-sm tracking-wide">Fatima H.</h4>
+                                <h3 class="font-bold text-white text-sm tracking-wide">Fatima H.</h3>
                                 <p class="text-xs text-orange-500 font-semibold tracking-wide">Entrepreneur</p>
                             </div>
                         </div>
@@ -344,8 +344,8 @@ include 'header.php';
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
                     <h2 class="font-modernica text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 uppercase tracking-tight leading-none" x-text="text.work_head[lang]"></h2>
                     
-                    <a href="portfolio.php" class="inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs tracking-[0.15em] uppercase rounded-full border border-white/90 shadow-[6px_6px_14px_#d1d5db,-6px_-6px_14px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-300 group whitespace-nowrap active:scale-95">
-                        <span x-text="text.nav_portfolio ? text.nav_portfolio[lang] : 'PORTFOLIO'"></span>
+                    <a href="/portfolio" aria-label="Lihat Semua Portfolio" class="inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs tracking-[0.15em] uppercase rounded-full border border-white/90 shadow-[6px_6px_14px_#d1d5db,-6px_-6px_14px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-300 group whitespace-nowrap active:scale-95">
+                        <span x-text="text.nav_portfolio ? text.nav_portfolio[lang] : 'PORTFOLIO'">Portfolio</span>
                         <svg class="w-4 h-4 text-orange-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                         </svg>
@@ -358,7 +358,7 @@ include 'header.php';
             <div class="lg:col-span-7" data-aos="fade-left">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 relative sm:pt-4">
                     
-                    <a href="portfolio.php" aria-label="Personal Branding Portfolio" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3">
+                    <a href="/portfolio" aria-label="Personal Branding Portfolio" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3">
                         <div class="relative w-full aspect-square max-w-[210px] mx-auto flex items-center justify-center p-4">
                             
                             <div class="absolute inset-0 bg-gradient-to-br from-[#121215] via-[#1a1a20] to-[#0a0a0c] border-2 border-orange-500/50 rounded-3xl transform -rotate-6 group-hover:rotate-0 group-hover:border-orange-500 group-hover:shadow-[0_15px_35px_rgba(234,88,12,0.3)] transition-all duration-500 overflow-hidden shadow-xl"
@@ -378,7 +378,7 @@ include 'header.php';
                         </div>
                     </a>
 
-                    <a href="portfolio.php" aria-label="Corporate Branding Portfolio" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3 sm:-translate-y-4">
+                    <a href="/portfolio" aria-label="Corporate Branding Portfolio" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3 sm:-translate-y-4">
                         <div class="relative w-full aspect-square max-w-[210px] mx-auto flex items-center justify-center p-4">
                             
                             <div class="absolute inset-0 bg-gradient-to-br from-[#121215] via-[#1a1a20] to-[#0a0a0c] border-2 border-orange-500/50 rounded-3xl transform rotate-6 group-hover:rotate-0 group-hover:border-orange-500 group-hover:shadow-[0_15px_35px_rgba(234,88,12,0.3)] transition-all duration-500 overflow-hidden shadow-xl"
@@ -661,7 +661,7 @@ include 'header.php';
                         </div>
                         
                         <div class="jh-card-price">
-                            <h4><sup>RM</sup>999</h4>
+                            <p class="text-[2.2rem] font-extrabold text-gray-900"><sup>RM</sup>999</p>
                         </div>
 
                         <div class="jh-card-options">
@@ -690,7 +690,7 @@ include 'header.php';
                         </div>
                         
                         <div class="jh-card-price">
-                            <h4><sup>RM</sup>4,999</h4>
+                            <p class="text-[2.2rem] font-extrabold text-gray-900"><sup>RM</sup>4,999</p>
                         </div>
 
                         <div class="jh-card-options">
@@ -720,7 +720,7 @@ include 'header.php';
                         </div>
                         
                         <div class="jh-card-price">
-                            <h4 style="font-size: 40px; padding: 25px 0;">CUSTOM</h4>
+                            <p class="font-extrabold text-gray-900" style="font-size: 40px; padding: 25px 0;">CUSTOM</p>
                         </div>
 
                         <div class="jh-card-options">

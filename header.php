@@ -46,9 +46,10 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
     <link rel="alternate" hreflang="x-default" href="<?php echo htmlspecialchars($canonicalUrl); ?>">
 
     <!-- Favicon & PWA Webmanifest -->
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" href="favicon.png">
-    <link rel="manifest" href="site.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ea580c">
 
     <!-- Open Graph / Social & AI Previews (Bing Copilot, WhatsApp, Facebook, LinkedIn) -->
@@ -58,6 +59,7 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
     <meta property="og:title" content="<?php echo htmlspecialchars($metaTitle); ?>">
     <meta property="og:description" content="<?php echo htmlspecialchars($metaDescription); ?>">
     <meta property="og:image" content="<?php echo $currentDomain; ?>/hero.webp">
+    <meta property="og:image:alt" content="MIJ Digital ENT — Pembinaan Website Profesional &amp; Sistem Perniagaan Malaysia">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="ms_MY">
@@ -83,6 +85,36 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
           "description": "Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia.",
           "priceRange": "RM 999 - RM 5000",
           "areaServed": "MY",
+          "knowsAbout": [
+            "Web Development",
+            "Personal Branding Website",
+            "Corporate Website Design",
+            "Business Management System",
+            "SEO & GEO Optimization"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Pakej Pembinaan Website & Sistem",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "name": "Personal Branding Website",
+                "price": "999",
+                "priceCurrency": "MYR"
+              },
+              {
+                "@type": "Offer",
+                "name": "Corporate Branding Website",
+                "price": "4999",
+                "priceCurrency": "MYR"
+              },
+              {
+                "@type": "Offer",
+                "name": "Custom Business System",
+                "priceCurrency": "MYR"
+              }
+            ]
+          },
           "sameAs": [
             "https://www.instagram.com/ikhwanjamal90?igsh=ejdmb2NvMjh2b2V1",
             "https://www.threads.com/@ikhwanjamal90?invite=0",
@@ -906,8 +938,8 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
         <div class="max-w-7xl mx-auto flex items-center justify-between pointer-events-none">
             
             <!-- Logo -->
-            <a href="index" class="flex items-center group pointer-events-auto">
-                <img src="mij-logo.webp" alt="MIJ Digital" width="200" height="100" class="h-16 md:h-24 w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter drop-shadow-xl">
+            <a href="/" class="flex items-center group pointer-events-auto">
+                <img src="/mij-logo.webp" alt="MIJ Digital" width="200" height="100" class="h-16 md:h-24 w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter drop-shadow-xl">
             </a>
 
             <!-- Mobile Menu Toggle Button -->
@@ -940,19 +972,19 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
                              @click.away="openHome = false"
                              class="absolute left-0 top-full pt-4 w-52 z-50">
                             <div class="bg-[#181d26]/75 border border-white/20 text-white rounded-2xl shadow-[0_20px_45px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.25)] overflow-hidden text-xs font-bold py-2 backdrop-blur-2xl">
-                                <a href="index#home" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
+                                <a href="/#home" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
                                     <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
                                     <span x-text="text.nav_home[lang]">Home</span>
                                 </a>
-                                <a href="index#about-me" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
+                                <a href="/#about-me" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
                                     <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
                                     <span x-text="text.nav_about[lang]">About Me</span>
                                 </a>
-                                <a href="index#testimonials" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
+                                <a href="/#testimonials" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
                                     <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
                                     <span x-text="text.testi_badge ? text.testi_badge[lang] : 'Testimonials'">Testimonials</span>
                                 </a>
-                                <a href="index#our-work" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
+                                <a href="/#our-work" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
                                     <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
                                     <span x-text="text.work_badge ? text.work_badge[lang] : 'Our Best Work'">Our Best Work</span>
                                 </a>
@@ -978,21 +1010,21 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
                              @click.away="openServices = false"
                              class="absolute left-0 top-full pt-4 w-64 z-50">
                             <div class="bg-[#181d26]/75 border border-white/20 text-white rounded-2xl shadow-[0_20px_45px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.25)] overflow-hidden text-xs font-bold py-2 backdrop-blur-2xl">
-                                <a href="services#personal-branding" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-orange-600/90 transition border-b border-white/5">
+                                <a href="/services#personal-branding" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-orange-600/90 transition border-b border-white/5">
                                     <span class="w-2 h-2 rounded-full bg-orange-500 shrink-0"></span>
                                     <div>
                                         <div class="font-bold text-white" x-text="text.s1_title ? text.s1_title[lang] : 'Personal Branding'">Personal Branding</div>
                                         <div class="text-[10px] text-gray-400 font-normal">Profile sites for professionals</div>
                                     </div>
                                 </a>
-                                <a href="services#corporate-branding" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-orange-600/90 transition border-b border-white/5">
+                                <a href="/services#corporate-branding" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-orange-600/90 transition border-b border-white/5">
                                     <span class="w-2 h-2 rounded-full bg-orange-500 shrink-0"></span>
                                     <div>
                                         <div class="font-bold text-white" x-text="text.s2_title ? text.s2_title[lang] : 'Corporate Branding'">Corporate Branding</div>
                                         <div class="text-[10px] text-gray-400 font-normal">Digital corporate identity</div>
                                     </div>
                                 </a>
-                                <a href="services#business-system" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-orange-600/90 transition">
+                                <a href="/services#business-system" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-orange-600/90 transition">
                                     <span class="w-2 h-2 rounded-full bg-orange-500 shrink-0"></span>
                                     <div>
                                         <div class="font-bold text-white" x-text="text.s3_title ? text.s3_title[lang] : 'Business System'">Business System</div>
@@ -1004,13 +1036,13 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
                     </div>
 
                     <!-- Portfolio Link -->
-                    <a href="portfolio" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_portfolio ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.nav_portfolio[lang]">Portfolio</a>
+                    <a href="/portfolio" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_portfolio ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.nav_portfolio[lang]">Portfolio</a>
 
                     <!-- Pricing Link -->
-                    <a href="pricing" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_pricing ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</a>
+                    <a href="/pricing" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_pricing ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</a>
 
                     <!-- FAQ Link -->
-                    <a href="faq" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_faq ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
+                    <a href="/faq" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_faq ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
 
                 </div>
 
@@ -1051,19 +1083,19 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
              @click.away="mobileMenu = false"
              class="mt-4 w-full bg-[#1e2430]/80 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-[0_25px_50px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.2)] p-6 flex flex-col gap-3.5 items-center md:hidden pointer-events-auto">
             
-            <a href="index" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_home ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_home[lang]">Home</a>
-            <a href="index#testimonials" class="text-xs text-gray-300 hover:text-orange-400 font-semibold">↳ <span x-text="text.testi_badge ? text.testi_badge[lang] : 'Testimonials'">Testimonials</span></a>
+            <a href="/" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_home ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_home[lang]">Home</a>
+            <a href="/#testimonials" class="text-xs text-gray-300 hover:text-orange-400 font-semibold">↳ <span x-text="text.testi_badge ? text.testi_badge[lang] : 'Testimonials'">Testimonials</span></a>
             
             <div class="w-full flex flex-col items-center gap-1.5 bg-black/25 p-3 rounded-2xl border border-white/10">
                 <span class="text-[11px] font-bold text-orange-400 uppercase tracking-widest" x-text="text.nav_services[lang]">Services</span>
-                <a href="services#personal-branding" class="text-xs text-gray-300 hover:text-white" x-text="text.s1_title ? text.s1_title[lang] : 'Personal Branding'">Personal Branding</a>
-                <a href="services#corporate-branding" class="text-xs text-gray-300 hover:text-white" x-text="text.s2_title ? text.s2_title[lang] : 'Corporate Branding'">Corporate Branding</a>
-                <a href="services#business-system" class="text-xs text-gray-300 hover:text-white" x-text="text.s3_title ? text.s3_title[lang] : 'Business System'">Business System</a>
+                <a href="/services#personal-branding" class="text-xs text-gray-300 hover:text-white" x-text="text.s1_title ? text.s1_title[lang] : 'Personal Branding'">Personal Branding</a>
+                <a href="/services#corporate-branding" class="text-xs text-gray-300 hover:text-white" x-text="text.s2_title ? text.s2_title[lang] : 'Corporate Branding'">Corporate Branding</a>
+                <a href="/services#business-system" class="text-xs text-gray-300 hover:text-white" x-text="text.s3_title ? text.s3_title[lang] : 'Business System'">Business System</a>
             </div>
 
-            <a href="portfolio" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_portfolio ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_portfolio[lang]">Portfolio</a>
-            <a href="pricing" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_pricing ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</a>
-            <a href="faq" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_faq ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
+            <a href="/portfolio" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_portfolio ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_portfolio[lang]">Portfolio</a>
+            <a href="/pricing" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_pricing ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</a>
+            <a href="/faq" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_faq ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
             
             <div class="h-px bg-white/15 w-full my-1"></div>
             

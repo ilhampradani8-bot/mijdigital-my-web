@@ -21,7 +21,7 @@
   font-size: 28px;
   flex-shrink: 0;
 }
-.cta-text h4 {
+.cta-text h3 {
   color: #fff;
   font-size: 18px;
   font-weight: 700;
@@ -194,21 +194,21 @@
                 <div class="single-cta">
                     <i class="fas fa-map-marker-alt"></i>
                     <div class="cta-text">
-                        <h4 x-text="text?.cta_find_title?.[lang] || 'Find Us'">Find Us</h4>
+                        <h3 x-text="text?.cta_find_title?.[lang] || 'Find Us'">Find Us</h3>
                         <span x-text="text?.cta_find_val?.[lang] || 'Kuala Lumpur, Malaysia'">Kuala Lumpur, Malaysia</span>
                     </div>
                 </div>
                 <div class="single-cta">
                     <i class="fas fa-phone"></i>
                     <div class="cta-text">
-                        <h4 x-text="text?.cta_call_title?.[lang] || 'Call Us'">Call Us</h4>
+                        <h3 x-text="text?.cta_call_title?.[lang] || 'Call Us'">Call Us</h3>
                         <span>+60 11-5588 6905</span>
                     </div>
                 </div>
                 <div class="single-cta">
                     <i class="far fa-envelope-open"></i>
                     <div class="cta-text">
-                        <h4 x-text="text?.cta_mail_title?.[lang] || 'Mail Us'">Mail Us</h4>
+                        <h3 x-text="text?.cta_mail_title?.[lang] || 'Mail Us'">Mail Us</h3>
                         <span>info@mijdigital.my</span>
                     </div>
                 </div>
@@ -227,7 +227,7 @@
                     <div class="lg:col-span-4">
                         <div class="footer-widget">
                             <div class="footer-logo flex items-center mb-6">
-                                <a href="index" class="inline-block">
+                                <a href="/" class="inline-block">
                                     <img src="mij-logo.webp" width="160" height="80" loading="lazy" class="h-16 md:h-20 w-auto object-contain transition-transform duration-200 hover:scale-105" alt="MIJ Digital Logo">
                                 </a>
                             </div>
@@ -253,15 +253,15 @@
                                 <h3 x-text="text?.ft_useful_links?.[lang] || 'Useful Links'">Useful Links</h3>
                             </div>
                             <ul>
-                                <li><a href="index" x-text="text?.nav_home?.[lang] || 'Home'">Home</a></li>
-                                <li><a href="index#about-me" x-text="text?.nav_about?.[lang] || 'About Us'">About Us</a></li>
-                                <li><a href="services" x-text="text?.nav_services?.[lang] || 'Services'">Services</a></li>
-                                <li><a href="portfolio" x-text="text?.nav_portfolio?.[lang] || 'Portfolio'">Portfolio</a></li>
-                                <li><a href="faq" x-text="text?.nav_faq?.[lang] || 'FAQ'">FAQ</a></li>
+                                <li><a href="/" x-text="text?.nav_home?.[lang] || 'Home'">Home</a></li>
+                                <li><a href="/#about-me" x-text="text?.nav_about?.[lang] || 'About Us'">About Us</a></li>
+                                <li><a href="/services" x-text="text?.nav_services?.[lang] || 'Services'">Services</a></li>
+                                <li><a href="/portfolio" x-text="text?.nav_portfolio?.[lang] || 'Portfolio'">Portfolio</a></li>
+                                <li><a href="/faq" x-text="text?.nav_faq?.[lang] || 'FAQ'">FAQ</a></li>
                                 <li><a href="https://tradingsafe.mijdigital.my" target="_blank" class="text-orange-600 font-bold">TradingSafe</a></li>
-                                <li><a href="privacy" x-text="text?.ft_privacy?.[lang] || 'Privacy'">Privacy</a></li>
-                                <li><a href="terms" x-text="text?.ft_terms?.[lang] || 'Terms'">Terms</a></li>
-                                <li><a href="cookies" x-text="text?.ft_cookies?.[lang] || 'Cookies'">Cookies</a></li>
+                                <li><a href="/privacy" x-text="text?.ft_privacy?.[lang] || 'Privacy'">Privacy</a></li>
+                                <li><a href="/terms" x-text="text?.ft_terms?.[lang] || 'Terms'">Terms</a></li>
+                                <li><a href="/cookies" x-text="text?.ft_cookies?.[lang] || 'Cookies'">Cookies</a></li>
                                 <li><a href="https://wa.me/601155886905" target="_blank" x-text="text?.nav_chat?.[lang] || 'Contact'">Contact</a></li>
                             </ul>
                         </div>
@@ -280,7 +280,8 @@
                             </div>
                             <div class="subscribe-form">
                                 <form action="https://wa.me/601155886905" method="get" target="_blank">
-                                    <input type="email" placeholder="Email Address" required>
+                                    <label for="newsletter-email" class="sr-only">Email Address</label>
+                                    <input id="newsletter-email" type="email" placeholder="Email Address" aria-label="Email Address" required>
                                     <button type="submit" aria-label="Subscribe"><i class="fab fa-telegram-plane"></i></button>
                                 </form>
                             </div>
@@ -296,14 +297,14 @@
             <div class="max-w-7xl mx-auto px-6">
                 <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                     <div class="copyright-text text-center md:text-left">
-                        <p>Copyright &copy; 2026, All Rights Reserved <a href="index">MIJ Digital ENT.</a></p>
+                        <p>Copyright &copy; 2026, All Rights Reserved <a href="/">MIJ Digital ENT.</a></p>
                     </div>
                     <div class="footer-menu flex items-center gap-4">
                         <ul>
-                            <li><a href="index" x-text="text?.nav_home?.[lang] || 'Home'">Home</a></li>
-                            <li><a href="terms" x-text="text?.ft_terms?.[lang] || 'Terms'">Terms</a></li>
-                            <li><a href="privacy" x-text="text?.ft_privacy?.[lang] || 'Privacy'">Privacy</a></li>
-                            <li><a href="cookies" x-text="text?.ft_cookies?.[lang] || 'Cookies'">Cookies</a></li>
+                            <li><a href="/" x-text="text?.nav_home?.[lang] || 'Home'">Home</a></li>
+                            <li><a href="/terms" x-text="text?.ft_terms?.[lang] || 'Terms'">Terms</a></li>
+                            <li><a href="/privacy" x-text="text?.ft_privacy?.[lang] || 'Privacy'">Privacy</a></li>
+                            <li><a href="/cookies" x-text="text?.ft_cookies?.[lang] || 'Cookies'">Cookies</a></li>
                         </ul>
                         <a href="#" @click.prevent="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-xs font-bold text-orange-600 hover:text-orange-700 transition ml-4 uppercase tracking-wider">Back to Top ↑</a>
                     </div>
