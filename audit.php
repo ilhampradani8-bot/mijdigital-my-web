@@ -5,53 +5,60 @@ $pageKeywords = 'seo checker malaysia, geo checker, ai search readiness, semak w
 include 'header.php';
 ?>
 
-<main class="min-h-screen bg-[#FFFBF5] text-gray-900 pt-28 sm:pt-36 pb-20"
+<main class="min-h-screen bg-[#ffffff] text-gray-900 pt-28 sm:pt-36 pb-20"
       x-data="geoAudit()">
 
     <!-- Hero & URL Analyzer Form -->
-    <section class="max-w-5xl mx-auto px-6 text-center">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-600/10 border border-orange-500/30 text-orange-600 text-xs font-bold uppercase tracking-widest mb-5">
-            <span class="w-2 h-2 rounded-full bg-orange-600 animate-pulse"></span>
-            <span>Free SEO, GEO &amp; AI Readiness Checker</span>
+    <section class="max-w-7xl mx-auto px-5 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-7 text-left">
+                <h1 class="font-modernica text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-gray-900 leading-tight mb-4">
+                    Semak Skor <span class="text-orange-600">SEO, GEO &amp; AI</span> Website Anda
+                </h1>
+                <p class="text-gray-600 text-sm sm:text-base max-w-2xl mb-8 leading-relaxed">
+                    Uji bagaimana Google, ChatGPT, Perplexity, dan Gemini membaca laman web anda — lengkap dengan semakan <strong>JSON-LD</strong>, <strong>Security Headers</strong>, <strong>robots.txt AI</strong>, dan <strong>Email DNS (DMARC/MTA-STS)</strong>.
+                </p>
+
+                <!-- Search Box -->
+                <form @submit.prevent="runAudit()" class="max-w-2xl bg-white p-2 sm:p-2.5 rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-gray-200 flex flex-col sm:flex-row gap-2">
+                    <label for="audit-url-input" class="sr-only">Website URL</label>
+                    <input id="audit-url-input"
+                           type="text"
+                           x-model="url"
+                           placeholder="Masukkan URL (cth: https://mijdigital.my)"
+                           aria-label="Website URL"
+                           required
+                           class="flex-1 px-5 py-3 text-sm sm:text-base text-gray-900 bg-transparent focus:outline-none rounded-full">
+                    <button type="submit"
+                            :disabled="loading"
+                            class="px-7 py-3 bg-orange-600 hover:bg-orange-500 disabled:opacity-60 text-white font-modernica font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full shadow-lg transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+                        <svg x-show="loading" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" x-cloak>
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+                        </svg>
+                        <span x-text="loading ? 'Mengimbas...' : 'Analisis Percuma →'">Analisis Percuma →</span>
+                    </button>
+                </form>
+
+                <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-gray-500">
+                    <span>Cuba contoh:</span>
+                    <button type="button" @click="url = 'https://mijdigital.my'; runAudit()" class="px-3 py-1 rounded-full bg-white border border-gray-200 hover:border-orange-500 hover:text-orange-600 font-semibold transition cursor-pointer">
+                        mijdigital.my
+                    </button>
+                </div>
+
+                <!-- Error Message -->
+                <div x-show="error" x-cloak class="max-w-2xl mt-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium" x-text="error"></div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                <img src="/ornamen-3d/Card_Website_Custom.webp"
+                     alt="Custom Website SEO & GEO Audit MIJ Digital"
+                     width="912"
+                     height="1050"
+                     class="w-full max-w-[280px] sm:max-w-[400px] h-auto object-contain mx-auto block select-none">
+            </div>
         </div>
-
-        <h1 class="font-modernica text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-gray-900 leading-tight mb-4">
-            Semak Skor <span class="text-orange-600">SEO, GEO &amp; AI</span> Website Anda
-        </h1>
-        <p class="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-            Uji bagaimana Google, ChatGPT, Perplexity, dan Gemini membaca laman web anda — lengkap dengan semakan <strong>JSON-LD</strong>, <strong>Security Headers</strong>, <strong>robots.txt AI</strong>, dan <strong>Email DNS (DMARC/MTA-STS)</strong>.
-        </p>
-
-        <!-- Search Box -->
-        <form @submit.prevent="runAudit()" class="max-w-2xl mx-auto bg-white p-2 sm:p-2.5 rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-gray-200 flex flex-col sm:flex-row gap-2">
-            <label for="audit-url-input" class="sr-only">Website URL</label>
-            <input id="audit-url-input"
-                   type="text"
-                   x-model="url"
-                   placeholder="Masukkan URL (cth: https://mijdigital.my)"
-                   aria-label="Website URL"
-                   required
-                   class="flex-1 px-5 py-3 text-sm sm:text-base text-gray-900 bg-transparent focus:outline-none rounded-full">
-            <button type="submit"
-                    :disabled="loading"
-                    class="px-7 py-3 bg-orange-600 hover:bg-orange-500 disabled:opacity-60 text-white font-modernica font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full shadow-lg transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
-                <svg x-show="loading" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" x-cloak>
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
-                </svg>
-                <span x-text="loading ? 'Mengimbas...' : 'Analisis Percuma →'">Analisis Percuma →</span>
-            </button>
-        </form>
-
-        <div class="mt-4 flex flex-wrap justify-center items-center gap-3 text-xs text-gray-500">
-            <span>Cuba contoh:</span>
-            <button type="button" @click="url = 'https://mijdigital.my'; runAudit()" class="px-3 py-1 rounded-full bg-white border border-gray-200 hover:border-orange-500 hover:text-orange-600 font-semibold transition cursor-pointer">
-                mijdigital.my
-            </button>
-        </div>
-
-        <!-- Error Message -->
-        <div x-show="error" x-cloak class="max-w-2xl mx-auto mt-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium" x-text="error"></div>
     </section>
 
     <!-- Results Section -->
@@ -220,20 +227,37 @@ include 'header.php';
         </div>
     </section>
 
-    <!-- Static SEO/GEO Explanation (Always visible for visitors & AI crawlers) -->
-    <section class="max-w-5xl mx-auto px-6 mt-16">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
-                <h2 class="font-modernica font-bold text-lg text-gray-900 mb-2">SEO Fundamentals</h2>
-                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Menilai title tag, meta description, canonical, redirect www/non-www, Open Graph, robots.txt, sitemap.xml, dan halaman 404.</p>
+    <!-- 3 Animated WebP Explainers (SEO, AEO, GEO) -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-6 mt-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-6">
+            <div class="flex flex-col">
+                <img src="/assets/seo.webp" alt="Apa itu SEO" width="450" height="800" loading="lazy" class="w-full max-h-[380px] sm:max-h-[300px] object-contain mb-4">
+                <span class="text-[11px] font-black uppercase tracking-widest text-orange-600 mb-1">01 &middot; SEO</span>
+                <h2 class="font-modernica font-bold text-lg text-gray-900 mb-1.5">Search Engine Optimization</h2>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    <span x-show="lang === 'ENG'">Optimizing technical structure, meta tags, speed, and backlinks so your site ranks higher on Google Search.</span>
+                    <span x-show="lang === 'BM'">Mengoptimumkan struktur teknikal, meta tag, kelajuan, dan pautan supaya website anda berada di kedudukan teratas Google Search.</span>
+                </p>
             </div>
-            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
-                <h2 class="font-modernica font-bold text-lg text-gray-900 mb-2">GEO &amp; AI Readiness</h2>
-                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Menyemak akses OAI-SearchBot &amp; Claude-SearchBot, fail llms.txt, kekayaan teks HTML statis, serta kebolehbacaan pautan &amp; butang.</p>
+
+            <div class="flex flex-col">
+                <img src="/assets/aeo.webp" alt="Apa itu AEO" width="450" height="800" loading="lazy" class="w-full max-h-[380px] sm:max-h-[300px] object-contain mb-4">
+                <span class="text-[11px] font-black uppercase tracking-widest text-orange-600 mb-1">02 &middot; AEO</span>
+                <h2 class="font-modernica font-bold text-lg text-gray-900 mb-1.5">Answer Engine Optimization</h2>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    <span x-show="lang === 'ENG'">Structuring clear answers and FAQ schema so Google AI Overviews and voice assistants quote your content directly.</span>
+                    <span x-show="lang === 'BM'">Menyusun jawapan terus dan schema FAQ berstruktur supaya Google AI Overviews dan pembantu suara memetik jawapan anda secara langsung.</span>
+                </p>
             </div>
-            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
-                <h2 class="font-modernica font-bold text-lg text-gray-900 mb-2">Security &amp; Email DNS</h2>
-                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Mengesahkan header keselamatan (HSTS, CSP, nosniff, X-Frame-Options), security.txt, serta rekod SPF, DMARC, dan MTA-STS.</p>
+
+            <div class="flex flex-col">
+                <img src="/assets/geo.webp" alt="Apa itu GEO" width="450" height="800" loading="lazy" class="w-full max-h-[380px] sm:max-h-[300px] object-contain mb-4">
+                <span class="text-[11px] font-black uppercase tracking-widest text-orange-600 mb-1">03 &middot; GEO</span>
+                <h2 class="font-modernica font-bold text-lg text-gray-900 mb-1.5">Generative Engine Optimization</h2>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    <span x-show="lang === 'ENG'">Making your brand readable and citable by ChatGPT, Perplexity, and Gemini through entity authority and llms.txt.</span>
+                    <span x-show="lang === 'BM'">Menjadikan jenama anda mudah dibaca dan dirujuk oleh ChatGPT, Perplexity, serta Gemini melalui autoriti entiti dan llms.txt.</span>
+                </p>
             </div>
         </div>
     </section>
