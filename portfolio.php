@@ -131,9 +131,13 @@ if (file_exists($dataFile)) {
     .material-card {
         position: relative;
         height: 0;
-        padding-bottom: calc(100% - 16px);
+        padding-bottom: 62%;
         margin-bottom: 5.5em;
         font-family: 'Outfit', 'Inter', sans-serif;
+        transition: padding-bottom 0.3s ease;
+    }
+    .material-card.mc-active {
+        padding-bottom: 88%;
     }
     .material-card h2 {
         position: absolute;
