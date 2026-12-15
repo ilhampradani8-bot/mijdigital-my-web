@@ -268,7 +268,7 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
         /* CodePen 3D Card Styling for mySwiper */
         .mySwiper {
             width: 100%;
-            padding-top: 10px;
+            padding-top: 28px;
             padding-bottom: 50px;
         }
 
@@ -278,13 +278,12 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
             background: transparent !important;
             border: none !important;
             padding: 0 !important;
-            filter: blur(4px);
-            opacity: 0.55;
-            transition: filter 0.5s ease, opacity 0.5s ease, transform 0.5s ease;
+            opacity: 0.6;
+            will-change: transform, opacity;
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
         .mySwiper .swiper-slide-active {
-            filter: blur(0px) !important;
             opacity: 1 !important;
         }
 
@@ -303,64 +302,49 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
             background-color: #121212;
             overflow: hidden;
             border-radius: 16px;
-            box-shadow: rgba(0, 0, 0, 0.8) 0 30px 60px 0, inset #333 0 0 0 5px, inset rgba(255, 255, 255, 0.4) 0 0 0 6px;
-            transition: all 0.8s cubic-bezier(0.445, 0.05, 0.55, 0.95);
+            box-shadow: rgba(0, 0, 0, 0.75) 0 20px 45px 0, inset #333 0 0 0 4px, inset rgba(255, 255, 255, 0.35) 0 0 0 5px;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
         }
 
         .card-wrap-3d:hover .card-3d,
         .swiper-slide-active .card-3d {
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 1.5s cubic-bezier(0.23, 1, 0.32, 1);
-            box-shadow: rgba(234, 88, 12, 0.45) 0 0 40px 5px, rgba(255, 255, 255, 0.9) 0 0 0 1px, rgba(0, 0, 0, 0.9) 0 30px 60px 0, inset #ea580c 0 0 0 5px, inset #ffffff 0 0 0 6px;
+            box-shadow: rgba(234, 88, 12, 0.35) 0 0 28px 2px, rgba(255, 255, 255, 0.85) 0 0 0 1px, rgba(0, 0, 0, 0.85) 0 24px 50px 0, inset #ea580c 0 0 0 4px, inset #ffffff 0 0 0 5px;
         }
 
         .card-3d-bg {
-            opacity: 0.5;
             position: absolute;
-            top: -20px; left: -20px;
-            width: calc(100% + 40px);
-            height: calc(100% + 40px);
+            inset: 0;
+            width: 100%;
+            height: 100%;
             background: radial-gradient(circle at 50% 30%, rgba(234, 88, 12, 0.35), transparent 70%), linear-gradient(180deg, #1c1c1e 0%, #0a0a0a 100%);
             background-repeat: no-repeat;
             background-position: center;
             background-size: cover;
-            transition: all 0.8s cubic-bezier(0.445, 0.05, 0.55, 0.95);
-            opacity: 0.7;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            opacity: 0.75;
+            will-change: transform;
         }
 
         .card-wrap-3d:hover .card-3d-bg,
         .swiper-slide-active .card-3d-bg {
             opacity: 0.9;
-            transform: scale(1.08);
+            transform: scale(1.04);
         }
 
         .card-3d-info {
-            padding: 24px;
+            padding: 36px 24px 28px;
             position: absolute;
             bottom: 0; left: 0; width: 100%;
             color: #fff;
-            transform: translateY(12%);
-            transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.68) 65%, transparent 100%);
+            transform: translateY(0);
+            transition: transform 0.35s ease;
             text-align: left;
             z-index: 2;
         }
         
         .card-3d-info::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; z-index: 0;
-            width: 100%; height: 100%;
-            background-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.9) 100%);
-            background-blend-mode: overlay;
-            opacity: 0;
-            transform: translateY(100%);
-            transition: all 0.8s cubic-bezier(0.445, 0.05, 0.55, 0.95);
-        }
-
-        .card-wrap-3d:hover .card-3d-info::after,
-        .swiper-slide-active .card-3d-info::after {
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-            opacity: 1;
-            transform: translateY(0);
+            display: none;
         }
 
         .card-3d-info * {
@@ -369,9 +353,9 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
         }
 
         .card-3d-info p {
-            opacity: 0;
+            opacity: 0.92;
             text-shadow: rgba(0, 0, 0, 1) 0 2px 4px;
-            transition: opacity 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+            transition: opacity 0.3s ease;
         }
 
         .card-wrap-3d:hover .card-3d-info p,
@@ -1093,11 +1077,11 @@ $is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
                     <!-- Pricing Link -->
                     <a href="/pricing" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_pricing ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</a>
 
-                    <!-- FAQ Link -->
-                    <a href="/faq" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_faq ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
-
                     <!-- Free SEO/GEO Audit Link -->
                     <a href="/audit" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_audit ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-orange-400 hover:text-orange-300'; ?>">Free Audit</a>
+
+                    <!-- FAQ Link -->
+                    <a href="/faq" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_faq ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
 
                 </div>
 
@@ -1127,41 +1111,168 @@ $is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
 
         </div>
 
-        <!-- Mobile Drawer Menu -->
-        <div x-show="mobileMenu" 
-             x-transition:enter="transition ease-out duration-250"
-             x-transition:enter-start="opacity-0 scale-95 -translate-y-4"
-             x-transition:enter-end="opacity-100 scale-100 translate-y-0"
-             x-transition:leave="transition ease-in duration-150"
-             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
-             x-transition:leave-end="opacity-0 scale-95 -translate-y-4"
+        <!-- Mobile Drawer Menu (Makisu 3D Dropdown) -->
+        <style>
+            .makisu-nav {
+                perspective: 1200px;
+                transform-style: preserve-3d;
+            }
+            .makisu-list {
+                transform-style: preserve-3d;
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                border-radius: 18px;
+                overflow: visible;
+            }
+            .makisu-list dt {
+                transform: translateZ(0.3px);
+                background: linear-gradient(135deg, #ea580c, #c2410c);
+                color: #fff;
+                padding: 12px 18px;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                border-radius: 14px 14px 0 0;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+            }
+            .makisu-list dd {
+                margin: 0;
+                transform-origin: 50% 0%;
+                transform-style: preserve-3d;
+                backface-visibility: hidden;
+                position: relative;
+                border-top: 1px dashed rgba(255,255,255,0.14);
+                background: #181d26;
+                opacity: 0;
+                transform: rotateX(-90deg);
+            }
+            .makisu-list dd:last-child {
+                border-radius: 0 0 14px 14px;
+                overflow: hidden;
+            }
+            .makisu-list dd::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(0,0,0,0.32);
+                pointer-events: none;
+                opacity: 1;
+            }
+            .makisu-list.is-open dd:first-of-type {
+                animation: makisu-unfold-first 0.48s ease-out forwards;
+            }
+            .makisu-list.is-open dd:not(:first-of-type) {
+                animation: makisu-unfold 0.52s ease-out forwards;
+            }
+            .makisu-list.is-open dd:nth-of-type(1) { animation-delay: 0.02s; }
+            .makisu-list.is-open dd:nth-of-type(2) { animation-delay: 0.08s; }
+            .makisu-list.is-open dd:nth-of-type(3) { animation-delay: 0.14s; }
+            .makisu-list.is-open dd:nth-of-type(4) { animation-delay: 0.20s; }
+            .makisu-list.is-open dd:nth-of-type(5) { animation-delay: 0.26s; }
+            .makisu-list.is-open dd:nth-of-type(6) { animation-delay: 0.32s; }
+            .makisu-list.is-open dd:nth-of-type(7) { animation-delay: 0.38s; }
+            .makisu-list.is-open dd:nth-of-type(8) { animation-delay: 0.44s; }
+            .makisu-list.is-open dd::after {
+                animation: makisu-shade 0.45s ease-out forwards;
+                animation-delay: inherit;
+            }
+            @keyframes makisu-unfold-first {
+                0%   { opacity: 0; transform: rotateX(-90deg); }
+                55%  { opacity: 1; transform: rotateX(22deg); }
+                100% { opacity: 1; transform: rotateX(0deg); }
+            }
+            @keyframes makisu-unfold {
+                0%   { opacity: 0; transform: rotateX(-120deg); }
+                60%  { opacity: 1; transform: rotateX(18deg); }
+                100% { opacity: 1; transform: rotateX(0deg); }
+            }
+            @keyframes makisu-shade {
+                0%   { opacity: 1; }
+                100% { opacity: 0; }
+            }
+            .makisu-link {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 18px;
+                color: #f3f4f6;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                transition: text-indent 0.2s ease, background 0.2s ease, color 0.2s ease;
+            }
+            .makisu-link:hover, .makisu-link:active {
+                background: #ea580c;
+                color: #ffffff;
+                text-indent: 8px;
+            }
+        </style>
+
+        <div x-show="mobileMenu"
+             x-cloak
              @click.away="mobileMenu = false"
-             class="mt-4 w-full bg-[#1e2430]/80 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-[0_25px_50px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.2)] p-6 flex flex-col gap-3.5 items-center md:hidden pointer-events-auto">
-            
-            <a href="/" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_home ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_home[lang]">Home</a>
-            <a href="/#testimonials" class="text-xs text-gray-300 hover:text-orange-400 font-semibold">↳ <span x-text="text.testi_badge ? text.testi_badge[lang] : 'Testimonials'">Testimonials</span></a>
-            
-            <div class="w-full flex flex-col items-center gap-1.5 bg-black/25 p-3 rounded-2xl border border-white/10">
-                <span class="text-[11px] font-bold text-orange-400 uppercase tracking-widest" x-text="text.nav_services[lang]">Services</span>
-                <a href="/services#personal-branding" class="text-xs text-gray-300 hover:text-white" x-text="text.s1_title ? text.s1_title[lang] : 'Personal Branding'">Personal Branding</a>
-                <a href="/services#corporate-branding" class="text-xs text-gray-300 hover:text-white" x-text="text.s2_title ? text.s2_title[lang] : 'Corporate Branding'">Corporate Branding</a>
-                <a href="/services#business-system" class="text-xs text-gray-300 hover:text-white" x-text="text.s3_title ? text.s3_title[lang] : 'Business System'">Business System</a>
-            </div>
-
-            <a href="/portfolio" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_portfolio ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_portfolio[lang]">Portfolio</a>
-            <a href="/pricing" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_pricing ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</a>
-            <a href="/faq" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_faq ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
-            <a href="/audit" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_audit ? 'bg-orange-600 text-white font-black' : 'text-orange-400 hover:text-orange-300'; ?>">Free SEO/GEO Audit</a>
-            
-            <div class="h-px bg-white/15 w-full my-1"></div>
-            
-            <div class="flex justify-center gap-3 w-full">
-                 <button @click="lang = 'ENG'" :class="lang === 'ENG' ? 'bg-orange-600 text-white' : 'bg-gray-700/80 text-gray-300 border border-white/10'" class="px-5 py-2 rounded-full font-bold text-xs">ENG</button>
-                 <button @click="lang = 'BM'" :class="lang === 'BM' ? 'bg-orange-600 text-white' : 'bg-gray-700/80 text-gray-300 border border-white/10'" class="px-5 py-2 rounded-full font-bold text-xs">BM</button>
-            </div>
-
-            <a href="https://wa.me/601155886905" class="w-full py-3 bg-orange-600 text-white font-bold uppercase tracking-wider text-xs flex justify-center items-center gap-2 rounded-full hover:bg-orange-500 transition shadow-lg">
-                <span x-text="text.nav_chat[lang]">Chat</span> 
-            </a>
+             class="makisu-nav mt-3 w-full max-w-sm ml-auto md:hidden pointer-events-auto">
+            <dl class="makisu-list" :class="mobileMenu ? 'is-open' : ''">
+                <dt>
+                    <span>MIJ Digital Menu</span>
+                    <button type="button" @click="mobileMenu = false" aria-label="Tutup menu" class="text-white/90 hover:text-white text-sm font-black px-1">✕</button>
+                </dt>
+                <dd>
+                    <a href="/" @click="mobileMenu = false" class="makisu-link <?php echo $is_home ? 'bg-orange-600/90 text-white' : ''; ?>">
+                        <span x-text="text.nav_home[lang]">Home</span>
+                        <span class="text-orange-400 text-xs">→</span>
+                    </a>
+                </dd>
+                <dd>
+                    <a href="/services" @click="mobileMenu = false" class="makisu-link <?php echo $is_services ? 'bg-orange-600/90 text-white' : ''; ?>">
+                        <span x-text="text.nav_services[lang]">Services</span>
+                        <span class="text-orange-400 text-xs">→</span>
+                    </a>
+                </dd>
+                <dd>
+                    <a href="/portfolio" @click="mobileMenu = false" class="makisu-link <?php echo $is_portfolio ? 'bg-orange-600/90 text-white' : ''; ?>">
+                        <span x-text="text.nav_portfolio[lang]">Portfolio</span>
+                        <span class="text-orange-400 text-xs">→</span>
+                    </a>
+                </dd>
+                <dd>
+                    <a href="/pricing" @click="mobileMenu = false" class="makisu-link <?php echo $is_pricing ? 'bg-orange-600/90 text-white' : ''; ?>">
+                        <span x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
+                        <span class="text-orange-400 text-xs">→</span>
+                    </a>
+                </dd>
+                <dd>
+                    <a href="/audit" @click="mobileMenu = false" class="makisu-link <?php echo $is_audit ? 'bg-orange-600/90 text-white' : 'text-orange-400'; ?>">
+                        <span>Free SEO/GEO Audit</span>
+                        <span class="text-orange-400 text-xs">→</span>
+                    </a>
+                </dd>
+                <dd>
+                    <a href="/faq" @click="mobileMenu = false" class="makisu-link <?php echo $is_faq ? 'bg-orange-600/90 text-white' : ''; ?>">
+                        <span x-text="text.nav_faq[lang]">FAQ</span>
+                        <span class="text-orange-400 text-xs">→</span>
+                    </a>
+                </dd>
+                <dd>
+                    <div class="flex items-center justify-between px-4 py-2.5 bg-[#12161f]">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Language</span>
+                        <div class="flex gap-2">
+                            <button type="button" @click="lang = 'ENG'" :class="lang === 'ENG' ? 'bg-orange-600 text-white' : 'bg-gray-700/80 text-gray-300'" class="px-3.5 py-1 rounded-full font-bold text-xs">ENG</button>
+                            <button type="button" @click="lang = 'BM'" :class="lang === 'BM' ? 'bg-orange-600 text-white' : 'bg-gray-700/80 text-gray-300'" class="px-3.5 py-1 rounded-full font-bold text-xs">BM</button>
+                        </div>
+                    </div>
+                </dd>
+                <dd>
+                    <a href="https://wa.me/601155886905" target="_blank" class="makisu-link bg-orange-600/95 text-white justify-center gap-2">
+                        <span x-text="text.nav_chat[lang]">Chat WhatsApp</span>
+                    </a>
+                </dd>
+            </dl>
         </div>
     </header>

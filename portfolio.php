@@ -67,10 +67,10 @@ if (file_exists($dataFile)) {
                  current: 0,
                  paused: false,
                  slides: [
-                     { src: '/ornamen-3d/AB_Malaya.jpg', title: 'AB Malaya' },
-                     { src: '/ornamen-3d/BS_Kewangan.jpg', title: 'BS Kewangan' },
-                     { src: '/ornamen-3d/Naquiddin_Razak.jpg', title: 'Naquiddin Razak' },
-                     { src: '/ornamen-3d/Hafiz_Mazhanafi.jpg', title: 'Hafiz Mazhanafi' }
+                     { src: '/ornamen-3d/AB_Malaya.webp', title: 'AB Malaya' },
+                     { src: '/ornamen-3d/BS_Kewangan.webp', title: 'BS Kewangan' },
+                     { src: '/ornamen-3d/Naquiddin_Razak.webp', title: 'Naquiddin Razak' },
+                     { src: '/ornamen-3d/Hafiz_Mazhanafi.webp', title: 'Hafiz Mazhanafi' }
                  ],
                  next() { this.current = (this.current + 1) % this.slides.length; },
                  prev() { this.current = (this.current - 1 + this.slides.length) % this.slides.length; },
@@ -92,9 +92,10 @@ if (file_exists($dataFile)) {
                              x-transition:leave-start="opacity-100"
                              x-transition:leave-end="opacity-0"
                              :src="slide.src"
+                             alt="Portfolio 3D Showcase"
                              :alt="slide.title"
-                             width="1653"
-                             height="2274"
+                             width="900"
+                             height="1238"
                              class="absolute inset-0 w-full h-full object-contain">
                     </template>
                 </div>
@@ -131,13 +132,13 @@ if (file_exists($dataFile)) {
     .material-card {
         position: relative;
         height: 0;
-        padding-bottom: 62%;
+        padding-bottom: 58%;
         margin-bottom: 5.5em;
         font-family: 'Outfit', 'Inter', sans-serif;
         transition: padding-bottom 0.3s ease;
     }
     .material-card.mc-active {
-        padding-bottom: 88%;
+        padding-bottom: 92%;
     }
     .material-card h2 {
         position: absolute;
@@ -255,12 +256,16 @@ if (file_exists($dataFile)) {
         width: 100%;
         height: 100%;
         z-index: 3;
-        background: #f3f4f6;
+        background: #ffffff;
         transition: all 0.3s ease;
     }
     .material-card .img-container img {
         width: 100%;
         height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+    .material-card.mc-active .img-container img {
         object-fit: cover;
         object-position: top;
     }
@@ -378,7 +383,7 @@ if (file_exists($dataFile)) {
                     <div class="mc-content">
                         <div class="img-container">
                             <?php if (!empty($itemImg)): ?>
-                                <img src="<?= $itemImg ?>" alt="Portfolio <?= $itemName ?> - <?= $itemRole ?>" loading="lazy">
+                                <img src="<?= $itemImg ?>" width="1366" height="768" alt="Portfolio <?= $itemName ?> - <?= $itemRole ?>" loading="lazy">
                             <?php else: ?>
                                 <div class="w-full h-full flex items-center justify-center bg-gray-100">
                                     <svg class="w-16 h-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>

@@ -104,12 +104,28 @@ include 'header.php';
 
     <div class="max-w-7xl mx-auto px-6 relative z-10">
         
-        <div class="mb-6 text-left" data-aos="fade-up">
-            <div class="flex items-center gap-2.5 mb-2">
-                <span class="w-8 h-[2px] bg-white inline-block"></span>
-                <span class="text-orange-500 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.testi_badge[lang]">Testimoni</span>
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5 text-left" data-aos="fade-up">
+            <div>
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="w-8 h-[2px] bg-white inline-block"></span>
+                    <span class="text-orange-500 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.testi_badge[lang]">Testimoni</span>
+                </div>
+                <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight leading-tight max-w-3xl" x-text="text.testi_head[lang]">Apa kata mereka tentang website kami.</h2>
             </div>
-            <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight leading-tight max-w-3xl" x-text="text.testi_head[lang]">Apa kata mereka tentang website kami.</h2>
+
+            <a href="https://share.google/6m5qfy7g6bOgKh0IL"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Lihat ulasan Google Business Profile MIJ Digital ENT"
+               class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-white text-gray-900 hover:bg-orange-600 hover:text-white font-modernica font-bold text-xs uppercase tracking-wider shadow-lg transition shrink-0 w-full sm:w-auto group">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                <span>Google Reviews (GBP) ↗</span>
+            </a>
         </div>
 
         <div class="swiper testimonialSwiper !pt-0 !pb-10" data-aos="fade-up" data-aos-delay="100">
@@ -326,14 +342,28 @@ include 'header.php';
     </div>
 </section>
 
+<!-- Thin Marquee Strip Below Google Reviews -->
+<div class="w-full bg-zinc-800 text-white py-3 overflow-hidden border-y border-zinc-700 select-none">
+    <div class="flex w-max whitespace-nowrap animate-marquee text-sm sm:text-base tracking-[0.2em] uppercase" style="font-family: Arial, Helvetica, sans-serif; font-weight: 900;">
+        <span class="mx-7 text-white">Personal Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">System Business</span>
+        <span class="mx-7 text-white">Corporate Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">SEO · AEO · GEO</span>
+        <span class="mx-7 text-white">Personal Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">System Business</span>
+        <span class="mx-7 text-white">Corporate Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">SEO · AEO · GEO</span>
+    </div>
+</div>
+
 <section id="our-work" class="py-20 md:py-24 bg-[#FFFBF5] text-gray-900 relative overflow-hidden border-t border-gray-200">
     <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none"></div>
     <div class="absolute top-1/2 -left-20 w-96 h-96 bg-orange-500/10 rounded-full blur-[140px] pointer-events-none"></div>
     <div class="absolute bottom-0 right-0 w-96 h-96 bg-yellow-500/10 rounded-full blur-[140px] pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-6 relative z-10">
         
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div class="lg:col-span-5 flex flex-col justify-center text-left" data-aos="fade-right">
                 
@@ -342,8 +372,8 @@ include 'header.php';
                     <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.work_badge ? text.work_badge[lang] : 'PORTFOLIO'">PORTFOLIO</span>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-                    <h2 class="font-modernica text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 uppercase tracking-tight leading-none" x-text="text.work_head[lang]">Karya Terbaik Kami</h2>
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                    <h2 class="font-modernica text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 uppercase tracking-tight leading-none" x-text="text.work_head[lang]">Karya Terbaik Kami</h2>
                     
                     <a href="/portfolio" aria-label="Lihat Semua Portfolio" class="inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs tracking-[0.15em] uppercase rounded-full border border-white/90 shadow-[6px_6px_14px_#d1d5db,-6px_-6px_14px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-300 group whitespace-nowrap active:scale-95">
                         <span x-text="text.nav_portfolio ? text.nav_portfolio[lang] : 'PORTFOLIO'">Portfolio</span>
@@ -353,73 +383,18 @@ include 'header.php';
                     </a>
                 </div>
 
-                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed max-w-md" x-text="text.work_desc[lang]">Kami bukan sekadar bina web. Kami bina Aset yang menjana nilai.</p>
+                <p class="text-gray-600 font-medium text-sm sm:text-base lg:text-lg leading-relaxed max-w-lg" x-text="text.work_desc[lang]">Kami bukan sekadar bina web. Kami bina Aset yang menjana nilai.</p>
             </div>
 
-            <div class="lg:col-span-7" data-aos="fade-left">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 relative sm:pt-4">
-                    
-                    <a href="/portfolio" aria-label="Personal Branding Portfolio" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3">
-                        <div class="relative w-full aspect-square max-w-[210px] mx-auto flex items-center justify-center p-4">
-                            
-                            <div class="absolute inset-0 bg-gradient-to-br from-[#121215] via-[#1a1a20] to-[#0a0a0c] border-2 border-orange-500/50 rounded-3xl transform -rotate-6 group-hover:rotate-0 group-hover:border-orange-500 group-hover:shadow-[0_15px_35px_rgba(234,88,12,0.3)] transition-all duration-500 overflow-hidden shadow-xl"
-                                 style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">
-                                <div class="absolute inset-0 bg-gradient-to-t from-orange-600/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                            </div>
-
-                            <div class="relative z-10 text-center transform group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-500">
-                                <div class="w-14 h-14 mx-auto mb-2 rounded-2xl bg-orange-600/30 border border-orange-400/60 flex items-center justify-center text-orange-400 shadow-xl group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300">
-                                    <svg class="w-8 h-8 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18pt0 0zM12 8v4l3 3" />
-                                    </svg>
-                                </div>
-                                <h3 class="font-modernica font-bold text-white text-sm tracking-wide" x-text="text.work_1_title[lang]">Personal Branding</h3>
-                                <p class="text-[11px] text-gray-300 mt-1 line-clamp-2 px-1" x-text="text.work_1_desc[lang]">Website profil profesional untuk membina kredibiliti diri.</p>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="/portfolio" aria-label="Corporate Branding Portfolio" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3 sm:-translate-y-4">
-                        <div class="relative w-full aspect-square max-w-[210px] mx-auto flex items-center justify-center p-4">
-                            
-                            <div class="absolute inset-0 bg-gradient-to-br from-[#121215] via-[#1a1a20] to-[#0a0a0c] border-2 border-orange-500/50 rounded-3xl transform rotate-6 group-hover:rotate-0 group-hover:border-orange-500 group-hover:shadow-[0_15px_35px_rgba(234,88,12,0.3)] transition-all duration-500 overflow-hidden shadow-xl"
-                                 style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">
-                                <div class="absolute inset-0 bg-gradient-to-t from-orange-600/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                            </div>
-
-                            <div class="relative z-10 text-center transform group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-500">
-                                <div class="w-14 h-14 mx-auto mb-2 rounded-2xl bg-orange-600/30 border border-orange-400/60 flex items-center justify-center text-orange-400 shadow-xl group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300">
-                                    <svg class="w-8 h-8 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5s0 0 0 0m3 0h1.5m-4.5 3h1.5m3 0h1.5m-4.5 3h1.5m3 0h1.5m-4.5 3h1.5m3 0h1.5" />
-                                    </svg>
-                                </div>
-                                <h3 class="font-modernica font-bold text-white text-sm tracking-wide" x-text="text.work_2_title[lang]">Corporate Profile</h3>
-                                <p class="text-[11px] text-gray-300 mt-1 line-clamp-2 px-1" x-text="text.work_2_desc[lang]">Laman web korporat moden untuk meningkatkan kepercayaan pelanggan.</p>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://wa.me/601110051787" target="_blank" aria-label="Business System Consultation on WhatsApp" class="group relative flex flex-col items-center cursor-pointer transition-all duration-500 hover:-translate-y-3">
-                        <div class="relative w-full aspect-square max-w-[210px] mx-auto flex items-center justify-center p-4">
-                            
-                            <div class="absolute inset-0 bg-gradient-to-br from-[#121215] via-[#1a1a20] to-[#0a0a0c] border-2 border-orange-500/50 rounded-3xl transform -rotate-6 group-hover:rotate-0 group-hover:border-orange-500 group-hover:shadow-[0_15px_35px_rgba(234,88,12,0.3)] transition-all duration-500 overflow-hidden shadow-xl"
-                                 style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">
-                                <div class="absolute inset-0 bg-gradient-to-t from-orange-600/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                            </div>
-
-                            <div class="relative z-10 text-center transform group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-500">
-                                <div class="w-14 h-14 mx-auto mb-2 rounded-2xl bg-orange-600/30 border border-orange-400/60 flex items-center justify-center text-orange-400 shadow-xl group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300">
-                                    <svg class="w-8 h-8 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="1.8">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6zM13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
-                                    </svg>
-                                </div>
-                                <h3 class="font-modernica font-bold text-white text-sm tracking-wide" x-text="text.work_3_title[lang]">Business System</h3>
-                                <p class="text-[11px] text-gray-300 mt-1 line-clamp-2 px-1" x-text="text.work_3_desc[lang]">Sistem pengurusan perniagaan dan automasi tersuai.</p>
-                            </div>
-                        </div>
-                    </a>
-
-                </div>
+            <div class="lg:col-span-7 flex justify-center lg:justify-end" data-aos="fade-left">
+                <a href="/portfolio" aria-label="Portfolio Showcase MIJ Digital" class="block w-full max-w-[560px]">
+                    <img src="/ornamen-3d/Portfolio_Hero_Orange.webp"
+                         alt="Portfolio Showcase MIJ Digital ENT"
+                         width="1000"
+                         height="1189"
+                         loading="lazy"
+                         class="w-full h-auto object-contain rounded-3xl">
+                </a>
             </div>
 
         </div>
@@ -427,13 +402,14 @@ include 'header.php';
     </div>
 </section>
 
-<section class="py-24 bg-black text-white relative overflow-hidden">
+<section class="py-24 bg-black text-white relative overflow-hidden"
+         style="background-image: linear-gradient(rgba(9, 9, 11, 0.80), rgba(9, 9, 11, 0.88)), url('https://media.istockphoto.com/id/466842820/id/foto/menara-petronas.jpg?s=612x612&w=0&k=20&c=Yyk3BNxChU-5g_Qm7dajxC1XggTLgaeTT34tg9OoU60='); background-size: cover; background-position: center; background-attachment: fixed;">
     
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-600/10 rounded-full blur-[120px] pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
         
-        <div class="mb-12" data-aos="fade-down">
+        <div class="mb-8" data-aos="fade-down">
             <span class="text-orange-600 font-bold tracking-widest text-xs uppercase mb-3 block" x-text="text.doubt_badge[lang]">Kenapa Pilih Kami</span>
             <h2 class="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter" x-text="text.doubt_head[lang]">KERAGUAN ANDA, TERJAWAB.</h2>
         </div>
@@ -741,21 +717,235 @@ include 'header.php';
         </div>
     </section>
 
+    <!-- Free SEO, AEO & GEO Audit Promo Section (White + Full-Width Mobile) -->
+    <section id="audit-promo" class="py-16 sm:py-20 bg-white text-gray-900 border-t border-gray-200/80 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-orange-500/15 blur-[130px] rounded-full pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-400/15 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 relative z-10">
+            <div class="rounded-2xl sm:rounded-3xl bg-white/70 backdrop-blur-xl border border-white/90 ring-1 ring-gray-200/70 px-4 py-8 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.06)]">
+                <div class="max-w-3xl mb-8 sm:mb-10" data-aos="fade-up">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
+                            <span x-show="lang === 'ENG'">FREE SEO · AEO · GEO AUDIT</span>
+                            <span x-show="lang === 'BM'">SEO GRATIS · AEO · AUDIT GEO</span>
+                        </span>
+                    </div>
+                    <h2 class="font-modernica text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 uppercase tracking-tight leading-tight mb-4">
+                        <span x-show="lang === 'ENG'">Already have a <span class="text-orange-600">website?</span></span>
+                        <span x-show="lang === 'BM'">Sudah punya <span class="text-orange-600">situs web?</span></span>
+                    </h2>
+                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
+                        <span x-show="lang === 'ENG'">Run a free audit with our SEO, AEO, and GEO checker right now. See how your site ranks on Google, AI Overviews, and ChatGPT in seconds.</span>
+                        <span x-show="lang === 'BM'">Lakukan audit gratis dengan pemeriksa SEO, AEO, dan GEO kami sekarang juga. Lihat peringkat situs Anda di Google, Ikhtisar AI, dan ChatGPT dalam hitungan detik.</span>
+                    </p>
+                    <p class="text-xs font-bold text-gray-500 tracking-wide">
+                        <span x-show="lang === 'ENG'">100% Free Online · No Sign-up Required · Unlimited Scans</span>
+                        <span x-show="lang === 'BM'">100% Gratis Online · Tidak Perlu Pendaftaran · Tidak Ada Batas Pemindaian</span>
+                    </p>
+                </div>
+
+                <!-- 3 Animated WebP Explainers (No Card Wrapper, Full-Width on Mobile) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-6 mb-10" data-aos="fade-up">
+                    <div class="flex flex-col">
+                        <img src="/assets/seo.webp" alt="Apa itu SEO" width="450" height="800" loading="lazy" class="w-full max-h-[380px] sm:max-h-[300px] object-contain mb-4">
+                        <span class="text-[11px] font-black uppercase tracking-widest text-orange-600 mb-1">01 · SEO</span>
+                        <h3 class="font-modernica font-bold text-lg text-gray-900 mb-1.5">Search Engine Optimization</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            <span x-show="lang === 'ENG'">Optimizing technical structure, meta tags, speed, and backlinks so your site ranks higher on Google Search.</span>
+                            <span x-show="lang === 'BM'">Mengoptimumkan struktur teknikal, meta tag, kelajuan, dan pautan supaya website anda berada di kedudukan teratas Google Search.</span>
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <img src="/assets/aeo.webp" alt="Apa itu AEO" width="450" height="800" loading="lazy" class="w-full max-h-[380px] sm:max-h-[300px] object-contain mb-4">
+                        <span class="text-[11px] font-black uppercase tracking-widest text-orange-600 mb-1">02 · AEO</span>
+                        <h3 class="font-modernica font-bold text-lg text-gray-900 mb-1.5">Answer Engine Optimization</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            <span x-show="lang === 'ENG'">Structuring clear answers and FAQ schema so Google AI Overviews and voice assistants quote your content directly.</span>
+                            <span x-show="lang === 'BM'">Menyusun jawapan terus dan schema FAQ berstruktur supaya Google AI Overviews dan pembantu suara memetik jawapan anda secara langsung.</span>
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <img src="/assets/geo.webp" alt="Apa itu GEO" width="450" height="800" loading="lazy" class="w-full max-h-[380px] sm:max-h-[300px] object-contain mb-4">
+                        <span class="text-[11px] font-black uppercase tracking-widest text-orange-600 mb-1">03 · GEO</span>
+                        <h3 class="font-modernica font-bold text-lg text-gray-900 mb-1.5">Generative Engine Optimization</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            <span x-show="lang === 'ENG'">Making your brand entity, llms.txt, and JSON-LD clear so ChatGPT, Perplexity, and Gemini cite and recommend you.</span>
+                            <span x-show="lang === 'BM'">Menjelaskan entiti jenama, llms.txt, dan JSON-LD supaya ChatGPT, Perplexity, dan Gemini mengenali serta mencadangkan bisnes anda.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Scan CTA Button -->
+                <div class="flex justify-center" data-aos="fade-up">
+                    <a href="/audit" class="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-10 py-4 bg-orange-600 hover:bg-orange-500 text-white font-modernica font-black text-xs sm:text-sm uppercase tracking-wider rounded-full shadow-[0_12px_30px_rgba(234,88,12,0.35)] transition transform hover:-translate-y-0.5">
+                        <span x-show="lang === 'ENG'">Scan Website</span>
+                        <span x-show="lang === 'BM'">Pindai Situs Web</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Client Section (3D Leaning-Against-The-Wall Gallery) -->
+    <section id="our-client" class="pt-20 pb-8 bg-[#eee] border-t border-gray-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-4">
+            <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">Clients</span>
+            </div>
+            <h2 class="font-modernica text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 uppercase tracking-tight leading-none">
+                OUR <span class="text-orange-600">CLIENT</span>
+            </h2>
+        </div>
+
+        <style>
+            .our-client-stage {
+                font-size: 10px;
+                width: 100%;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+            .images-leaning {
+                box-sizing: border-box;
+                width: 100%;
+                min-width: 820px;
+                margin: 4em auto 0;
+                min-height: 360px;
+                position: relative;
+                background-repeat: no-repeat;
+                background-image:
+                    linear-gradient(352deg, transparent 45.2%, #bbb 45.5%, #bbb 45.6%, #ccc 45.8%, #eee 60.0%),
+                    linear-gradient(30deg, #ccc, #eee 90%);
+                background-size: 100% 32.4em;
+                background-position: 50% 100%;
+            }
+            .images-leaning > a {
+                width: 250px;
+                height: 220px;
+                position: absolute;
+                left: 50%;
+                bottom: 7.8em;
+                z-index: 0;
+                display: flex;
+                justify-content: flex-end;
+                text-decoration: none;
+                transition: filter 0.3s ease;
+            }
+            .images-leaning > a:hover {
+                filter: brightness(1.04);
+            }
+            .images-leaning > a::before {
+                content: '';
+                width: 60%;
+                height: 100%;
+                position: absolute;
+                left: 0;
+                top: 7%;
+                z-index: 1;
+                background-repeat: no-repeat;
+                background-image:
+                    linear-gradient(120deg, transparent 42%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.35) 65%),
+                    linear-gradient(20deg, transparent 38%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.23) 55%, rgba(0,0,0,0.13) 75%),
+                    radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.15) 3%, transparent 40%);
+                transform: rotate(-8deg);
+            }
+            .images-leaning > a::after {
+                content: '';
+                width: 60%;
+                height: 100%;
+                position: absolute;
+                z-index: 3;
+                background-image:
+                    linear-gradient(45deg, rgba(0,0,0,0.25), transparent 70%),
+                    linear-gradient(45deg, rgba(255,255,255,0) 60%, rgba(255,255,255,0.28) 80%);
+                transform: perspective(20em) rotateY(1deg) rotateZ(-5deg) skewY(-2deg) skewX(-1deg) scaleX(var(--resize, 1));
+            }
+            .images-leaning > a > img {
+                width: 60%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                position: relative;
+                z-index: 2;
+                border-left: 0.25em solid #aaa;
+                box-shadow: 0.1em 0.2em 0 -0.1em #666;
+                filter: saturate(92%);
+                transform: perspective(20em) rotateY(1deg) rotateZ(-5deg) skewY(-2deg) skewX(-1deg) scaleX(var(--resize, 1));
+            }
+            .images-leaning > a:nth-of-type(4) {
+                --resize: 0.99;
+                margin-left: -40.4em;
+            }
+            .images-leaning > a:nth-of-type(4)::before {
+                background-size: 100% 85%, 100% 15%, 100% 10%;
+                background-position: 0.1em 0, 0 100%, -3em 83%;
+            }
+            .images-leaning > a:nth-of-type(3) {
+                --resize: 0.96;
+                margin-left: -15.3em;
+                transform: scaleY(0.98) translate(-8em, -2.1em);
+            }
+            .images-leaning > a:nth-of-type(3)::before {
+                background-size: 100% 84%, 100% 16%, 100% 10%;
+                background-position: 0.4em 0, 0 100%, -3em 81%;
+            }
+            .images-leaning > a:nth-of-type(2) {
+                --resize: 0.925;
+                margin-left: 10em;
+                transform: scaleY(0.965) translate(-17em, -4.2em);
+            }
+            .images-leaning > a:nth-of-type(2)::before {
+                background-size: 100% 83%, 100% 17%, 100% 10%;
+                background-position: 0.6em 0, 0.1em 100%, -3em 81%;
+            }
+            .images-leaning > a:nth-of-type(1) {
+                --resize: 0.895;
+                margin-left: 35.2em;
+                transform: scaleY(0.94) translate(-26.6em, -6.2em);
+            }
+            .images-leaning > a:nth-of-type(1)::before {
+                background-size: 100% 82%, 100% 18%, 100% 10%;
+                background-position: 0.8em 0, 0.1em 100%, -3em 80%;
+            }
+        </style>
+
+        <div class="our-client-stage">
+            <div class="images-leaning">
+                <a href="/portfolio" aria-label="Client AB Malaya">
+                    <img src="/ornamen-3d/AB_Malaya.webp" alt="AB Malaya" width="900" height="1238" loading="lazy">
+                </a>
+                <a href="/portfolio" aria-label="Client BS Kewangan">
+                    <img src="/ornamen-3d/BS_Kewangan.webp" alt="BS Kewangan" width="900" height="1238" loading="lazy">
+                </a>
+                <a href="/portfolio" aria-label="Client Naquiddin Razak">
+                    <img src="/ornamen-3d/Naquiddin_Razak.webp" alt="Naquiddin Razak" width="900" height="1238" loading="lazy">
+                </a>
+                <a href="/portfolio" aria-label="Client Hafiz Mazhanafi">
+                    <img src="/ornamen-3d/Hafiz_Mazhanafi.webp" alt="Hafiz Mazhanafi" width="900" height="1238" loading="lazy">
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- FAQ Section (Compact Card Accordion with Gray Background) -->
-    <section id="faq" class="py-24 bg-[#f8fafc] border-t border-gray-200/80" x-data="{ active: null }">
-        <div class="max-w-7xl mx-auto px-6">
+    <section id="faq" class="py-14 bg-[#f8fafc] border-t border-gray-200/80" x-data="{ active: null }">
+        <div class="max-w-5xl mx-auto px-6">
             
             <!-- Left-Aligned Section Header -->
-            <div class="text-left mb-12" data-aos="fade-right">
-                <div class="flex items-center gap-2.5 mb-3">
+            <div class="text-left mb-8" data-aos="fade-right">
+                <div class="flex items-center gap-2.5 mb-2">
                     <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
                     <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.faq_head ? text.faq_head[lang] : 'FAQ'">FAQ</span>
                 </div>
-                <h2 class="font-modernica text-4xl sm:text-5xl md:text-7xl font-black text-gray-900 uppercase tracking-tight leading-none">
+                <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-none">
                     <span x-show="lang === 'ENG'">FREQUENTLY <span class="text-orange-600">ASKED</span></span>
                     <span x-show="lang === 'BM'">SOALAN <span class="text-orange-600">LAZIM</span></span>
                 </h2>
-                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed mt-3 max-w-xl" x-text="text.faq_sub[lang]">Jawapan untuk pertanyaan biasa anda.</p>
+                <p class="text-gray-600 font-medium text-xs sm:text-sm leading-relaxed mt-2 max-w-xl" x-text="text.faq_sub[lang]">Jawapan untuk pertanyaan biasa anda.</p>
             </div>
 
             <!-- Compact FAQ Accordion Box (Full Width) -->
@@ -765,12 +955,12 @@ include 'header.php';
                 <div id="about-me" class="card bg-transparent border-0">
                     <div class="card-header p-0">
                         <button @click="active === 1 ? active = null : active = 1" 
-                                class="w-full px-6 py-4.5 flex items-center justify-between text-left focus:outline-none hover:bg-orange-500/10 hover:pl-8 transition-all duration-300 group cursor-pointer">
-                            <div class="flex items-center gap-4">
-                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-orange-600 text-white font-bold text-xs shrink-0 shadow-sm">1</span>
-                                <h3 class="font-bold text-base md:text-lg text-slate-800 group-hover:text-orange-600 transition-colors uppercase tracking-wide" x-text="text.q1[lang]">Siapakah Ikhwan Jamal?</h3>
+                                class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left focus:outline-none hover:bg-orange-500/10 hover:pl-7 transition-all duration-300 group cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-orange-600 text-white font-bold text-xs shrink-0 shadow-sm">1</span>
+                                <h3 class="font-bold text-sm md:text-base text-slate-800 group-hover:text-orange-600 transition-colors uppercase tracking-wide" x-text="text.q1[lang]">Siapakah Ikhwan Jamal?</h3>
                             </div>
-                            <span class="text-2xl font-black text-slate-400 group-hover:text-orange-600 transition-transform duration-300 ml-4 shrink-0" :class="active === 1 ? 'rotate-45 text-orange-600' : ''">+</span>
+                            <span class="text-xl font-black text-slate-400 group-hover:text-orange-600 transition-transform duration-300 ml-3 shrink-0" :class="active === 1 ? 'rotate-45 text-orange-600' : ''">+</span>
                         </button>
                     </div>
                     
@@ -808,12 +998,12 @@ include 'header.php';
                     <div class="card bg-transparent border-0">
                         <div class="card-header p-0">
                             <button @click="active === <?php echo $idx; ?> ? active = null : active = <?php echo $idx; ?>" 
-                                    class="w-full px-6 py-4.5 flex items-center justify-between text-left focus:outline-none hover:bg-orange-500/10 hover:pl-8 transition-all duration-300 group cursor-pointer">
-                                <div class="flex items-center gap-4">
-                                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-orange-600 text-white font-bold text-xs shrink-0 shadow-sm"><?php echo $idx; ?></span>
-                                    <h3 class="font-bold text-base md:text-lg text-slate-800 group-hover:text-orange-600 transition-colors uppercase tracking-wide" x-text="text.q<?php echo $idx; ?> ? text.q<?php echo $idx; ?>[lang] : ''"><?php echo htmlspecialchars($faqItem['q']); ?></h3>
+                                    class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left focus:outline-none hover:bg-orange-500/10 hover:pl-7 transition-all duration-300 group cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-orange-600 text-white font-bold text-xs shrink-0 shadow-sm"><?php echo $idx; ?></span>
+                                    <h3 class="font-bold text-sm md:text-base text-slate-800 group-hover:text-orange-600 transition-colors uppercase tracking-wide" x-text="text.q<?php echo $idx; ?> ? text.q<?php echo $idx; ?>[lang] : ''"><?php echo htmlspecialchars($faqItem['q']); ?></h3>
                                 </div>
-                                <span class="text-2xl font-black text-slate-400 group-hover:text-orange-600 transition-transform duration-300 ml-4 shrink-0" :class="active === <?php echo $idx; ?> ? 'rotate-45 text-orange-600' : ''">+</span>
+                                <span class="text-xl font-black text-slate-400 group-hover:text-orange-600 transition-transform duration-300 ml-3 shrink-0" :class="active === <?php echo $idx; ?> ? 'rotate-45 text-orange-600' : ''">+</span>
                             </button>
                         </div>
                         
@@ -884,31 +1074,115 @@ include 'header.php';
                 </div>
             </div>
 
-            <!-- Right Column: Google Maps Widget pointing to UTM Malaysia (Neubrutalism Design) -->
-            <div class="lg:col-span-6" data-aos="fade-left">
-                <div class="relative w-full rounded-3xl border-4 border-black bg-white p-2 sm:p-3 shadow-[12px_12px_0px_0px_#000000] hover:shadow-[16px_16px_0px_0px_#000000] hover:-translate-x-1 hover:-translate-y-1 transition-all duration-300 overflow-hidden min-h-[360px] sm:min-h-[440px] group">
-                    
-                    <!-- Neubrutalism Location Badge Tag -->
-                    <div class="absolute top-5 left-5 z-20 bg-orange-500 text-black font-black text-xs sm:text-sm tracking-widest uppercase border-3 border-black px-4 py-2 rounded-2xl shadow-[4px_4px_0px_0px_#000000] flex items-center gap-2.5 pointer-events-none">
-                        <span class="relative flex h-3 w-3">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-600 opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600 border border-black"></span>
-                        </span>
-                        <span>UTM MALAYSIA (SKUDAI)</span>
-                    </div>
-
-                    <!-- Map Container with Inner Black Border -->
-                    <div class="relative w-full h-full min-h-[340px] sm:min-h-[410px] rounded-2xl border-2 border-black overflow-hidden bg-gray-100">
-                        <iframe src="https://maps.google.com/maps?q=Universiti%20Teknologi%20Malaysia%2C%20Skudai%2C%20Johor&t=&z=15&ie=UTF8&iwloc=B&output=embed" 
-                                class="absolute inset-0 w-full h-full border-0 filter contrast-105" 
-                                allowfullscreen="" 
-                                loading="lazy" 
-                                referrerpolicy="no-referrer-when-downgrade" 
-                                title="UTM Malaysia Location Map"></iframe>
-                    </div>
-                </div>
+            <!-- Right Column: 3D Contact Visual -->
+            <div class="lg:col-span-6 flex justify-center lg:justify-end" data-aos="fade-left">
+                <img src="/ornamen-3d/Contact_Orange_MIJ.webp"
+                     alt="Hubungi MIJ Digital ENT"
+                     width="900"
+                     height="1036"
+                     loading="lazy"
+                     class="w-full max-w-[480px] h-auto object-contain">
             </div>
 
+        </div>
+    </div>
+</section>
+
+<!-- Social Media & Other Business Credibility Section -->
+<section id="social-credibility" class="py-20 bg-white border-t border-gray-200 text-left w-full relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10" data-aos="fade-up">
+            <div>
+                <div class="flex items-center gap-2.5 mb-3">
+                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">Social Media · Other Business Credibility</span>
+                </div>
+                <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-none">
+                    VERIFIED <span class="text-orange-600">CHANNELS</span>
+                </h2>
+            </div>
+            <p class="text-gray-600 text-sm sm:text-base max-w-md">
+                Ikuti saluran rasmi MIJ Digital ENT untuk kemaskini projek, portfolio terkini, dan kredibiliti perniagaan kami.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" data-aos="fade-up">
+            <a href="https://www.threads.com/@mijdigital.my" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-black shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-black text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
+                    <i class="fa-solid fa-at"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">Threads</div>
+                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">@mijdigital.my</div>
+                </div>
+            </a>
+
+            <a href="https://www.facebook.com/profile.php?id=61585014656403" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-[#1877F2] shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
+                    <i class="fab fa-facebook-f"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">Facebook Page</div>
+                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">MIJ Digital</div>
+                </div>
+            </a>
+
+            <a href="https://www.youtube.com/channel/UC5TjxMZDzCNqrgoaJs2qHkA" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-[#FF0000] shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FF0000] text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">YouTube</div>
+                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">MIJ Digital</div>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/mijdigital2026/" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-[#E4405F] shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">Instagram</div>
+                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">@mijdigital2026</div>
+                </div>
+            </a>
+
+            <a href="https://share.google/6m5qfy7g6bOgKh0IL" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-orange-600 shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
+                    <i class="fab fa-google"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">Google Business</div>
+                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">MIJ Digital ENT</div>
+                </div>
+            </a>
+
+            <a href="https://www.tiktok.com/@mijdigital.my" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-black shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-black text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
+                    <i class="fab fa-tiktok"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">TikTok</div>
+                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">@mijdigital.my</div>
+                </div>
+            </a>
+
+            <a href="https://x.com/systemmij" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-black shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gray-900 text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">X</div>
+                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">@systemmij</div>
+                </div>
+            </a>
         </div>
     </div>
 </section>

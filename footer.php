@@ -4,7 +4,11 @@
 <style>
 /* Professional Footer Styling */
 .footer-section {
-  background: #09090b; /* Dark bar for Find Us / Call Us / Mail Us */
+  background-color: #09090b; /* Dark bar for Find Us / Call Us / Mail Us */
+  background-image: linear-gradient(rgba(9, 9, 11, 0.80), rgba(9, 9, 11, 0.88)), url('https://media.istockphoto.com/id/466842820/id/foto/menara-petronas.jpg?s=612x612&w=0&k=20&c=Yyk3BNxChU-5g_Qm7dajxC1XggTLgaeTT34tg9OoU60=');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   position: relative;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
