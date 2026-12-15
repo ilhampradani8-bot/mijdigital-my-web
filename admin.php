@@ -76,7 +76,22 @@
                     </div>
                     <div class="space-y-6">
                         <template x-for="(item, index) in data.portfolio_items" :key="index">
-                            <div class="bg-white p-6 rounded-[2rem] shadow-lg border border-gray-100">
+                            <div class="bg-white p-6 rounded-[2rem] shadow-lg border transition-all" :class="item.hidden ? 'border-amber-300 opacity-65 bg-amber-50/30' : 'border-gray-100'">
+                                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-100">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full"
+                                              :class="item.hidden ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'"
+                                              x-text="item.hidden ? '🙈 Disembunyikan' : '👁️ Tampil di Frontend'"></span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button"
+                                                @click="item.hidden = !item.hidden"
+                                                class="px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer"
+                                                :class="item.hidden ? 'bg-emerald-600 text-white hover:bg-emerald-500' : 'bg-amber-500 text-white hover:bg-amber-600'"
+                                                x-text="item.hidden ? 'Show' : 'Hide'"></button>
+                                        <button type="button" @click="removePorto(index)" class="px-4 py-1.5 rounded-full bg-red-50 text-red-600 hover:bg-red-600 hover:text-white text-xs font-bold transition cursor-pointer">Delete</button>
+                                    </div>
+                                </div>
                                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                     <input x-model="item.name" class="border p-2 rounded-lg font-bold" placeholder="Client Name">
                                     <input x-model="item.role" class="border p-2 rounded-lg" placeholder="Role">
@@ -91,7 +106,6 @@
                                         <input type="file" class="hidden" multiple @change="uploadImage($event, index)">
                                     </label>
                                 </div>
-                                <button @click="removePorto(index)" class="text-red-500 text-xs font-bold mt-4 hover:underline">DELETE PROJECT</button>
                             </div>
                         </template>
                     </div>
@@ -118,11 +132,14 @@
                 
                 init() {
                     fetch('data.json?v=' + new Date().getTime()).then(r => r.json()).then(json => {
-                        if(json.portfolio_items) json.portfolio_items.forEach(i => { if(!i.images) i.images = []; });
+                        if(json.portfolio_items) json.portfolio_items.forEach(i => {
+                            if(!i.images) i.images = [];
+                            i.hidden = !!i.hidden;
+                        });
                         this.data = { ...this.data, ...json };
                     });
                 },
-                addPorto() { this.data.portfolio_items.unshift({ name: "New Project", role: "Category", link: "#", images: [] }); this.activeTab = 'portfolio'; },
+                addPorto() { this.data.portfolio_items.unshift({ name: "New Project", role: "Category", link: "#", hidden: false, images: [] }); this.activeTab = 'portfolio'; },
                 removePorto(idx) { if(confirm("Hapus?")) this.data.portfolio_items.splice(idx, 1); },
                 removeImage(pIdx, iIdx) { this.data.portfolio_items[pIdx].images.splice(iIdx, 1); },
                 

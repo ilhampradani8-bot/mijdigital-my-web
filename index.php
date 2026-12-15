@@ -53,7 +53,7 @@ include 'header.php';
 
             <div class="mb-4 flex items-center"> 
                 <p class="text-orange-600 font-display font-bold tracking-[0.25em] uppercase text-[10px] sm:text-xs flex items-center gap-3">
-                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span> 
+                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
                     <span x-text="text.hero_badge[lang]">Tentang Saya</span>
                 </p>
             </div>
