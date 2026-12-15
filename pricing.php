@@ -169,19 +169,28 @@ include 'header.php';
     }
 </style>
 
-<section class="pt-44 pb-32 bg-[#FFFBF5] relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
+<section class="pt-28 sm:pt-40 pb-20 sm:pb-32 bg-[#ffffff] relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
         
-        <!-- Left-Aligned Section Header -->
-        <div class="text-left mb-14" data-aos="fade-right">
-            <div class="flex items-center gap-2.5 mb-3">
-                <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
+        <!-- Hero Header + 3D Image -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12 sm:mb-16">
+            <div class="lg:col-span-7 text-left" data-aos="fade-right">
+                <div class="flex items-center gap-2.5 mb-3">
+                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
+                </div>
+                <h1 class="font-modernica text-4xl sm:text-5xl md:text-7xl font-black text-gray-900 uppercase tracking-tight leading-none">
+                    <span x-text="text.price_head_1 ? text.price_head_1[lang] : 'YOUR WEBSITE'"></span> <span class="text-orange-600" x-text="text.price_head_2 ? text.price_head_2[lang] : 'STARTS HERE.'"></span>
+                </h1>
+                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed mt-4 max-w-xl" x-text="text.price_sub ? text.price_sub[lang] : 'Transparent & Flexible Plans Built for Growth.'"></p>
             </div>
-            <h2 class="font-modernica text-4xl sm:text-5xl md:text-7xl font-black text-gray-900 uppercase tracking-tight leading-none">
-                <span x-text="text.price_head_1 ? text.price_head_1[lang] : 'YOUR WEBSITE'"></span> <span class="text-orange-600" x-text="text.price_head_2 ? text.price_head_2[lang] : 'STARTS HERE.'"></span>
-            </h2>
-            <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed mt-3 max-w-xl" x-text="text.price_sub ? text.price_sub[lang] : 'Transparent & Flexible Plans Built for Growth.'"></p>
+            <div class="lg:col-span-5 flex justify-center lg:justify-end" data-aos="fade-left">
+                <img src="/ornamen-3d/Price_List.webp"
+                     alt="Pakej Harga Website & Sistem MIJ Digital"
+                     width="960"
+                     height="1105"
+                     class="w-full max-w-[260px] sm:max-w-[380px] h-auto object-contain mx-auto block select-none">
+            </div>
         </div>
 
         <!-- 3D Cards Container (Mobile Snap Scroll Slider & Desktop Grid) -->

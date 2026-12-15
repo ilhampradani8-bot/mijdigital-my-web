@@ -142,8 +142,7 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
         "https://people.utm.my/ikhwanjamal",
         "https://www.instagram.com/ikhwanjamal90?igsh=ejdmb2NvMjh2b2V1",
         "https://www.threads.com/@ikhwanjamal90?invite=0",
-        "https://www.strava.com/athletes/186812023",
-        "https://tradingsafe.mijdigital.my"
+        "https://www.strava.com/athletes/186812023"
       ]
     }
     </script>

@@ -245,7 +245,6 @@
                                 <a href="https://www.instagram.com/ikhwanjamal90?igsh=ejdmb2NvMjh2b2V1" target="_blank" class="instagram-bg" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                                 <a href="https://www.threads.com/@ikhwanjamal90?invite=0" target="_blank" class="threads-bg" title="Threads" aria-label="Threads"><i class="fa-solid fa-at"></i></a>
                                 <a href="https://www.strava.com/athletes/186812023" target="_blank" class="strava-bg" title="Strava" aria-label="Strava"><i class="fab fa-strava"></i></a>
-                                <a href="https://tradingsafe.mijdigital.my" target="_blank" class="web3-bg" title="TradingSafe Web3 Project" aria-label="TradingSafe Web3 Project"><i class="fas fa-chart-line"></i></a>
                             </div>
                         </div>
                     </div>
@@ -263,7 +262,6 @@
                                 <li><a href="/portfolio" x-text="text?.nav_portfolio?.[lang] || 'Portfolio'">Portfolio</a></li>
                                 <li><a href="/faq" x-text="text?.nav_faq?.[lang] || 'FAQ'">FAQ</a></li>
                                 <li><a href="/audit" class="text-orange-600 font-bold">Free SEO/GEO Audit</a></li>
-                                <li><a href="https://tradingsafe.mijdigital.my" target="_blank" class="text-orange-600 font-bold">TradingSafe</a></li>
                                 <li><a href="/privacy" x-text="text?.ft_privacy?.[lang] || 'Privacy'">Privacy</a></li>
                                 <li><a href="/terms" x-text="text?.ft_terms?.[lang] || 'Terms'">Terms</a></li>
                                 <li><a href="/cookies" x-text="text?.ft_cookies?.[lang] || 'Cookies'">Cookies</a></li>

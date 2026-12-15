@@ -772,110 +772,46 @@ include 'header.php';
     </section>
 
     <!-- Pricing Section (Jamal Hassouni 3D Gradient Cards Design) -->
-    <section id="pricing" class="py-24 bg-[#FFFBF5] relative overflow-hidden border-t border-gray-100">
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            
-            <!-- Left-Aligned Section Header -->
-            <div class="text-left mb-14" data-aos="fade-right">
-                <div class="flex items-center gap-2.5 mb-3">
-                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
-                </div>
-                <h2 class="font-modernica text-4xl sm:text-5xl md:text-7xl font-black text-gray-900 uppercase tracking-tight leading-none">
-                    <span x-text="text.price_head_1 ? text.price_head_1[lang] : 'YOUR WEBSITE'">LAMAN WEB ANDA</span> <span class="text-orange-600" x-text="text.price_head_2 ? text.price_head_2[lang] : 'STARTS HERE.'">BERMULA DI SINI.</span>
-                </h2>
-                <p class="text-gray-600 font-medium text-sm sm:text-base leading-relaxed mt-3 max-w-xl" x-text="text.price_sub ? text.price_sub[lang] : 'Transparent &amp; Flexible Plans Built for Growth.'">Pelan Telus &amp; Fleksibel Rekabentuk Khas Untuk Pertumbuhan.</p>
-            </div>
+    <!-- Pricing Showcase Section (Left Text + Right Seamless 3D Image) -->
+    <section id="pricing" class="py-16 sm:py-24 bg-[#ffffff] relative overflow-hidden border-t border-gray-100">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-4 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-            <!-- 3D Cards Container (Mobile Snap Scroll Slider & Desktop Grid) -->
-            <div class="pricing-card-scroll-wrap hide-scrollbar md:grid md:grid-cols-3 md:gap-8 items-stretch max-w-6xl mx-auto">
-                
-                <!-- Card 1: Personal Branding (Profile SVG) -->
-                <div class="jh-pricing-card jh-card-1" data-aos="fade-up" data-aos-delay="100">
-                    <div>
-                        <div class="jh-icon-wrap">
-                            <div class="jh-icon-circle">
-                                <svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                                </svg>
-                            </div>
-                            <h2 class="jh-card-title">Personal Branding</h2>
-                        </div>
-                        
-                        <div class="jh-card-price">
-                            <p class="text-[2.2rem] font-extrabold text-gray-900"><sup>RM</sup>999</p>
-                        </div>
-
-                        <div class="jh-card-options">
-                            <ul>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <span x-text="text.pb_feat_1 ? text.pb_feat_1[lang] : 'Bio & Portfolio Gallery'">Bio & Portfolio Gallery</span></li>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <span x-text="text.pb_feat_2 ? text.pb_feat_2[lang] : 'Research List & Profile'">Research List & Profile</span></li>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <span x-text="text.pb_feat_3 ? text.pb_feat_3[lang] : 'WhatsApp Integration'">WhatsApp Integration</span></li>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> 1 Year Free Domain & Hosting</li>
-                            </ul>
-                        </div>
+                <!-- Left: Text + Price Button -->
+                <div class="lg:col-span-5 flex flex-col justify-center text-left" data-aos="fade-right">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
                     </div>
 
-                    <a href="https://wa.me/601155886905?text=I'm%20interested%20in%20Personal%20Branding" target="_blank" class="jh-card-btn" x-text="text.price_btn ? text.price_btn[lang] : 'Order Now'">Order Now</a>
+                    <h2 class="font-modernica text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 uppercase tracking-tight leading-none mb-4">
+                        <span x-text="text.price_head_1 ? text.price_head_1[lang] : 'YOUR WEBSITE'">LAMAN WEB ANDA</span> <span class="text-orange-600" x-text="text.price_head_2 ? text.price_head_2[lang] : 'STARTS HERE.'">BERMULA DI SINI.</span>
+                    </h2>
+
+                    <p class="text-gray-600 font-medium text-sm sm:text-base lg:text-lg leading-relaxed max-w-lg mb-7" x-text="text.price_sub ? text.price_sub[lang] : 'Transparent &amp; Flexible Plans Built for Growth.'">Pelan Telus &amp; Fleksibel Rekabentuk Khas Untuk Pertumbuhan.</p>
+
+                    <div>
+                        <a href="/pricing" aria-label="Lihat Senarai Harga" class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs tracking-[0.15em] uppercase rounded-full border border-white/90 shadow-[6px_6px_14px_#d1d5db,-6px_-6px_14px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-300 group whitespace-nowrap active:scale-95">
+                            <span x-show="lang === 'ENG'">View Price List</span>
+                            <span x-show="lang === 'BM'" style="display: none;">Lihat Harga</span>
+                            <svg class="w-4 h-4 text-orange-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Card 2: Corporate Branding (Building SVG) -->
-                <div class="jh-pricing-card jh-card-2" data-aos="fade-up" data-aos-delay="200">
-                    <div>
-                        <div class="jh-icon-wrap">
-                            <div class="jh-icon-circle">
-                                <svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5s0 0 0 0m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
-                                </svg>
-                            </div>
-                            <h2 class="jh-card-title">Corporate Branding</h2>
-                        </div>
-                        
-                        <div class="jh-card-price">
-                            <p class="text-[2.2rem] font-extrabold text-gray-900"><sup>RM</sup>4,999</p>
-                        </div>
-
-                        <div class="jh-card-options">
-                            <ul>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <span x-text="text.cb_feat_1 ? text.cb_feat_1[lang] : 'Modern Company Profile'">Modern Company Profile</span></li>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <span x-text="text.cb_feat_2 ? text.cb_feat_2[lang] : 'Product & Service Showcase'">Product & Service Showcase</span></li>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <span x-text="text.cb_feat_3 ? text.cb_feat_3[lang] : 'Google Maps & Trust Badges'">Google Maps & Trust Badges</span></li>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> SEO & Analytics Integration</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <a href="https://wa.me/601155886905?text=I'm%20interested%20in%20Corporate%20Branding" target="_blank" class="jh-card-btn" x-text="text.price_btn ? text.price_btn[lang] : 'Order Now'">Order Now</a>
-                </div>
-
-                <!-- Card 3: Business System (System Matrix SVG) -->
-                <div class="jh-pricing-card jh-card-3" data-aos="fade-up" data-aos-delay="300">
-                    <div>
-                        <div class="jh-icon-wrap">
-                            <div class="jh-icon-circle">
-                                <svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
-                                </svg>
-                            </div>
-                            <h2 class="jh-card-title">Business System</h2>
-                        </div>
-                        
-                        <div class="jh-card-price">
-                            <p class="font-extrabold text-gray-900" style="font-size: 40px; padding: 25px 0;">CUSTOM</p>
-                        </div>
-
-                        <div class="jh-card-options">
-                            <ul>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <span x-text="text.lms_feat_1 ? text.lms_feat_1[lang] : 'CRM, POS, Sales & Payment'">CRM, POS, Sales & Payment</span></li>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <span x-text="text.lms_feat_2 ? text.lms_feat_2[lang] : 'Booking & Rental Systems'">Booking & Rental Systems</span></li>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <span x-text="text.lms_feat_3 ? text.lms_feat_3[lang] : 'Attendance & Reports'">Attendance & Reports</span></li>
-                                <li><svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Dedicated 24/7 Support</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <a href="https://wa.me/601155886905?text=I'm%20interested%20in%20Business%20System" target="_blank" class="jh-card-btn">Discuss Now</a>
+                <!-- Right: Seamless 3D Price List Image -->
+                <div class="lg:col-span-7 flex justify-center lg:justify-end" data-aos="fade-left">
+                    <a href="/pricing" aria-label="Pakej Harga MIJ Digital" class="block w-full max-w-[540px]">
+                        <img src="/ornamen-3d/Price_List.webp"
+                             alt="Pakej Harga Website &amp; Sistem MIJ Digital ENT"
+                             width="960"
+                             height="1105"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-auto object-contain mx-auto block select-none">
+                    </a>
                 </div>
 
             </div>
