@@ -96,9 +96,10 @@ include 'header.php';
 </section>
 
 
-<section id="testimonials" class="py-16 md:py-20 bg-[#09090b] text-white relative overflow-hidden border-t border-gray-900">
+<section id="testimonials" class="py-16 md:py-20 text-white relative overflow-hidden border-t border-gray-900"
+         style="background-color: #111114; background-image: linear-gradient(27deg, #17171b 5px, transparent 5px), linear-gradient(207deg, #17171b 5px, transparent 5px), linear-gradient(27deg, #1f1f24 5px, transparent 5px), linear-gradient(207deg, #1f1f24 5px, transparent 5px), linear-gradient(90deg, #141418 10px, transparent 10px), linear-gradient(#141418 25%, #121216 25%, #121216 50%, transparent 50%, transparent 75%, #19191e 75%, #19191e); background-size: 20px 20px; background-position: 0 0, 10px 0, 0 10px, 10px 10px, 0 0, 0 0;">
     
-    <div class="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/50 pointer-events-none"></div>
     <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-orange-600/10 blur-[120px] rounded-full pointer-events-none"></div>
     <div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-orange-500/5 blur-[100px] rounded-full pointer-events-none"></div>
 
@@ -402,7 +403,81 @@ include 'header.php';
     </div>
 </section>
 
-<section class="py-24 bg-black text-white relative overflow-hidden"
+<!-- Services Showcase Section (3D Seamless Trio) -->
+<section id="services" class="py-16 sm:py-24 bg-[#ffffff] text-gray-900 relative overflow-hidden border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14" data-aos="fade-up">
+            <div>
+                <div class="inline-flex items-center gap-2.5 mb-3">
+                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.nav_services ? text.nav_services[lang] : 'Services'">Services</span>
+                </div>
+                <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-tight">
+                    3 Core <span class="text-orange-600">Digital Solutions</span>
+                </h2>
+            </div>
+            <a href="/services" class="inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs tracking-[0.15em] uppercase rounded-full border border-white/90 shadow-[6px_6px_14px_#d1d5db,-6px_-6px_14px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-300 group whitespace-nowrap self-start md:self-auto active:scale-95">
+                <span x-text="text.nav_services ? text.nav_services[lang] : 'Explore Services'">Explore Services</span>
+                <svg class="w-4 h-4 text-orange-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+            </a>
+        </div>
+
+        <style>
+            .services-3d-stage { perspective: 1400px; }
+            .service-3d-item {
+                transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+                will-change: transform;
+            }
+            @media (min-width: 768px) {
+                .service-3d-left { transform: rotateY(7deg) scale(0.97); }
+                .service-3d-center { transform: translateZ(20px) scale(1.03); }
+                .service-3d-right { transform: rotateY(-7deg) scale(0.97); }
+                .service-3d-item:hover { transform: rotateY(0deg) translateY(-8px) scale(1.04); }
+            }
+        </style>
+
+        <div class="services-3d-stage grid grid-cols-3 gap-2 sm:gap-6 md:gap-8 items-center">
+            <!-- 1. Personal Branding -->
+            <a href="/services#personal-branding" class="service-3d-item service-3d-left group block text-center" data-aos="fade-up" data-aos-delay="50">
+                <img src="/ornamen-3d/Personal_Branding.avif"
+                     alt="Personal Branding Website"
+                     loading="lazy"
+                     decoding="async"
+                     class="w-full h-auto max-w-[320px] mx-auto block select-none">
+                <h3 class="mt-2 sm:mt-4 font-modernica font-black text-[11px] sm:text-base md:text-lg text-gray-900 group-hover:text-orange-600 transition uppercase tracking-tight" x-text="text.s1_title ? text.s1_title[lang] : 'Personal Branding'">Personal Branding</h3>
+                <p class="hidden sm:block text-xs text-gray-500 mt-1">High-converting profile websites</p>
+            </a>
+
+            <!-- 2. Corporate Branding -->
+            <a href="/services#corporate-branding" class="service-3d-item service-3d-center group block text-center" data-aos="fade-up" data-aos-delay="120">
+                <img src="/ornamen-3d/Corporate_Branding.avif"
+                     alt="Corporate Branding Website"
+                     loading="lazy"
+                     decoding="async"
+                     class="w-full h-auto max-w-[340px] mx-auto block select-none">
+                <h3 class="mt-2 sm:mt-4 font-modernica font-black text-[11px] sm:text-base md:text-lg text-gray-900 group-hover:text-orange-600 transition uppercase tracking-tight" x-text="text.s2_title ? text.s2_title[lang] : 'Corporate Branding'">Corporate Branding</h3>
+                <p class="hidden sm:block text-xs text-gray-500 mt-1">Corporate digital identity</p>
+            </a>
+
+            <!-- 3. Business System -->
+            <a href="/services#business-system" class="service-3d-item service-3d-right group block text-center" data-aos="fade-up" data-aos-delay="190">
+                <img src="/ornamen-3d/Business_System.webp"
+                     alt="Business System Application"
+                     loading="lazy"
+                     decoding="async"
+                     class="w-full h-auto max-w-[320px] mx-auto block select-none">
+                <h3 class="mt-2 sm:mt-4 font-modernica font-black text-[11px] sm:text-base md:text-lg text-gray-900 group-hover:text-orange-600 transition uppercase tracking-tight" x-text="text.s3_title ? text.s3_title[lang] : 'Business System'">Business System</h3>
+                <p class="hidden sm:block text-xs text-gray-500 mt-1">Custom management systems</p>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section id="your-concerns" class="py-24 bg-black text-white relative overflow-hidden"
          style="background-image: linear-gradient(rgba(9, 9, 11, 0.80), rgba(9, 9, 11, 0.88)), url('https://media.istockphoto.com/id/466842820/id/foto/menara-petronas.jpg?s=612x612&w=0&k=20&c=Yyk3BNxChU-5g_Qm7dajxC1XggTLgaeTT34tg9OoU60='); background-size: cover; background-position: center; background-attachment: fixed;">
     
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-600/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -606,6 +681,79 @@ include 'header.php';
     </div>
 </section>
 
+    <!-- The Design Difference: 3D Left vs Right Comparison Section -->
+    <section id="design-difference" class="py-16 sm:py-24 bg-[#ffffff] border-t border-gray-100 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14" data-aos="fade-up">
+                <div class="inline-flex items-center gap-2.5 mb-3">
+                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">The Design Difference</span>
+                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                </div>
+                <h2 class="font-modernica text-2xl sm:text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-tight mb-4">
+                    Boring old template website <span class="text-gray-400">vs.</span> <span class="text-orange-600">the MIJ Digital touch.</span>
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    Beautiful design alone doesn't sell. Every MIJ Digital website is engineered on the proven <strong>A.I.D.A.</strong> framework, guiding each visitor from first impression to confident purchase.
+                </p>
+            </div>
+
+            <!-- 3D Comparison Grid -->
+            <style>
+                .diff-stage { perspective: 1400px; }
+                .diff-card-left, .diff-card-right {
+                    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+                    will-change: transform;
+                }
+                @media (min-width: 1024px) {
+                    .diff-card-left { transform: rotateY(4deg) rotateX(1deg); }
+                    .diff-card-left:hover { transform: rotateY(0deg) rotateX(0deg) translateY(-6px); }
+                    .diff-card-right { transform: rotateY(-4deg) rotateX(1deg); }
+                    .diff-card-right:hover { transform: rotateY(0deg) rotateX(0deg) translateY(-6px); }
+                }
+            </style>
+
+            <div class="diff-stage grid grid-cols-2 lg:grid-cols-11 gap-3 sm:gap-6 items-center relative">
+
+                <!-- LEFT IMAGE: Generic Template Website -->
+                <div class="lg:col-span-5 diff-card-left flex items-center justify-center min-w-0" data-aos="fade-right">
+                    <img
+                        src="/ornamen-3d/Card_Template_Generik.webp"
+                        alt="Generic Template Website — Looks like everyone else, converts like no one"
+                        width="912"
+                        height="1050"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-auto max-w-[460px] mx-auto block select-none"
+                    >
+                </div>
+
+                <!-- CENTER VS BADGE -->
+                <div class="lg:col-span-1 flex items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 lg:static lg:translate-x-0 lg:translate-y-0 pointer-events-none">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-gray-900 text-white font-modernica font-black text-xs sm:text-base flex items-center justify-center shadow-2xl border-2 sm:border-4 border-white ring-2 ring-orange-500">
+                        VS
+                    </div>
+                </div>
+
+                <!-- RIGHT IMAGE: Built by MIJ Digital ENT -->
+                <div class="lg:col-span-5 diff-card-right flex items-center justify-center min-w-0" data-aos="fade-left">
+                    <img
+                        src="/ornamen-3d/Card_Website_Custom.webp"
+                        alt="Built by MIJ Digital — A.I.D.A. conversion architecture, 24/7 sales engine"
+                        width="912"
+                        height="1050"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-auto max-w-[460px] mx-auto block select-none"
+                    >
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <!-- Pricing Section (Jamal Hassouni 3D Gradient Cards Design) -->
     <section id="pricing" class="py-24 bg-[#FFFBF5] relative overflow-hidden border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-6 relative z-10">
@@ -721,9 +869,8 @@ include 'header.php';
     <section id="audit-promo" class="py-16 sm:py-20 bg-white text-gray-900 border-t border-gray-200/80 relative overflow-hidden">
         <div class="absolute -top-24 -right-24 w-96 h-96 bg-orange-500/15 blur-[130px] rounded-full pointer-events-none"></div>
         <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-400/15 blur-[120px] rounded-full pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 relative z-10">
-            <div class="rounded-2xl sm:rounded-3xl bg-white/70 backdrop-blur-xl border border-white/90 ring-1 ring-gray-200/70 px-4 py-8 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.06)]">
-                <div class="max-w-3xl mb-8 sm:mb-10" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="max-w-3xl mb-8 sm:mb-10" data-aos="fade-up">
                     <div class="flex items-center gap-2.5 mb-3">
                         <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
                         <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
@@ -786,7 +933,6 @@ include 'header.php';
                         <span>→</span>
                     </a>
                 </div>
-            </div>
         </div>
     </section>
 

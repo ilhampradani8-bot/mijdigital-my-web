@@ -23,83 +23,150 @@ include 'header.php';
     .animate-spin-slow { animation: spin-gear 10s linear infinite; transform-origin: center; }
 </style>
 
-<section class="pt-48 pb-24 bg-gray-50 relative overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
-            <span class="inline-block py-1 px-4 rounded-full bg-orange-100 text-orange-600 text-xs font-bold tracking-widest uppercase mb-6" data-aos="fade-up">
-            <span x-text="text.serv_tag[lang]"></span>
-        </span>
-        <h1 class="font-modernica text-6xl md:text-8xl font-black mb-6 tracking-tighter text-black" data-aos="fade-up" data-aos-delay="100">
-            <span x-show="lang === 'ENG'">OUR <span class="text-orange-600">SERVICES</span></span>
-            <span x-show="lang === 'BM'" style="display: none;">SERVIS <span class="text-orange-600">KAMI</span></span>
-        </h1>
-        <p class="text-xl text-gray-500 max-w-2xl mx-auto font-medium leading-relaxed" data-aos="fade-up" data-aos-delay="200" x-text="text.serv_sub[lang]"></p>
+<section class="pt-28 sm:pt-40 pb-12 sm:pb-20 bg-[#ffffff] relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-7 text-left">
+                <span class="inline-block py-1 px-4 rounded-full bg-orange-100 text-orange-600 text-xs font-bold tracking-widest uppercase mb-4 sm:mb-6" data-aos="fade-up">
+                    <span x-text="text.serv_tag[lang]">KEPAKARAN SAYA</span>
+                </span>
+                <h1 class="font-modernica text-4xl sm:text-6xl md:text-8xl font-black mb-4 sm:mb-6 tracking-tighter text-black leading-[0.95]" data-aos="fade-up" data-aos-delay="100">
+                    <span x-show="lang === 'ENG'">OUR <span class="text-orange-600">SERVICES</span></span>
+                    <span x-show="lang === 'BM'" style="display: none;">SERVIS <span class="text-orange-600">KAMI</span></span>
+                </h1>
+                <p class="text-sm sm:text-xl text-gray-600 max-w-2xl font-medium leading-relaxed" data-aos="fade-up" data-aos-delay="200" x-text="text.serv_sub[lang]">Solusi digital khusus yang direka untuk meningkatkan autoriti jenama dan melancarkan operasi perniagaan anda.</p>
+            </div>
+            <div class="lg:col-span-5 flex justify-center lg:justify-end" data-aos="fade-left">
+                <img src="/assets/customWeb.webp"
+                     alt="Custom Web & System Development MIJ Digital"
+                     width="640"
+                     height="640"
+                     class="w-full max-w-[280px] sm:max-w-[420px] h-auto object-contain">
+            </div>
+        </div>
     </div>
 </section>
 
-<section class="py-32 relative bg-white" id="services">
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <div id="personal-branding" class="group bg-white rounded-[2.5rem] p-10 border border-gray-100 hover:border-orange-500 transition-all duration-500 relative overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-3" data-aos="fade-up" data-aos-delay="100">
-                <div class="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-orange-50 opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                <div class="relative z-10 flex flex-col h-full items-center text-center">
-                    <div class="w-32 h-32 mb-8 relative">
-                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="50" cy="50" r="40" stroke="#FED7AA" stroke-width="1" stroke-dasharray="4 4" class="animate-spin-slow" />
-                            <g class="animate-orbit"><circle cx="50" cy="50" r="4" fill="#EA580C" /></g>
-                            <g class="animate-float">
-                                <circle cx="50" cy="45" r="18" fill="#FFEDD5" stroke="#EA580C" stroke-width="2"/>
-                                <path d="M25 80 C 25 60, 75 60, 75 80" stroke="#EA580C" stroke-width="2" fill="#FFF7ED" stroke-linecap="round"/>
-                                <circle cx="70" cy="35" r="8" fill="#EA580C" stroke="white" stroke-width="2"/>
-                                <path d="M66 35 L 69 38 L 74 32" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <h3 class="font-display font-black text-3xl mb-4 leading-tight text-gray-900 group-hover:text-orange-600 transition" x-text="text.s1_title[lang]"></h3>
-                    <p class="text-gray-500 text-lg leading-relaxed font-medium mb-8" x-text="text.s1_desc[lang]"></p>
+<!-- Thin Marquee Strip Below Hero -->
+<div class="w-full bg-zinc-800 text-white py-3 overflow-hidden border-y border-zinc-700 select-none relative z-10">
+    <div class="flex w-max whitespace-nowrap animate-marquee text-sm sm:text-base tracking-[0.2em] uppercase" style="font-family: Arial, Helvetica, sans-serif; font-weight: 900;">
+        <span class="mx-7 text-white">Personal Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">System Business</span>
+        <span class="mx-7 text-white">Corporate Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">SEO · AEO · GEO</span>
+        <span class="mx-7 text-white">Personal Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">System Business</span>
+        <span class="mx-7 text-white">Corporate Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">SEO · AEO · GEO</span>
+    </div>
+</div>
+
+<!-- Section 1: Personal Branding -->
+<section id="personal-branding" class="py-12 sm:py-24 bg-[#ffffff] border-t border-gray-200 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 text-left" data-aos="fade-right">
+                <div class="flex items-center gap-2.5 mb-2.5">
+                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">01 &middot; Personal Branding</span>
+                </div>
+                <h2 class="font-modernica text-2xl sm:text-4xl lg:text-5xl font-black mb-3 sm:mb-4 leading-tight text-gray-900" x-text="text.s1_title[lang]">Personal Branding</h2>
+                <p class="text-gray-600 text-sm sm:text-lg leading-relaxed font-medium mb-6 sm:mb-8 max-w-xl" x-text="text.s1_desc[lang]">Laman web profil profesional dengan penukaran tinggi.</p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+                    <a href="https://wa.me/601155886905?text=Saya%20berminat%20dengan%20servis%20Personal%20Branding" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full bg-orange-600 hover:bg-orange-500 text-white font-modernica font-bold text-xs uppercase tracking-wider shadow-lg transition text-center w-full sm:w-auto">
+                        <span x-text="text.btn_wa ? text.btn_wa[lang] : 'WhatsApp Sekarang'">WhatsApp Sekarang</span> &rarr;
+                    </a>
+                    <a href="/portfolio" class="px-7 py-3.5 rounded-full bg-white border-2 border-gray-200 hover:border-black text-gray-900 font-modernica font-bold text-xs uppercase tracking-wider transition text-center w-full sm:w-auto">
+                        <span x-text="text.nav_portfolio ? text.nav_portfolio[lang] : 'Portfolio'">Portfolio</span>
+                    </a>
                 </div>
             </div>
+            <div class="lg:col-span-6 flex justify-center lg:justify-end" data-aos="fade-left">
+                <img src="/ornamen-3d/Personal_Branding.avif"
+                     alt="Personal Branding Website MIJ Digital ENT"
+                     width="1824"
+                     height="2100"
+                     loading="lazy"
+                     class="w-full max-w-[300px] sm:max-w-[500px] h-auto object-contain">
+            </div>
+        </div>
+    </div>
+</section>
 
-            <div id="corporate-branding" class="group bg-white rounded-[2.5rem] p-10 border border-gray-100 hover:border-black transition-all duration-500 relative overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-3" data-aos="fade-up" data-aos-delay="200">
-                <div class="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-gray-50 opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                <div class="relative z-10 flex flex-col h-full items-center text-center">
-                    <div class="w-32 h-32 mb-8 relative">
-                        <svg class="w-full h-full text-gray-800" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="30" y="40" width="40" height="50" rx="2" stroke="currentColor" stroke-width="2" fill="#F3F4F6"/>
-                            <rect x="38" y="50" width="8" height="10" fill="currentColor" opacity="0.2"/>
-                            <rect x="54" y="50" width="8" height="10" fill="currentColor" opacity="0.2"/>
-                            <rect x="38" y="70" width="8" height="10" fill="currentColor" opacity="0.2"/>
-                            <rect x="54" y="70" width="8" height="10" fill="currentColor" opacity="0.2"/>
-                            <rect x="10" y="60" width="6" height="30" class="animate-grow-1" fill="#EA580C" rx="2"/>
-                            <rect x="84" y="50" width="6" height="40" class="animate-grow-2" fill="#EA580C" rx="2"/>
-                            <rect x="20" y="40" width="6" height="50" class="animate-grow-3" fill="#111827" rx="2"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-display font-black text-3xl mb-4 leading-tight text-gray-900 group-hover:text-black transition" x-text="text.s2_title[lang]"></h3>
-                    <p class="text-gray-500 text-lg leading-relaxed font-medium mb-8" x-text="text.s2_desc[lang]"></p>
+<!-- Section 2: Corporate Branding -->
+<section id="corporate-branding" class="py-12 sm:py-24 bg-[#ffffff] border-t border-gray-200 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 text-left" data-aos="fade-right">
+                <div class="flex items-center gap-2.5 mb-2.5">
+                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">02 &middot; Corporate Branding</span>
+                </div>
+                <h2 class="font-modernica text-2xl sm:text-4xl lg:text-5xl font-black mb-3 sm:mb-4 leading-tight text-gray-900" x-text="text.s2_title[lang]">Corporate Branding</h2>
+                <p class="text-gray-600 text-sm sm:text-lg leading-relaxed font-medium mb-6 sm:mb-8 max-w-xl" x-text="text.s2_desc[lang]">Pembentukan identiti digital korporat.</p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+                    <a href="https://wa.me/601155886905?text=Saya%20berminat%20dengan%20servis%20Corporate%20Branding" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full bg-orange-600 hover:bg-orange-500 text-white font-modernica font-bold text-xs uppercase tracking-wider shadow-lg transition text-center w-full sm:w-auto">
+                        <span x-text="text.btn_wa ? text.btn_wa[lang] : 'WhatsApp Sekarang'">WhatsApp Sekarang</span> &rarr;
+                    </a>
+                    <a href="/pricing" class="px-7 py-3.5 rounded-full bg-white border-2 border-gray-200 hover:border-black text-gray-900 font-modernica font-bold text-xs uppercase tracking-wider transition text-center w-full sm:w-auto">
+                        <span x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
+                    </a>
                 </div>
             </div>
+            <div class="lg:col-span-6 flex justify-center lg:justify-end" data-aos="fade-left">
+                <img src="/ornamen-3d/Corporate_Branding.avif"
+                     alt="Corporate Branding Website MIJ Digital ENT"
+                     width="1824"
+                     height="2100"
+                     loading="lazy"
+                     class="w-full max-w-[300px] sm:max-w-[500px] h-auto object-contain">
+            </div>
+        </div>
+    </div>
+</section>
 
-            <div id="business-system" class="group bg-white rounded-[2.5rem] p-10 border border-gray-100 hover:border-blue-600 transition-all duration-500 relative overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-3" data-aos="fade-up" data-aos-delay="300">
-                <div class="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-blue-50 opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                <div class="relative z-10 flex flex-col h-full items-center text-center">
-                    <div class="w-32 h-32 mb-8 relative">
-                        <svg class="w-full h-full text-blue-900" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="10" y="20" width="80" height="60" rx="4" stroke="currentColor" stroke-width="2" fill="#EFF6FF"/>
-                            <path d="M10 35 H 90" stroke="currentColor" stroke-width="1"/>
-                            <g class="animate-spin-slow" style="transform-origin: 75px 75px;">
-                                <path d="M75 65 L75 85 M65 75 L85 75" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"/>
-                                <circle cx="75" cy="75" r="8" stroke="#3B82F6" stroke-width="2" fill="white"/>
-                            </g>
-                            <path d="M20 65 L 35 50 L 50 60 L 70 40" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-display font-black text-3xl mb-4 leading-tight text-gray-900 group-hover:text-blue-600 transition" x-text="text.s3_title[lang]"></h3>
-                    <p class="text-gray-500 text-lg leading-relaxed font-medium mb-8" x-text="text.s3_desc[lang]"></p>
+<!-- Section 3: Business System (Seamless White #ffffff Matching Image BG) -->
+<section id="business-system" class="py-12 sm:py-24 bg-[#ffffff] border-t border-gray-200 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 text-left" data-aos="fade-right">
+                <div class="flex items-center gap-2.5 mb-2.5">
+                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
+                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">03 &middot; Business System</span>
+                </div>
+                <h2 class="font-modernica text-2xl sm:text-4xl lg:text-5xl font-black mb-3 sm:mb-4 leading-tight text-gray-900" x-text="text.s3_title[lang]">Business System</h2>
+                <p class="text-gray-600 text-sm sm:text-lg leading-relaxed font-medium mb-5 sm:mb-6 max-w-xl" x-text="text.s3_desc[lang]">Sistem Pengurusan untuk Sewaan, Klinik, Agensi.</p>
+                <ul class="space-y-2 text-xs sm:text-base text-gray-700 font-medium mb-6 sm:mb-8">
+                    <li class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-orange-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span x-text="text.lms_feat_1 ? text.lms_feat_1[lang] : 'CRM, POS, Jualan &amp; Bayaran'">CRM, POS, Jualan &amp; Bayaran</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-orange-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span x-text="text.lms_feat_2 ? text.lms_feat_2[lang] : 'Tempahan &amp; Sewaan'">Tempahan &amp; Sewaan</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-orange-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span x-text="text.lms_feat_3 ? text.lms_feat_3[lang] : 'Kehadiran &amp; Laporan'">Kehadiran &amp; Laporan</span>
+                    </li>
+                </ul>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+                    <a href="https://wa.me/601155886905?text=Saya%20berminat%20dengan%20servis%20Business%20System" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full bg-orange-600 hover:bg-orange-500 text-white font-modernica font-bold text-xs uppercase tracking-wider shadow-lg transition text-center w-full sm:w-auto">
+                        <span x-text="text.btn_wa ? text.btn_wa[lang] : 'WhatsApp Sekarang'">WhatsApp Sekarang</span> &rarr;
+                    </a>
+                    <a href="/portfolio" class="px-7 py-3.5 rounded-full bg-white border-2 border-gray-200 hover:border-black text-gray-900 font-modernica font-bold text-xs uppercase tracking-wider transition text-center w-full sm:w-auto">
+                        <span x-text="text.nav_portfolio ? text.nav_portfolio[lang] : 'Portfolio'">Portfolio</span>
+                    </a>
                 </div>
             </div>
-
+            <div class="lg:col-span-6 flex justify-center lg:justify-end" data-aos="fade-left">
+                <img src="/ornamen-3d/Business_System.webp"
+                     alt="Business System Development MIJ Digital ENT"
+                     width="1000"
+                     height="1151"
+                     loading="lazy"
+                     class="w-full max-w-[300px] sm:max-w-[500px] h-auto object-contain">
+            </div>
         </div>
     </div>
 </section>

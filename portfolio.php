@@ -121,6 +121,20 @@ if (file_exists($dataFile)) {
     </div>
 </section>
 
+<!-- Thin Marquee Strip Below Hero -->
+<div class="w-full bg-zinc-800 text-white py-3 overflow-hidden border-y border-zinc-700 select-none mb-12 relative z-10">
+    <div class="flex w-max whitespace-nowrap animate-marquee text-sm sm:text-base tracking-[0.2em] uppercase" style="font-family: Arial, Helvetica, sans-serif; font-weight: 900;">
+        <span class="mx-7 text-white">Personal Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">System Business</span>
+        <span class="mx-7 text-white">Corporate Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">SEO · AEO · GEO</span>
+        <span class="mx-7 text-white">Personal Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">System Business</span>
+        <span class="mx-7 text-white">Corporate Branding</span>
+        <span class="mx-7 text-transparent" style="-webkit-text-stroke: 1.5px #ea580c;">SEO · AEO · GEO</span>
+    </div>
+</div>
+
 <style>
     .fa-spin-fast {
         animation: mc-spin-fast 0.2s infinite linear;

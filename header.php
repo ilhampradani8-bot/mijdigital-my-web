@@ -231,7 +231,11 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
     <style>
         /* Essential Performance & FOUC Protection */
         [x-cloak] { display: none !important; }
-        img { content-visibility: auto; }
+        @media (max-width: 1023px) {
+            .footer-section, [style*="background-attachment: fixed"] {
+                background-attachment: scroll !important;
+            }
+        }
         
         /* Font Setup */
         .font-modernica { font-family: 'Outfit', 'Inter', sans-serif !important; }
@@ -1006,23 +1010,55 @@ $is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
                              x-transition:leave-start="opacity-100 scale-100 translate-y-0"
                              x-transition:leave-end="opacity-0 scale-95 -translate-y-2"
                              @click.away="openHome = false"
-                             class="absolute left-0 top-full pt-4 w-52 z-50">
-                            <div class="bg-[#181d26]/75 border border-white/20 text-white rounded-2xl shadow-[0_20px_45px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.25)] overflow-hidden text-xs font-bold py-2 backdrop-blur-2xl">
-                                <a href="/#home" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                             class="absolute left-0 top-full pt-4 w-60 z-50">
+                            <div class="bg-[#181d26]/85 border border-white/20 text-white rounded-2xl shadow-[0_20px_45px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.25)] overflow-hidden text-xs font-bold py-2 backdrop-blur-2xl max-h-[75vh] overflow-y-auto">
+                                <a href="/#home" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
                                     <span x-text="text.nav_home[lang]">Home</span>
                                 </a>
-                                <a href="/#about-me" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
-                                    <span x-text="text.nav_about[lang]">About Me</span>
-                                </a>
-                                <a href="/#testimonials" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                                <a href="/#testimonials" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
                                     <span x-text="text.testi_badge ? text.testi_badge[lang] : 'Testimonials'">Testimonials</span>
                                 </a>
-                                <a href="/#our-work" class="flex items-center gap-2 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                                <a href="/#our-work" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
                                     <span x-text="text.work_badge ? text.work_badge[lang] : 'Our Best Work'">Our Best Work</span>
+                                </a>
+                                <a href="/#services" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg>
+                                    <span x-text="text.nav_services ? text.nav_services[lang] : 'Services'">Services</span>
+                                </a>
+                                <a href="/#your-concerns" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                                    <span>Your Concerns, Solved</span>
+                                </a>
+                                <a href="/#design-difference" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+                                    <span>The Design Difference</span>
+                                </a>
+                                <a href="/#pricing" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg>
+                                    <span x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
+                                </a>
+                                <a href="/#audit-promo" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                                    <span>Free SEO &middot; AEO &middot; GEO Audit</span>
+                                </a>
+                                <a href="/#our-client" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+                                    <span>Our Client</span>
+                                </a>
+                                <a href="/#faq" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
+                                    <span x-text="text.nav_faq ? text.nav_faq[lang] : 'FAQ'">FAQ</span>
+                                </a>
+                                <a href="/#ready-to-launch" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                                    <span x-text="text.nav_contact ? text.nav_contact[lang] : 'Contact Us'">Contact Us</span>
+                                </a>
+                                <a href="/#social-credibility" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+                                    <span>Verified Channels</span>
                                 </a>
                             </div>
                         </div>
@@ -1046,25 +1082,25 @@ $is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
                              @click.away="openServices = false"
                              class="absolute left-0 top-full pt-4 w-64 z-50">
                             <div class="bg-[#181d26]/75 border border-white/20 text-white rounded-2xl shadow-[0_20px_45px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.25)] overflow-hidden text-xs font-bold py-2 backdrop-blur-2xl">
-                                <a href="/services#personal-branding" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-orange-600/90 transition border-b border-white/5">
-                                    <span class="w-2 h-2 rounded-full bg-orange-500 shrink-0"></span>
+                                <a href="/services#personal-branding" class="flex items-center gap-3 px-4 py-2.5 hover:bg-orange-600/90 transition border-b border-white/5 group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
                                     <div>
                                         <div class="font-bold text-white" x-text="text.s1_title ? text.s1_title[lang] : 'Personal Branding'">Personal Branding</div>
-                                        <div class="text-[10px] text-gray-400 font-normal">Profile sites for professionals</div>
+                                        <div class="text-[10px] text-gray-400 group-hover/item:text-orange-100 font-normal">Profile sites for professionals</div>
                                     </div>
                                 </a>
-                                <a href="/services#corporate-branding" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-orange-600/90 transition border-b border-white/5">
-                                    <span class="w-2 h-2 rounded-full bg-orange-500 shrink-0"></span>
+                                <a href="/services#corporate-branding" class="flex items-center gap-3 px-4 py-2.5 hover:bg-orange-600/90 transition border-b border-white/5 group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
                                     <div>
                                         <div class="font-bold text-white" x-text="text.s2_title ? text.s2_title[lang] : 'Corporate Branding'">Corporate Branding</div>
-                                        <div class="text-[10px] text-gray-400 font-normal">Digital corporate identity</div>
+                                        <div class="text-[10px] text-gray-400 group-hover/item:text-orange-100 font-normal">Digital corporate identity</div>
                                     </div>
                                 </a>
-                                <a href="/services#business-system" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-orange-600/90 transition">
-                                    <span class="w-2 h-2 rounded-full bg-orange-500 shrink-0"></span>
+                                <a href="/services#business-system" class="flex items-center gap-3 px-4 py-2.5 hover:bg-orange-600/90 transition group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"/></svg>
                                     <div>
                                         <div class="font-bold text-white" x-text="text.s3_title ? text.s3_title[lang] : 'Business System'">Business System</div>
-                                        <div class="text-[10px] text-gray-400 font-normal">Management System</div>
+                                        <div class="text-[10px] text-gray-400 group-hover/item:text-orange-100 font-normal">Management System</div>
                                     </div>
                                 </a>
                             </div>

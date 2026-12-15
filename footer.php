@@ -327,7 +327,7 @@ $data_json_str = file_exists(__DIR__ . '/data.json') ? file_get_contents(__DIR__
 ?>
 
 <script>
-    AOS.init();
+    AOS.init({ once: true, duration: 550, offset: 40 });
     
     // Init Swiper (Hanya jika elemen ada)
     if (document.querySelector('.testimonialSwiper')) {
