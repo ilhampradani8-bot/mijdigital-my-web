@@ -74,161 +74,144 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Organization",
+      "@id": "https://mijdigital.my/#organization",
+      "name": "MIJ Digital ENT",
+      "alternateName": "MIJ Digital",
+      "url": "https://mijdigital.my",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mijdigital.my/mij-logo.webp",
+        "width": 200,
+        "height": 100
+      },
+      "description": "Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia. Percuma 1 tahun domain & cloud hosting.",
+      "founder": {
+        "@type": "Person",
+        "name": "Ikhwan Jamal",
+        "jobTitle": "Founder & Senior Lecturer",
+        "url": "https://people.utm.my/ikhwanjamal"
+      },
+      "email": "info@mijdigital.my",
+      "telephone": "+601155886905",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+601155886905",
+        "contactType": "customer service",
+        "email": "info@mijdigital.my",
+        "areaServed": "MY",
+        "availableLanguage": ["Malay", "English"]
+      },
+      "knowsAbout": [
+        "Web Development",
+        "Personal Branding Website",
+        "Corporate Website Design",
+        "Business Management System",
+        "SEO & GEO Optimization"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Pakej Pembinaan Website & Sistem",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Personal Branding Website",
+            "description": "Laman web profil profesional termasuk 1 tahun domain, cloud hosting, dan sokongan teknikal.",
+            "url": "https://mijdigital.my/pricing",
+            "price": "999",
+            "priceCurrency": "MYR"
+          },
+          {
+            "@type": "Offer",
+            "name": "Corporate Branding Website",
+            "description": "Laman web korporat moden untuk PKS dan syarikat di Malaysia dengan SEO & peta lokasi.",
+            "url": "https://mijdigital.my/pricing",
+            "price": "4999",
+            "priceCurrency": "MYR"
+          },
+          {
+            "@type": "Offer",
+            "name": "Custom Business System",
+            "description": "Sistem pengurusan perniagaan tersuai seperti CRM, POS, tempahan, dan automasi.",
+            "url": "https://mijdigital.my/services#business-system",
+            "priceCurrency": "MYR"
+          }
+        ]
+      },
+      "sameAs": [
+        "https://people.utm.my/ikhwanjamal",
+        "https://www.instagram.com/ikhwanjamal90?igsh=ejdmb2NvMjh2b2V1",
+        "https://www.threads.com/@ikhwanjamal90?invite=0",
+        "https://www.strava.com/athletes/186812023",
+        "https://tradingsafe.mijdigital.my"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "@id": "https://mijdigital.my/#localbusiness",
+      "name": "MIJ Digital ENT",
+      "url": "https://mijdigital.my",
+      "image": "https://mijdigital.my/hero.webp",
+      "telephone": "+601155886905",
+      "email": "info@mijdigital.my",
+      "priceRange": "RM 999 - RM 5000",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Johor Bahru",
+        "addressRegion": "Johor",
+        "addressCountry": "MY"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Malaysia"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://mijdigital.my/#website",
+      "url": "https://mijdigital.my",
+      "name": "MIJ Digital ENT",
+      "publisher": {
+        "@id": "https://mijdigital.my/#organization"
+      },
+      "inLanguage": "ms-MY"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://mijdigital.my/#faq",
+      "mainEntity": [
         {
-          "@type": ["ProfessionalService", "Organization", "LocalBusiness"],
-          "@id": "https://mijdigital.my/#organization",
-          "name": "MIJ Digital ENT",
-          "alternateName": "MIJ Digital",
-          "url": "https://mijdigital.my",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://mijdigital.my/mij-logo.webp",
-            "width": 200,
-            "height": 100
-          },
-          "image": "https://mijdigital.my/hero.webp",
-          "description": "Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia. Percuma 1 tahun domain & cloud hosting.",
-          "founder": {
-            "@type": "Person",
-            "name": "Ikhwan Jamal",
-            "jobTitle": "Founder & Senior Lecturer",
-            "url": "https://people.utm.my/ikhwanjamal"
-          },
-          "email": "info@mijdigital.my",
-          "telephone": "+601155886905",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Johor Bahru",
-            "addressRegion": "Johor",
-            "addressCountry": "MY"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+601155886905",
-            "contactType": "customer service",
-            "email": "info@mijdigital.my",
-            "areaServed": "MY",
-            "availableLanguage": ["Malay", "English"]
-          },
-          "priceRange": "RM 999 - RM 5000",
-          "areaServed": {
-            "@type": "Country",
-            "name": "Malaysia"
-          },
-          "knowsAbout": [
-            "Web Development",
-            "Personal Branding Website",
-            "Corporate Website Design",
-            "Business Management System",
-            "SEO & GEO Optimization"
-          ],
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Pakej Pembinaan Website & Sistem",
-            "itemListElement": [
-              {
-                "@type": "Offer",
-                "name": "Personal Branding Website",
-                "description": "Laman web profil profesional termasuk 1 tahun domain, cloud hosting, dan sokongan teknikal.",
-                "url": "https://mijdigital.my/pricing",
-                "price": "999",
-                "priceCurrency": "MYR"
-              },
-              {
-                "@type": "Offer",
-                "name": "Corporate Branding Website",
-                "description": "Laman web korporat moden untuk PKS dan syarikat di Malaysia dengan SEO & peta lokasi.",
-                "url": "https://mijdigital.my/pricing",
-                "price": "4999",
-                "priceCurrency": "MYR"
-              },
-              {
-                "@type": "Offer",
-                "name": "Custom Business System",
-                "description": "Sistem pengurusan perniagaan tersuai seperti CRM, POS, tempahan, dan automasi.",
-                "url": "https://mijdigital.my/services#business-system",
-                "priceCurrency": "MYR"
-              }
-            ]
-          },
-          "sameAs": [
-            "https://people.utm.my/ikhwanjamal",
-            "https://www.instagram.com/ikhwanjamal90?igsh=ejdmb2NvMjh2b2V1",
-            "https://www.threads.com/@ikhwanjamal90?invite=0",
-            "https://www.strava.com/athletes/186812023",
-            "https://tradingsafe.mijdigital.my"
-          ]
+          "@type": "Question",
+          "name": "Berapa lama masa diambil untuk bina website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Laman personal mengambil masa 3-7 hari. Laman korporat 7-14 hari. Sistem perniagaan khas mengikut keperluan."
+          }
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://mijdigital.my/#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Utama",
-              "item": "https://mijdigital.my/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Servis",
-              "item": "https://mijdigital.my/services"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "Portfolio",
-              "item": "https://mijdigital.my/portfolio"
-            },
-            {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "Harga",
-              "item": "https://mijdigital.my/pricing"
-            }
-          ]
+          "@type": "Question",
+          "name": "Adakah domain dan hosting percuma disediakan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ya! Semua pakej Personal dan Korporat termasuk 1 Tahun Percuma Domain (.com/.my) & Cloud Hosting Berkelajuan Tinggi."
+          }
         },
         {
-          "@type": "WebSite",
-          "@id": "https://mijdigital.my/#website",
-          "url": "https://mijdigital.my",
-          "name": "MIJ Digital ENT",
-          "publisher": {
-            "@id": "https://mijdigital.my/#organization"
-          },
-          "inLanguage": "ms-MY"
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://mijdigital.my/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Berapa lama masa diambil untuk bina website?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Laman personal mengambil masa 3-7 hari. Laman korporat 7-14 hari. Sistem perniagaan khas mengikut keperluan."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Adakah domain dan hosting percuma disediakan?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Ya! Semua pakej Personal dan Korporat termasuk 1 Tahun Percuma Domain (.com/.my) & Cloud Hosting Berkelajuan Tinggi."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Bagaimana dengan jaminan dan sokongan teknikal?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Setiap pakej merangkumi 1 Tahun Maintenance & Technical Support Percuma untuk jaminan prestasi website anda."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Bagaimana dengan jaminan dan sokongan teknikal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Setiap pakej merangkumi 1 Tahun Maintenance & Technical Support Percuma untuk jaminan prestasi website anda."
+          }
         }
       ]
     }

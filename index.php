@@ -1,6 +1,6 @@
 <?php 
 // Metadata SEO Khusus Halaman Utama (Homepage)
-$pageTitle = 'MIJ Digital ENT | Bina Website & Sistem Perniagaan Malaysia'; 
+$pageTitle = 'MIJ Digital ENT | Pembinaan Website & Sistem Perniagaan Malaysia'; 
 $pageDescription = 'Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia. Percuma 1 tahun domain & cloud hosting.';
 $pageKeywords = 'bina website malaysia, web developer kuala lumpur, personal branding website, corporate website malaysia, sistem perniagaan, web design, mij digital';
 
@@ -64,6 +64,7 @@ include 'header.php';
             </p>
             
             <h1 class="font-modernica text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.05] mb-6 tracking-tighter text-gray-900">
+                <span class="sr-only">MIJ Digital ENT — Pakar Pembinaan Website Profesional &amp; Sistem Perniagaan Malaysia: </span>
                 <span class="block" x-text="text.hero_and[lang]">DAN</span>
                 <span class="block text-gray-900" x-text="text.hero_build[lang]">SAYA BOLEH BINA</span>
                 <span class="block">
