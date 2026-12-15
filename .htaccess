@@ -10,7 +10,7 @@ RewriteRule ^(.*)$ https://mijdigital.my/$1 [L,R=301]
 
 # 3. Redirect dari URL ber-ekstensi .php ke Clean URL (HANYA untuk request GET)
 RewriteCond %{REQUEST_METHOD} GET
-RewriteCond %{REQUEST_URI} !^/(save|upload)\.php$
+RewriteCond %{REQUEST_URI} !^/(save|upload|audit-api)\.php$
 RewriteCond %{THE_REQUEST} ^GET\ /([^\ ]+)\.php
 RewriteRule ^([^\ ]+)\.php$ /$1 [R=301,L]
 

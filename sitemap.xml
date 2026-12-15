@@ -65,6 +65,14 @@
       <priority>0.80</priority>
    </url>
 
+   <!-- Free SEO & GEO Audit Tool -->
+   <url>
+      <loc>https://mijdigital.my/audit</loc>
+      <lastmod>2026-12-15</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.90</priority>
+   </url>
+
    <!-- Privacy Policy -->
    <url>
       <loc>https://mijdigital.my/privacy</loc>

@@ -945,6 +945,7 @@ $is_services = ($current_page == 'services.php' || $current_page == 'services');
 $is_portfolio = ($current_page == 'portfolio.php' || $current_page == 'portfolio');
 $is_pricing = ($current_page == 'pricing.php' || $current_page == 'pricing');
 $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
+$is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
 ?>
     <header x-data="{ 
                 navLoaded: false,
@@ -1095,6 +1096,9 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
                     <!-- FAQ Link -->
                     <a href="/faq" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_faq ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
 
+                    <!-- Free SEO/GEO Audit Link -->
+                    <a href="/audit" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_audit ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-orange-400 hover:text-orange-300'; ?>">Free Audit</a>
+
                 </div>
 
                 <div class="h-4 w-px bg-white/20"></div>
@@ -1147,6 +1151,7 @@ $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
             <a href="/portfolio" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_portfolio ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_portfolio[lang]">Portfolio</a>
             <a href="/pricing" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_pricing ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</a>
             <a href="/faq" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_faq ? 'bg-orange-600 text-white font-black' : 'text-white hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
+            <a href="/audit" class="text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-full w-full text-center <?php echo $is_audit ? 'bg-orange-600 text-white font-black' : 'text-orange-400 hover:text-orange-300'; ?>">Free SEO/GEO Audit</a>
             
             <div class="h-px bg-white/15 w-full my-1"></div>
             
