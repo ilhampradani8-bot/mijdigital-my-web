@@ -357,13 +357,13 @@ include 'header.php';
     </div>
 </div>
 
-<section id="our-work" class="py-20 md:py-24 bg-[#fdfcfb] text-gray-900 relative overflow-hidden border-t border-gray-200">
+<section id="our-work" class="py-16 md:py-24 bg-[#fdfcfb] text-gray-900 relative overflow-x-clip border-t border-gray-200">
 
     <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-6 relative z-10">
         
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             
-            <div class="lg:col-span-5 flex flex-col justify-center text-left" data-aos="fade-right">
+            <div class="lg:col-span-5 lg:min-h-[80vh] lg:py-24 flex flex-col justify-center text-left" data-aos="fade-right">
                 
                 <div class="flex items-center gap-2.5 mb-3">
                     <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
@@ -384,7 +384,7 @@ include 'header.php';
                 <p class="text-gray-600 font-medium text-sm sm:text-base lg:text-lg leading-relaxed max-w-lg" x-text="text.work_desc[lang]">Kami bukan sekadar bina web. Kami bina Aset yang menjana nilai.</p>
             </div>
 
-            <div class="lg:col-span-7 flex justify-center lg:justify-end" data-aos="fade-left">
+            <div class="lg:col-span-7 lg:sticky lg:top-[16vh] flex justify-center lg:justify-end" data-aos="fade-left">
                 <a href="/portfolio" aria-label="Portfolio Showcase MIJ Digital" class="block w-full max-w-[560px]">
                     <img src="/ornamen-3d/Portfolio_Hero_Orange.webp"
                          alt="Portfolio Showcase MIJ Digital ENT"
@@ -773,12 +773,12 @@ include 'header.php';
 
     <!-- Pricing Section (Jamal Hassouni 3D Gradient Cards Design) -->
     <!-- Pricing Showcase Section (Left Text + Right Seamless 3D Image) -->
-    <section id="pricing" class="py-16 sm:py-24 bg-[#ffffff] relative overflow-hidden border-t border-gray-100">
+    <section id="pricing" class="py-16 sm:py-24 bg-[#ffffff] relative overflow-x-clip border-t border-gray-100">
         <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-4 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
                 <!-- Left: Text + Price Button -->
-                <div class="lg:col-span-5 flex flex-col justify-center text-left" data-aos="fade-right">
+                <div class="lg:col-span-5 lg:min-h-[80vh] lg:py-24 flex flex-col justify-center text-left" data-aos="fade-right">
                     <div class="flex items-center gap-2.5 mb-3">
                         <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
                         <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
@@ -802,7 +802,7 @@ include 'header.php';
                 </div>
 
                 <!-- Right: Seamless 3D Price List Image -->
-                <div class="lg:col-span-7 flex justify-center lg:justify-end" data-aos="fade-left">
+                <div class="lg:col-span-7 lg:sticky lg:top-[16vh] flex justify-center lg:justify-end" data-aos="fade-left">
                     <a href="/pricing" aria-label="Pakej Harga MIJ Digital" class="block w-full max-w-[540px]">
                         <img src="/ornamen-3d/Price_List.webp"
                              alt="Pakej Harga Website &amp; Sistem MIJ Digital ENT"
@@ -1123,12 +1123,12 @@ include 'header.php';
     </section>
 
 <!-- Ready to Launch CTA & Google Maps Section -->
-<section id="ready-to-launch" class="py-24 bg-gray-50 border-t border-gray-200 text-left w-full relative overflow-hidden" x-data="{ msg: '' }">
+<section id="ready-to-launch" class="py-16 sm:py-24 bg-gray-50 border-t border-gray-200 text-left w-full relative overflow-x-clip" x-data="{ msg: '' }">
     <div class="max-w-7xl mx-auto px-6 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             
             <!-- Left Column: Title, Subtitle, WhatsApp Capsule Input & Action Buttons -->
-            <div class="lg:col-span-6 flex flex-col justify-center text-left" data-aos="fade-right">
+            <div class="lg:col-span-6 lg:min-h-[78vh] lg:py-20 flex flex-col justify-center text-left" data-aos="fade-right">
                 <div class="flex items-center gap-2.5 mb-3">
                     <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
                     <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.footer_head ? text.footer_head[lang] : 'READY TO LAUNCH?'">READY TO LAUNCH?</span>
@@ -1178,7 +1178,7 @@ include 'header.php';
             </div>
 
             <!-- Right Column: 3D Contact Visual -->
-            <div class="lg:col-span-6 flex justify-center lg:justify-end" data-aos="fade-left">
+            <div class="lg:col-span-6 lg:sticky lg:top-[16vh] flex justify-center lg:justify-end" data-aos="fade-left">
                 <img src="/ornamen-3d/Contact_Orange_MIJ.webp"
                      alt="Hubungi MIJ Digital ENT"
                      width="900"

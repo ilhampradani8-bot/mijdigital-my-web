@@ -795,7 +795,7 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
 
     </style>
 </head>
-<body x-data="contentData" class="bg-white text-black antialiased selection:bg-orange-500 selection:text-white overflow-x-hidden">
+<body x-data="contentData" class="bg-white text-black antialiased selection:bg-orange-500 selection:text-white overflow-x-clip">
 <?php 
 $current_page = basename($_SERVER['PHP_SELF']);
 $is_home = ($current_page == 'index.php' || $current_page == '' || $current_page == 'index');

@@ -56,9 +56,16 @@ if (file_exists($dataFile)) {
             <h1 class="font-modernica text-5xl sm:text-6xl xl:text-8xl font-black mb-5 text-black leading-[0.95] tracking-tight">
                 <span x-html="text.port_title[lang]">KARYA <span class="text-orange-600">TERPILIH</span></span>
             </h1>
-            <p class="text-gray-700 font-bold tracking-widest uppercase text-xs sm:text-sm max-w-xl leading-relaxed" x-text="text.port_sub[lang]">
+            <p class="text-gray-700 font-bold tracking-widest uppercase text-xs sm:text-sm max-w-xl leading-relaxed mb-7" x-text="text.port_sub[lang]">
                 Hasil Nyata untuk Klien Nyata — Rekabentuk Web Berprestasi Tinggi
             </p>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="https://wa.me/601155886905" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs sm:text-sm uppercase tracking-wider border border-white/90 shadow-[6px_6px_14px_#d1d5db,-6px_-6px_14px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-200 active:scale-95">
+                    <span x-show="lang === 'ENG'">Start Project</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Mula Projek</span>
+                </a>
+            </div>
         </div>
 
         <!-- Right: Plain Image Auto-Slider (< >) -->
@@ -374,8 +381,69 @@ if (file_exists($dataFile)) {
     .mc-theme-3.mc-active .mc-btn-action { border-color: #e0f2f1; }
 </style>
 
-<section class="max-w-[1440px] mx-auto px-6 pb-32">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<section id="portfolio-showcase"
+         class="w-full pb-20"
+         x-data="{ activeTab: 'cards' }"
+         @set-port-tab.window="activeTab = $event.detail">
+
+    <!-- Left / Right Neumorphic Tab Switcher (Default: List Card, Right: 3D Live Demo) -->
+    <div class="w-full max-w-2xl mx-auto px-3 sm:px-6 mb-8 sm:mb-12">
+        <div class="grid grid-cols-2 gap-2 sm:gap-4 p-1.5 sm:p-2 rounded-full bg-[#eef2f6] border border-white shadow-[inset_4px_4px_10px_#d1d5db,inset_-4px_-4px_10px_#ffffff]">
+            <!-- Left Tab (Default): List Card -->
+            <button type="button"
+                    @click="activeTab = 'cards'"
+                    :class="activeTab === 'cards'
+                        ? 'bg-gradient-to-r from-[#f8fafc] via-[#ffffff] to-[#e2e8f0] text-orange-600 shadow-[inset_3px_3px_7px_#cbd5e1,inset_-3px_-3px_7px_#ffffff]'
+                        : 'bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-700 hover:text-orange-600 shadow-[5px_5px_12px_#cbd5e1,-5px_-5px_12px_#ffffff]'"
+                    class="w-full py-2 sm:py-3.5 px-2 sm:px-6 rounded-full border border-white/90 font-modernica font-black text-[11px] sm:text-sm uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95 whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" :class="activeTab === 'cards' ? 'text-orange-600' : 'text-slate-600'" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+                </svg>
+                <span x-show="lang === 'ENG'">Project List</span>
+                <span x-show="lang === 'BM'" style="display: none;">Senarai Projek</span>
+            </button>
+
+            <!-- Right Tab: 3D Live Demo (Videos) -->
+            <button type="button"
+                    @click="activeTab = 'demos'"
+                    :class="activeTab === 'demos'
+                        ? 'bg-gradient-to-r from-[#f8fafc] via-[#ffffff] to-[#e2e8f0] text-orange-600 shadow-[inset_3px_3px_7px_#cbd5e1,inset_-3px_-3px_7px_#ffffff]'
+                        : 'bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-700 hover:text-orange-600 shadow-[5px_5px_12px_#cbd5e1,-5px_-5px_12px_#ffffff]'"
+                    class="w-full py-2 sm:py-3.5 px-2 sm:px-6 rounded-full border border-white/90 font-modernica font-black text-[11px] sm:text-sm uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95 whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" :class="activeTab === 'demos' ? 'text-orange-600' : 'text-slate-600'" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/>
+                </svg>
+                <span x-show="lang === 'ENG'">3D Live Demo</span>
+                <span x-show="lang === 'BM'" style="display: none;">Demo 3D</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- TAB 1 (RIGHT TAB): Full-Width Auto-Play on View Video Showcase (Animated WebP HD) -->
+    <div id="video-showcase" x-show="activeTab === 'demos'" x-cloak x-transition.opacity.duration.250ms class="w-full">
+        <div class="w-full space-y-6 sm:space-y-10">
+            <div class="w-full overflow-hidden bg-white">
+                <img data-autoplay-webp="/assets/demo-portfolio-1.webp"
+                     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 960'%3E%3C/svg%3E"
+                     alt="Portfolio Demo Showcase 1 — MIJ Digital ENT"
+                     width="1920"
+                     height="960"
+                     class="w-full h-auto block object-cover">
+            </div>
+            <div class="w-full overflow-hidden bg-white">
+                <img data-autoplay-webp="/assets/demo-portfolio-2.webp"
+                     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 960'%3E%3C/svg%3E"
+                     alt="Portfolio Demo Showcase 2 — MIJ Digital ENT"
+                     width="1920"
+                     height="960"
+                     class="w-full h-auto block object-cover">
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2 (LEFT TAB - DEFAULT): Material Cards Grid -->
+    <div x-show="activeTab === 'cards'" x-transition.opacity.duration.250ms class="max-w-[1440px] mx-auto px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         
         <?php if (!empty($portfolioItems)): ?>
             <?php foreach ($portfolioItems as $index => $item): 
@@ -434,7 +502,34 @@ if (file_exists($dataFile)) {
             </div>
         <?php endif; ?>
 
+        </div>
     </div>
+
+    <script>
+        (function() {
+            var items = document.querySelectorAll('img[data-autoplay-webp]');
+            if (!items.length) return;
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            var el = entry.target;
+                            var src = el.getAttribute('data-autoplay-webp');
+                            if (src && el.getAttribute('src') !== src) {
+                                el.setAttribute('src', src);
+                            }
+                            observer.unobserve(el);
+                        }
+                    });
+                }, { rootMargin: '150px 0px', threshold: 0.05 });
+                items.forEach(function(el) { io.observe(el); });
+            } else {
+                items.forEach(function(el) {
+                    el.setAttribute('src', el.getAttribute('data-autoplay-webp'));
+                });
+            }
+        })();
+    </script>
 </section>
 
 <?php include 'footer.php'; ?>

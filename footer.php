@@ -4,36 +4,64 @@
 <style>
 /* Professional Footer Styling */
 .footer-section {
-  background-color: #09090b; /* Dark bar for Find Us / Call Us / Mail Us */
-  background-image: linear-gradient(rgba(9, 9, 11, 0.80), rgba(9, 9, 11, 0.88)), url('https://media.istockphoto.com/id/466842820/id/foto/menara-petronas.jpg?s=612x612&w=0&k=20&c=Yyk3BNxChU-5g_Qm7dajxC1XggTLgaeTT34tg9OoU60=');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  background-color: #ffffff;
   position: relative;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
+.footer-cta-spotlight {
+  background-color: #09090b;
+  position: relative;
+  overflow: hidden;
+}
+.footer-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: rgba(9, 9, 11, 0.42);
+  transition: background 0.2s ease;
+}
+.footer-cta-spotlight.is-lit .footer-spotlight {
+  background: radial-gradient(400px circle at var(--fx, 50%) var(--fy, 50%), rgba(255, 255, 255, 0.08) 0%, rgba(9, 9, 11, 0.12) 45%, rgba(9, 9, 11, 0.68) 100%);
+}
 .footer-cta {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: none;
 }
 .single-cta {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 15px;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
 }
 .single-cta i {
   color: #ea580c;
-  font-size: 28px;
+  font-size: 15px;
   flex-shrink: 0;
+}
+.cta-text {
+  text-align: center;
+  min-width: 0;
 }
 .cta-text h3 {
   color: #fff;
-  font-size: 18px;
+  font-size: 11px;
   font-weight: 700;
-  margin-bottom: 2px;
+  margin-bottom: 1px;
+  white-space: nowrap;
 }
 .cta-text span {
-  color: #9ca3af;
-  font-size: 14px;
+  color: #d1d5db;
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .single-cta { flex-direction: row; text-align: left; gap: 14px; }
+  .cta-text { text-align: left; }
+  .single-cta i { font-size: 28px; }
+  .cta-text h3 { font-size: 18px; margin-bottom: 2px; }
+  .cta-text span { font-size: 14px; }
 }
 
 /* White Bottom Footer Section where MIJ Logo lives */
@@ -163,12 +191,12 @@
 }
 .copyright-area {
   background: #f9fafb;
-  padding: 20px 0;
+  padding: 12px 0;
   border-top: 1px solid #e5e7eb;
 }
 .copyright-text p {
   margin: 0;
-  font-size: 13px;
+  font-size: 11px;
   color: #6b7280;
 }
 .copyright-text p a {
@@ -177,48 +205,66 @@
 }
 .footer-menu li {
   display: inline-block;
-  margin-left: 20px;
+  margin-left: 10px;
+}
+.footer-menu li:first-child {
+  margin-left: 0;
 }
 .footer-menu li a {
-  font-size: 13px;
+  font-size: 11px;
   color: #6b7280;
   transition: color 0.3s ease;
+}
+@media (min-width: 640px) {
+  .copyright-area { padding: 20px 0; }
+  .copyright-text p { font-size: 13px; }
+  .footer-menu li { margin-left: 20px; }
+  .footer-menu li a { font-size: 13px; }
 }
 .footer-menu li a:hover {
   color: #ea580c;
 }
 </style>
 
-<footer class="footer-section text-white pt-12">
-    <div class="max-w-7xl mx-auto px-6">
-        
-        <!-- Top CTA Bar (Find Us, Call Us, Mail Us - DARK THEME) -->
-        <div class="footer-cta pb-8 mb-4">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="single-cta">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <div class="cta-text">
-                        <h3 x-text="text?.cta_find_title?.[lang] || 'Find Us'">Find Us</h3>
-                        <span x-text="text?.cta_find_val?.[lang] || 'Kuala Lumpur, Malaysia'">Kuala Lumpur, Malaysia</span>
-                    </div>
-                </div>
-                <div class="single-cta">
-                    <i class="fas fa-phone"></i>
-                    <div class="cta-text">
-                        <h3 x-text="text?.cta_call_title?.[lang] || 'Call Us'">Call Us</h3>
-                        <span>+60 11-5588 6905</span>
-                    </div>
-                </div>
-                <div class="single-cta">
-                    <i class="far fa-envelope-open"></i>
-                    <div class="cta-text">
-                        <h3 x-text="text?.cta_mail_title?.[lang] || 'Mail Us'">Mail Us</h3>
-                        <span>info@mijdigital.my</span>
+<footer class="footer-section text-white">
+    <!-- Top CTA Bar (Find Us, Call Us, Mail Us - FULL WIDTH IMAGE SIZED + CURSOR SPOTLIGHT) -->
+    <div id="mij-footer-cta" class="footer-cta-spotlight w-full flex items-center">
+        <img src="/ornamen-3d/meja-pc-dark-mij.webp"
+             alt="MIJ Digital Workstation"
+             width="1920"
+             height="1080"
+             loading="lazy"
+             class="w-full h-auto block select-none pointer-events-none">
+        <div class="footer-spotlight" aria-hidden="true"></div>
+        <div class="absolute inset-0 z-10 flex items-start justify-center pt-3 sm:pt-12 md:pt-16 lg:pt-20">
+            <div class="max-w-6xl w-full mx-auto px-2 sm:px-6">
+                <div class="footer-cta">
+                    <div class="grid grid-cols-3 gap-1.5 sm:gap-10">
+                        <div class="single-cta">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="cta-text">
+                                <h3 x-text="text?.cta_find_title?.[lang] || 'Find Us'">Find Us</h3>
+                                <span x-text="text?.cta_find_val?.[lang] || 'Kuala Lumpur, Malaysia'">Kuala Lumpur, Malaysia</span>
+                            </div>
+                        </div>
+                        <div class="single-cta">
+                            <i class="fas fa-phone"></i>
+                            <div class="cta-text">
+                                <h3 x-text="text?.cta_call_title?.[lang] || 'Call Us'">Call Us</h3>
+                                <span>+60 11-5588 6905</span>
+                            </div>
+                        </div>
+                        <div class="single-cta">
+                            <i class="far fa-envelope-open"></i>
+                            <div class="cta-text">
+                                <h3 x-text="text?.cta_mail_title?.[lang] || 'Mail Us'">Mail Us</h3>
+                                <span>info@mijdigital.my</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
 
     <!-- Main Footer Content Below Line (CLEAN WHITE BACKGROUND FOR LOGO & CONTENT) -->
@@ -295,27 +341,50 @@
             </div>
         </div>
 
+        <!-- Giant Full-Width Sharp Display Wordmark -->
+        <div class="w-full overflow-hidden pt-2 sm:pt-4 pb-1 sm:pb-2 select-none pointer-events-none relative z-10">
+            <div class="w-full text-center font-black uppercase tracking-[-0.04em] leading-[0.82] whitespace-nowrap text-black"
+                 style="font-size: 13.8vw; font-family: Arial, Helvetica, sans-serif;">
+                MIJ DIGITAL
+            </div>
+        </div>
+
         <!-- Copyright Bar -->
         <div class="copyright-area">
-            <div class="max-w-7xl mx-auto px-6">
-                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-2 sm:gap-4">
                     <div class="copyright-text text-center md:text-left">
                         <p>Copyright &copy; 2026, All Rights Reserved <a href="/">MIJ Digital ENT.</a></p>
                     </div>
-                    <div class="footer-menu flex items-center gap-4">
+                    <div class="footer-menu flex flex-wrap justify-center items-center gap-2 sm:gap-4">
                         <ul>
                             <li><a href="/" x-text="text?.nav_home?.[lang] || 'Home'">Home</a></li>
                             <li><a href="/terms" x-text="text?.ft_terms?.[lang] || 'Terms'">Terms</a></li>
                             <li><a href="/privacy" x-text="text?.ft_privacy?.[lang] || 'Privacy'">Privacy</a></li>
                             <li><a href="/cookies" x-text="text?.ft_cookies?.[lang] || 'Cookies'">Cookies</a></li>
                         </ul>
-                        <a href="#" @click.prevent="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-xs font-bold text-orange-600 hover:text-orange-700 transition ml-4 uppercase tracking-wider">Back to Top ↑</a>
+                        <a href="#" @click.prevent="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-[10px] sm:text-xs font-bold text-orange-600 hover:text-orange-700 transition sm:ml-4 uppercase tracking-wider">Back to Top ↑</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </footer>
+<script>
+    (function() {
+        var ft = document.getElementById('mij-footer-cta');
+        if (!ft) return;
+        ft.addEventListener('mousemove', function(e) {
+            var r = ft.getBoundingClientRect();
+            ft.style.setProperty('--fx', (e.clientX - r.left) + 'px');
+            ft.style.setProperty('--fy', (e.clientY - r.top) + 'px');
+            ft.classList.add('is-lit');
+        });
+        ft.addEventListener('mouseleave', function() {
+            ft.classList.remove('is-lit');
+        });
+    })();
+</script>
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
