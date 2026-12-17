@@ -405,7 +405,7 @@ if (file_exists($dataFile)) {
 
             <!-- Right Tab: 3D Live Demo (Videos) -->
             <button type="button"
-                    @click="activeTab = 'demos'"
+                    @click="activeTab = 'demos'; $nextTick(() => window.initPortfolioDemos && window.initPortfolioDemos())"
                     :class="activeTab === 'demos'
                         ? 'bg-gradient-to-r from-[#f8fafc] via-[#ffffff] to-[#e2e8f0] text-orange-600 shadow-[inset_3px_3px_7px_#cbd5e1,inset_-3px_-3px_7px_#ffffff]'
                         : 'bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-700 hover:text-orange-600 shadow-[5px_5px_12px_#cbd5e1,-5px_-5px_12px_#ffffff]'"
@@ -422,21 +422,31 @@ if (file_exists($dataFile)) {
     <!-- TAB 1 (RIGHT TAB): Full-Width Auto-Play on View Video Showcase (Animated WebP HD) -->
     <div id="video-showcase" x-show="activeTab === 'demos'" x-cloak x-transition.opacity.duration.250ms class="w-full">
         <div class="w-full space-y-6 sm:space-y-10">
-            <div class="w-full overflow-hidden bg-white">
+            <div class="relative w-full overflow-hidden bg-gray-100 min-h-[200px] sm:min-h-[360px]" x-data="{ loaded: false }">
+                <div x-show="!loaded" class="absolute inset-0 flex items-center justify-center text-gray-400 text-xs font-bold uppercase tracking-widest gap-2">
+                    <svg class="w-5 h-5 animate-spin text-orange-600" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>
+                    <span>Loading HD Demo 1...</span>
+                </div>
                 <img data-autoplay-webp="/assets/demo-portfolio-1.webp"
                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 960'%3E%3C/svg%3E"
+                     @load="if ($el.getAttribute('src') && !$el.getAttribute('src').startsWith('data:')) loaded = true"
                      alt="Portfolio Demo Showcase 1 — MIJ Digital ENT"
                      width="1920"
                      height="960"
-                     class="w-full h-auto block object-cover">
+                     class="relative z-10 w-full h-auto block object-cover">
             </div>
-            <div class="w-full overflow-hidden bg-white">
+            <div class="relative w-full overflow-hidden bg-gray-100 min-h-[200px] sm:min-h-[360px]" x-data="{ loaded: false }">
+                <div x-show="!loaded" class="absolute inset-0 flex items-center justify-center text-gray-400 text-xs font-bold uppercase tracking-widest gap-2">
+                    <svg class="w-5 h-5 animate-spin text-orange-600" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>
+                    <span>Loading HD Demo 2...</span>
+                </div>
                 <img data-autoplay-webp="/assets/demo-portfolio-2.webp"
                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 960'%3E%3C/svg%3E"
+                     @load="if ($el.getAttribute('src') && !$el.getAttribute('src').startsWith('data:')) loaded = true"
                      alt="Portfolio Demo Showcase 2 — MIJ Digital ENT"
                      width="1920"
                      height="960"
-                     class="w-full h-auto block object-cover">
+                     class="relative z-10 w-full h-auto block object-cover">
             </div>
         </div>
     </div>
@@ -506,29 +516,36 @@ if (file_exists($dataFile)) {
     </div>
 
     <script>
-        (function() {
+        window.initPortfolioDemos = function() {
             var items = document.querySelectorAll('img[data-autoplay-webp]');
             if (!items.length) return;
+            var loadEl = function(el) {
+                var src = el.getAttribute('data-autoplay-webp');
+                if (src && el.getAttribute('src') !== src) {
+                    el.setAttribute('src', src);
+                }
+            };
             if ('IntersectionObserver' in window) {
                 var io = new IntersectionObserver(function(entries, observer) {
                     entries.forEach(function(entry) {
                         if (entry.isIntersecting) {
-                            var el = entry.target;
-                            var src = el.getAttribute('data-autoplay-webp');
-                            if (src && el.getAttribute('src') !== src) {
-                                el.setAttribute('src', src);
-                            }
-                            observer.unobserve(el);
+                            loadEl(entry.target);
+                            observer.unobserve(entry.target);
                         }
                     });
-                }, { rootMargin: '150px 0px', threshold: 0.05 });
-                items.forEach(function(el) { io.observe(el); });
-            } else {
+                }, { rootMargin: '250px 0px', threshold: 0.01 });
                 items.forEach(function(el) {
-                    el.setAttribute('src', el.getAttribute('data-autoplay-webp'));
+                    var rect = el.getBoundingClientRect();
+                    if (rect.width > 0 && rect.top < window.innerHeight + 250) {
+                        loadEl(el);
+                    } else {
+                        io.observe(el);
+                    }
                 });
+            } else {
+                items.forEach(loadEl);
             }
-        })();
+        };
     </script>
 </section>
 
