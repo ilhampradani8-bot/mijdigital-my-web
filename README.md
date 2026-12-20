@@ -59,6 +59,9 @@ jobs:
 | `pricing.php` | Halaman paket harga website |
 | `audit.php` | Halaman checker gratis SEO, GEO & AEO (dengan explainer WebP & analisis live) |
 | `faq.php` | Halaman Tanya Jawab (FAQ) |
+| `articles.php` & `article.php` | Halaman daftar artikel SEO (`/articles`) & mode baca koran (`/articles/<slug>`) dengan Schema `BlogPosting` & `FAQPage` |
+| `includes/article-slider.php` & `includes/article-cards-grid.php` | Komponen UI *Trending SEO & Tech Insights* (Top 4 expandable slider di Home & `/articles`) serta grid kartu rekomendasi |
+| `articles.json` | Database flat-file artikel SEO yang diisi otomatis oleh mesin AI di `marketing-mij` |
 | `header.php` | Navigasi atas (Desktop dropdown & Mobile Makisu 3D), Meta SEO/GEO, Schema JSON-LD, Favicon (`?v=2`), multi-bahasa `ENG`/`BM` |
 | `footer.php` | Bagian bawah website, kontak, copyright |
 | `data.json` | Database flat-file untuk daftar portofolio (termasuk status hide/show) & harga paket |
@@ -86,7 +89,10 @@ jobs:
 
 ---
 
-## 🔍 Catatan SEO & Google Indexing
+## 🔍 Catatan SEO, Google Indexing & Mesin Artikel Otonom
 - Pastikan kode verifikasi Google Search Console diisi pada `<meta name="google-site-verification" content="...">` di `header.php`.
 - Halaman portofolio harus menyajikan data HTML langsung dari server (`data.json`) agar crawler Googlebot tidak membaca halaman sebagai "kosong".
+- **Pemisahan Tugas `web-mij` vs `marketing-mij`**:
+  - `web-mij` **hanya bertugas menampilkan** artikel (`articles.php`, `article.php`, `articles.json`, `uploads/articles/`).
+  - Mesin generator AI SEO 24/7 (`seoArticleWorker.js`) berada di repositori privat **`/root/marketing-mij`** (`marketing-mij-seo-articles.service`), yang setiap hari pada jam optimal MYT menulis 1 artikel SEO bahasa Inggris + cover Pixabay, memperbarui `articles.json`, `sitemap.xml`, dan `llms.txt` di `/root/web-mij`, menyinkronkan link ke bank konten `marketing-mij`, lalu menjalankan `git push origin main` agar otomatis ter-deploy ke cPanel.
 

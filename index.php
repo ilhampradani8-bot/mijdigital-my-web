@@ -1034,6 +1034,11 @@ include 'header.php';
         </div>
     </section>
 
+    <!-- Trending SEO & Tech Articles Slider -->
+    <div class="bg-white border-t border-gray-200/80">
+        <?php include __DIR__ . '/includes/article-slider.php'; ?>
+    </div>
+
     <!-- FAQ Section (Compact Card Accordion with Gray Background) -->
     <section id="faq" class="py-14 bg-[#f8fafc] border-t border-gray-200/80" x-data="{ active: null }">
         <div class="max-w-5xl mx-auto px-6">

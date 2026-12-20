@@ -307,6 +307,7 @@
                                 <li><a href="/services" x-text="text?.nav_services?.[lang] || 'Services'">Services</a></li>
                                 <li><a href="/portfolio" x-text="text?.nav_portfolio?.[lang] || 'Portfolio'">Portfolio</a></li>
                                 <li><a href="/faq" x-text="text?.nav_faq?.[lang] || 'FAQ'">FAQ</a></li>
+                                <li><a href="/articles">Articles</a></li>
                                 <li><a href="/audit" class="text-orange-600 font-bold">Free SEO/GEO Audit</a></li>
                                 <li><a href="/privacy" x-text="text?.ft_privacy?.[lang] || 'Privacy'">Privacy</a></li>
                                 <li><a href="/terms" x-text="text?.ft_terms?.[lang] || 'Terms'">Terms</a></li>

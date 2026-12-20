@@ -53,13 +53,13 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
     <meta name="theme-color" content="#ea580c">
 
     <!-- Open Graph / Social & AI Previews (Bing Copilot, WhatsApp, Facebook, LinkedIn) -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="<?php echo htmlspecialchars($pageOgType ?? 'website'); ?>">
     <meta property="og:url" content="<?php echo htmlspecialchars($canonicalUrl); ?>">
     <meta property="og:site_name" content="MIJ Digital ENT">
     <meta property="og:title" content="<?php echo htmlspecialchars($metaTitle); ?>">
     <meta property="og:description" content="<?php echo htmlspecialchars($metaDescription); ?>">
-    <meta property="og:image" content="<?php echo $currentDomain; ?>/hero.webp">
-    <meta property="og:image:alt" content="MIJ Digital ENT — Pembinaan Website Profesional &amp; Sistem Perniagaan Malaysia">
+    <meta property="og:image" content="<?php echo htmlspecialchars($pageImage ?? ($currentDomain . '/hero.webp')); ?>">
+    <meta property="og:image:alt" content="<?php echo htmlspecialchars($metaTitle); ?>">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="ms_MY">
@@ -68,7 +68,7 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?php echo htmlspecialchars($metaTitle); ?>">
     <meta name="twitter:description" content="<?php echo htmlspecialchars($metaDescription); ?>">
-    <meta name="twitter:image" content="<?php echo $currentDomain; ?>/hero.webp">
+    <meta name="twitter:image" content="<?php echo htmlspecialchars($pageImage ?? ($currentDomain . '/hero.webp')); ?>">
 
     <!-- Schema.org Structured Data (JSON-LD) for Bing, Google, ChatGPT & Perplexity AI -->
     <script type="application/ld+json">
@@ -804,6 +804,7 @@ $is_portfolio = ($current_page == 'portfolio.php' || $current_page == 'portfolio
 $is_pricing = ($current_page == 'pricing.php' || $current_page == 'pricing');
 $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
 $is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
+$is_articles = ($current_page == 'articles.php' || $current_page == 'articles' || $current_page == 'article.php' || $current_page == 'article');
 ?>
     <header x-data="{ 
                 navLoaded: false,
@@ -990,6 +991,9 @@ $is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
 
                     <!-- Free SEO/GEO Audit Link -->
                     <a href="/audit" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_audit ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-orange-400 hover:text-orange-300'; ?>">Free Audit</a>
+
+                    <!-- Articles Link -->
+                    <a href="/articles" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_articles ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>">Articles</a>
 
                     <!-- FAQ Link -->
                     <a href="/faq" class="px-3.5 py-1.5 text-xs font-bold rounded-full transition <?php echo $is_faq ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-black' : 'text-gray-200 hover:text-orange-400'; ?>" x-text="text.nav_faq[lang]">FAQ</a>
