@@ -99,9 +99,15 @@
    <!-- AUTO-ARTICLES-START -->
    <url>
       <loc>https://mijdigital.my/articles</loc>
-      <lastmod>2026-12-20</lastmod>
+      <lastmod>2026-12-21</lastmod>
       <changefreq>daily</changefreq>
       <priority>0.90</priority>
+   </url>
+   <url>
+      <loc>https://mijdigital.my/articles/custom-website-development-cost-malaysia-guide</loc>
+      <lastmod>2026-12-21</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.85</priority>
    </url>
    <url>
       <loc>https://mijdigital.my/articles/how-to-build-high-converting-personal-branding-website-malaysia</loc>
