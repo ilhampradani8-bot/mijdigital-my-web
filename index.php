@@ -8,45 +8,72 @@ $pageKeywords = 'bina website malaysia, web developer kuala lumpur, personal bra
 include 'header.php'; 
 ?>
 
-<section class="relative w-full min-h-[100vh] flex flex-col lg:flex-row items-stretch bg-[#FFFBF5] overflow-hidden" id="home"
+<div id="hero-scroll-track" class="relative w-full h-[550vh] bg-[#111114]">
+<section class="sticky top-0 w-full h-[100vh] flex flex-col lg:flex-row items-stretch bg-[#FFFBF5] overflow-hidden" id="home"
          x-data="{ 
-             scrollY: 0, 
-             cursorDetected: false,
-             init() {
-                 let reveal = () => { this.cursorDetected = true; };
-                 // Di layar sentuh/mobile, langsung tampil tanpa tunggu gerakan kursor
-                 if (window.innerWidth < 768 || ('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0)) {
-                     reveal();
-                 } else {
-                     window.addEventListener('mousemove', reveal, { once: true });
-                     window.addEventListener('pointermove', reveal, { once: true });
-                     window.addEventListener('touchstart', reveal, { once: true });
-                     setTimeout(reveal, 1800);
-                 }
-             }
-         }"
-         @scroll.window.passive="scrollY = window.scrollY">
-    
-    <!-- Hero Image with Smooth Parallax Depth (Optimized High-Res WebP) -->
-    <div class="relative w-full lg:w-5/12 order-2 lg:order-1 flex-1 min-h-[350px] sm:min-h-[420px] lg:min-h-full z-10 overflow-hidden bg-[#FFFBF5]">
-         <div class="hidden lg:block absolute top-20 bottom-20 -right-32 w-64 bg-black/30 blur-[120px] -z-10 pointer-events-none"></div>
-         <div class="w-full h-full bg-[#FFFBF5] overflow-hidden group relative z-10 min-h-[350px] sm:min-h-[420px] lg:min-h-full">
-            <picture>
-                <source srcset="hero.webp" type="image/webp">
-                <img src="hero.jpg" alt="Profile" 
-                     width="900" height="1200"
-                     class="w-full h-full lg:h-[120%] top-0 lg:-top-[10%] relative object-cover object-top sm:object-center transition-transform duration-100 ease-out will-change-transform group-hover:scale-105"
-                     :style="window.innerWidth >= 1024 ? `transform: translateY(${Math.min(scrollY * 0.22, 140)}px)` : 'transform: none'"
-                     fetchpriority="high">
-            </picture>
-            <!-- Bottom subtle gradient to blend smoothly into the next dark section on mobile -->
-            <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#09090b] via-transparent to-transparent opacity-80 lg:hidden"></div>
-         </div>
+             cursorDetected: true
+         }">
+
+    <!-- Dark Backdrop Revealed When Split-Gate Opens -->
+    <div id="hero-gate-backdrop"
+         class="absolute inset-0 z-0 bg-[#111114] pointer-events-none opacity-0 flex items-center justify-center">
+        <div class="text-center px-6">
+            <p class="text-orange-500 font-modernica font-bold tracking-[0.35em] text-xs uppercase mb-2">MIJ Digital ENT</p>
+            <p class="font-modernica text-2xl sm:text-4xl font-black text-white/90 uppercase tracking-tight">What Clients Say ↓</p>
+        </div>
     </div>
 
-    <!-- Hero Content with Cursor Detection & Parallax -->
-    <div class="w-full lg:w-7/12 flex flex-col justify-center px-6 sm:px-12 pt-32 sm:pt-40 lg:pt-36 pb-16 lg:pb-20 z-20 order-1 lg:order-2 text-left relative text-gray-900 transition-transform duration-100 ease-out will-change-transform"
-         :style="`transform: translateY(${Math.min(scrollY * 0.08, 50)}px)`">
+    <!-- 3D Scroll-Driven WebP Sequence Canvas -->
+    <canvas id="hero-3d-canvas"
+            class="absolute inset-0 w-full h-full z-10 pointer-events-none opacity-0 will-change-transform"></canvas>
+
+    <!-- Split-Gate Half Canvases (Belah 2 Buka Gerbang di Akhir Frame) -->
+    <canvas id="hero-gate-left"
+            class="absolute top-0 left-0 w-1/2 h-full z-35 pointer-events-none opacity-0 will-change-transform border-r border-white/20"></canvas>
+    <canvas id="hero-gate-right"
+            class="absolute top-0 right-0 w-1/2 h-full z-35 pointer-events-none opacity-0 will-change-transform border-l border-white/20"></canvas>
+
+    <!-- Subtle Dark Vignette for Crisp Aesthetic Text Readability over Lake -->
+    <div id="hero-canvas-vignette"
+         class="absolute inset-0 z-15 pointer-events-none opacity-0 bg-gradient-to-t from-black/55 via-black/15 to-black/35"></div>
+
+    <!-- 3 Aesthetic Quotes Moving Top-to-Bottom Across the 3D Frames -->
+    <div id="hero-frame-texts" class="absolute inset-0 z-30 pointer-events-none flex items-center justify-center px-6">
+        <!-- Quote 1 -->
+        <blockquote id="frame-text-1" class="absolute max-w-3xl text-center opacity-0 will-change-[transform,opacity]">
+            <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
+            <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
+                Calm in vision, focused in execution, precision in every line of code.
+            </p>
+            <footer class="mt-4 text-[11px] sm:text-xs font-modernica font-bold tracking-[0.35em] uppercase text-orange-400 drop-shadow">
+                &mdash; 01 / Philosophy
+            </footer>
+        </blockquote>
+        <!-- Quote 2 -->
+        <blockquote id="frame-text-2" class="absolute max-w-3xl text-center opacity-0 will-change-[transform,opacity]">
+            <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
+            <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
+                A website is more than a display &mdash; it is a digital asset working for you.
+            </p>
+            <footer class="mt-4 text-[11px] sm:text-xs font-modernica font-bold tracking-[0.35em] uppercase text-orange-400 drop-shadow">
+                &mdash; 02 / Digital Innovation
+            </footer>
+        </blockquote>
+        <!-- Quote 3 -->
+        <blockquote id="frame-text-3" class="absolute max-w-3xl text-center opacity-0 will-change-[transform,opacity]">
+            <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
+            <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
+                From the summit to your business &mdash; the future of your brand begins here.
+            </p>
+            <footer class="mt-4 text-[11px] sm:text-xs font-modernica font-bold tracking-[0.35em] uppercase text-orange-400 drop-shadow">
+                &mdash; 03 / The Future
+            </footer>
+        </blockquote>
+    </div>
+
+    <!-- Hero Content (Now on the LEFT, slides left & hides on scroll) -->
+    <div id="hero-text-col"
+         class="w-full lg:w-7/12 flex flex-col justify-center px-6 sm:px-12 pt-28 sm:pt-36 lg:pt-32 pb-8 lg:pb-16 z-20 order-1 lg:order-1 text-left relative text-gray-900 will-change-transform">
         
         <div class="mx-auto max-w-3xl w-full flex flex-col justify-center transition-all duration-700 ease-out"
              :class="cursorDetected ? 'opacity-100 translate-y-0 filter-none' : 'opacity-0 translate-y-6 blur-sm pointer-events-none'">
@@ -93,7 +120,346 @@ include 'header.php';
 
         </div>
     </div>
+
+    <!-- Hero Image (Now on the RIGHT, fades out on scroll) -->
+    <div id="hero-image-col"
+         class="relative w-full lg:w-5/12 order-2 lg:order-2 flex-1 min-h-[280px] sm:min-h-[360px] lg:min-h-full z-20 overflow-hidden bg-[#FFFBF5] will-change-transform">
+         <div class="hidden lg:block absolute top-20 bottom-20 -left-32 w-64 bg-black/20 blur-[120px] -z-10 pointer-events-none"></div>
+         <div class="w-full h-full bg-[#FFFBF5] overflow-hidden group relative z-10 min-h-[280px] sm:min-h-[360px] lg:min-h-full">
+            <picture>
+                <source srcset="hero.webp" type="image/webp">
+                <img src="hero.jpg" alt="Profile" 
+                     width="900" height="1200"
+                     class="w-full h-full lg:h-[115%] top-0 lg:-top-[7%] relative object-cover object-top sm:object-center transition-transform duration-300 ease-out group-hover:scale-105"
+                     fetchpriority="high">
+            </picture>
+         </div>
+    </div>
+
+    <!-- Subtle Scroll Indicator -->
+    <div id="hero-scroll-cue"
+         class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 pointer-events-none transition-opacity duration-300">
+        <span class="text-[10px] font-modernica font-bold tracking-[0.25em] uppercase text-gray-500 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm border border-gray-200/70">
+            Scroll to Explore 3D ↓
+        </span>
+    </div>
 </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function() {
+    const TOTAL_FRAMES = 90;
+    // 90 frame Full HD 1080p WebP (hasil ekstrak 360 frame ZIP, tiap 4 frame + Canvas Frame-Blending)
+    const FRAME_PATH = (i) => `assets/frames-lake-1080p/frame_${String(i).padStart(4, '0')}.webp?v=1`;
+
+    const track = document.getElementById('hero-scroll-track');
+    const homeSection = document.getElementById('home');
+    const canvas = document.getElementById('hero-3d-canvas');
+    const gateLeft = document.getElementById('hero-gate-left');
+    const gateRight = document.getElementById('hero-gate-right');
+    const gateBackdrop = document.getElementById('hero-gate-backdrop');
+    const vignette = document.getElementById('hero-canvas-vignette');
+    const textCol = document.getElementById('hero-text-col');
+    const imageCol = document.getElementById('hero-image-col');
+    const scrollCue = document.getElementById('hero-scroll-cue');
+
+    const frameTexts = [
+        { el: document.getElementById('frame-text-1'), start: 0.16, end: 0.37 },
+        { el: document.getElementById('frame-text-2'), start: 0.40, end: 0.61 },
+        { el: document.getElementById('frame-text-3'), start: 0.64, end: 0.85 }
+    ];
+
+    if (!track || !canvas) return;
+
+    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+    const gateLeftCtx = gateLeft ? gateLeft.getContext('2d', { alpha: false }) : null;
+    const gateRightCtx = gateRight ? gateRight.getContext('2d', { alpha: false }) : null;
+    const frames = new Array(TOTAL_FRAMES);
+    let lastDrawnExact = -1;
+    let gateCaptured = false;
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let isReady = true;
+    let lenis = null;
+
+    function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = Math.floor(window.innerWidth * dpr);
+        const h = Math.floor(window.innerHeight * dpr);
+        canvas.width = w;
+        canvas.height = h;
+        if (gateLeft) { gateLeft.width = Math.floor(w / 2); gateLeft.height = h; }
+        if (gateRight) { gateRight.width = Math.floor(w / 2); gateRight.height = h; }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        lastDrawnExact = -1;
+        gateCaptured = false;
+        if (isReady) drawFrame(currentProgress, 0);
+    }
+
+    function isFrameReady(f) {
+        if (!f) return false;
+        if (typeof ImageBitmap !== 'undefined' && f instanceof ImageBitmap) return true;
+        return f.complete && f.naturalWidth > 0;
+    }
+
+    function drawCoverImage(img) {
+        if (!isFrameReady(img)) return;
+        const cw = canvas.width;
+        const ch = canvas.height;
+        const iw = img.width || img.naturalWidth;
+        const ih = img.height || img.naturalHeight;
+        const scale = Math.max(cw / iw, ch / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = (cw - dw) * 0.5;
+        const dy = (ch - dh) * 0.5;
+        ctx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function getBestLoadedFrame(idx) {
+        if (isFrameReady(frames[idx])) return frames[idx];
+        for (let offset = 1; offset < 20; offset++) {
+            if (idx - offset >= 0 && isFrameReady(frames[idx - offset])) {
+                return frames[idx - offset];
+            }
+            if (idx + offset < TOTAL_FRAMES && isFrameReady(frames[idx + offset])) {
+                return frames[idx + offset];
+            }
+        }
+        return null;
+    }
+
+    function drawFrame(p, velocity = 0) {
+        const seqP = Math.max(0, Math.min(1, (p - 0.10) / 0.78));
+        const exactFrame = seqP * (TOTAL_FRAMES - 1);
+
+        // Saat berhenti (velocity kecil), kunci ke 1 frame tunggal terdekat agar tidak blur/dobel!
+        const isSettled = velocity < 0.0025;
+        const targetExact = isSettled ? Math.round(exactFrame) : exactFrame;
+
+        if (Math.abs(targetExact - lastDrawnExact) < 0.0015 && p > 0.10) return;
+
+        if (isSettled) {
+            const singleIdx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(exactFrame)));
+            const img = getBestLoadedFrame(singleIdx);
+            if (img) {
+                ctx.globalAlpha = 1;
+                drawCoverImage(img);
+                lastDrawnExact = targetExact;
+            }
+            return;
+        }
+
+        const idxA = Math.min(TOTAL_FRAMES - 1, Math.floor(exactFrame));
+        const idxB = Math.min(TOTAL_FRAMES - 1, idxA + 1);
+        const blend = exactFrame - idxA;
+
+        const imgA = getBestLoadedFrame(idxA);
+        const imgB = getBestLoadedFrame(idxB);
+
+        if (imgA) {
+            ctx.globalAlpha = 1;
+            drawCoverImage(imgA);
+            if (imgB && imgB !== imgA && blend > 0.04 && blend < 0.96) {
+                ctx.globalAlpha = blend;
+                drawCoverImage(imgB);
+            }
+            ctx.globalAlpha = 1;
+            lastDrawnExact = targetExact;
+        }
+    }
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
+    function updateMovingTexts(p) {
+        frameTexts.forEach((item) => {
+            if (!item.el) return;
+            if (p < item.start || p > item.end) {
+                item.el.style.opacity = '0';
+                return;
+            }
+            const localP = (p - item.start) / (item.end - item.start); // 0 -> 1
+            let opacity = 1;
+            if (localP < 0.22) opacity = localP / 0.22;
+            else if (localP > 0.78) opacity = (1 - localP) / 0.22;
+
+            // Geser dari atas ke bawah saat scroll turun (-90px -> +90px)
+            const yOffset = (localP - 0.5) * 180;
+            item.el.style.opacity = String(clamp01(opacity));
+            item.el.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0)`;
+        });
+    }
+
+    function updateScene(p, velocity = 0) {
+        // 1. Intro phase (0.00 -> 0.16): text slides left & hides, right image fades out, canvas fades in
+        const introP = clamp01(p / 0.16);
+        if (textCol) {
+            textCol.style.opacity = String(1 - introP);
+            textCol.style.transform = `translate3d(${-introP * 150}px, 0, 0)`;
+            textCol.style.pointerEvents = introP > 0.5 ? 'none' : 'auto';
+        }
+        if (imageCol) {
+            imageCol.style.opacity = String(1 - introP);
+            imageCol.style.transform = `scale(${1 + introP * 0.06})`;
+            imageCol.style.pointerEvents = introP > 0.5 ? 'none' : 'auto';
+        }
+        if (scrollCue) {
+            scrollCue.style.opacity = p > 0.02 ? '0' : '1';
+        }
+
+        // Canvas & vignette fade-in (0.03 -> 0.16)
+        const canvasOpacity = clamp01((p - 0.03) / 0.13);
+
+        // 2. Gentle, sharp forward zoom (max 1.08x)
+        const seqZoomP = clamp01((p - 0.10) / 0.78);
+        const zoomScale = 1.0 + seqZoomP * 0.08;
+        canvas.style.transform = `scale(${zoomScale.toFixed(4)})`;
+
+        // 3. 3 Aesthetic Quotes moving top-to-bottom
+        updateMovingTexts(p);
+
+        drawFrame(p, velocity);
+
+        // 4. Finale Split-Gate (0.88 -> 1.00): Belah 2 buka gerbang kiri & kanan langsung ke Section 2!
+        if (p >= 0.88 && gateLeft && gateRight && gateLeftCtx && gateRightCtx) {
+            const gateP = clamp01((p - 0.88) / 0.12);
+            if (!gateCaptured) {
+                // Pastikan frame terakhir digambar tunggal & tajam sebelum dibelah 2
+                drawFrame(0.88, 0);
+                const halfW = gateLeft.width;
+                const h = gateLeft.height;
+                gateLeftCtx.drawImage(canvas, 0, 0, halfW, h, 0, 0, halfW, h);
+                gateRightCtx.drawImage(canvas, halfW, 0, halfW, h, 0, 0, halfW, h);
+                gateCaptured = true;
+            }
+            canvas.style.opacity = '0';
+            if (vignette) vignette.style.opacity = '0';
+            if (homeSection) homeSection.style.backgroundColor = '#111114';
+            if (gateBackdrop) gateBackdrop.style.opacity = '1';
+
+            gateLeft.style.opacity = '1';
+            gateRight.style.opacity = '1';
+            gateLeft.style.transform = `translate3d(${(-gateP * 102).toFixed(2)}%, 0, 0)`;
+            gateRight.style.transform = `translate3d(${(gateP * 102).toFixed(2)}%, 0, 0)`;
+        } else {
+            gateCaptured = false;
+            canvas.style.opacity = String(canvasOpacity);
+            if (vignette) vignette.style.opacity = String(canvasOpacity);
+            if (homeSection) homeSection.style.backgroundColor = '#FFFBF5';
+            if (gateBackdrop) gateBackdrop.style.opacity = '0';
+            if (gateLeft) { gateLeft.style.opacity = '0'; gateLeft.style.transform = 'translate3d(0,0,0)'; }
+            if (gateRight) { gateRight.style.opacity = '0'; gateRight.style.transform = 'translate3d(0,0,0)'; }
+        }
+    }
+
+    function computeTargetProgress() {
+        const rect = track.getBoundingClientRect();
+        const scrollable = track.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) {
+            targetProgress = 0;
+            return;
+        }
+        targetProgress = clamp01(-rect.top / scrollable);
+    }
+
+    let lastTime = performance.now();
+    function tick(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
+        if (lenis) lenis.raf(now);
+
+        if (isReady) {
+            computeTargetProgress();
+            // Frame-rate independent exponential smoothing (same buttery feel on 60Hz, 120Hz, 144Hz)
+            const alpha = 1 - Math.exp(-8.5 * dt);
+            const prevProgress = currentProgress;
+            currentProgress += (targetProgress - currentProgress) * alpha;
+            if (Math.abs(targetProgress - currentProgress) < 0.0001) {
+                currentProgress = targetProgress;
+            }
+            const velocity = Math.abs(targetProgress - currentProgress) + Math.abs(currentProgress - prevProgress);
+            updateScene(currentProgress, velocity);
+        }
+        requestAnimationFrame(tick);
+    }
+
+    function initLenis() {
+        document.documentElement.style.scrollBehavior = 'auto';
+        if (typeof Lenis !== 'undefined') {
+            lenis = new Lenis({
+                lerp: 0.075,
+                smoothWheel: true,
+                wheelMultiplier: 0.85,
+                touchMultiplier: 1.2,
+                anchors: true
+            });
+            if (window.location.hash) {
+                const target = document.querySelector(window.location.hash);
+                if (target) {
+                    setTimeout(() => lenis.scrollTo(target, { immediate: true }), 50);
+                }
+            }
+        }
+    }
+
+    async function preloadAllFrames() {
+        const prioritySet = new Set();
+        for (let i = 0; i < 6; i++) prioritySet.add(i);
+        for (let i = 0; i < TOTAL_FRAMES; i += 4) prioritySet.add(i);
+        const priorityIndices = Array.from(prioritySet);
+        const restIndices = [];
+        for (let i = 0; i < TOTAL_FRAMES; i++) {
+            if (!prioritySet.has(i)) restIndices.push(i);
+        }
+
+        const loadOne = async (i) => {
+            try {
+                const res = await fetch(FRAME_PATH(i + 1));
+                const blob = await res.blob();
+                if (typeof createImageBitmap !== 'undefined') {
+                    frames[i] = await createImageBitmap(blob);
+                } else {
+                    const img = new Image();
+                    img.src = URL.createObjectURL(blob);
+                    await new Promise((r) => { img.onload = img.onerror = r; });
+                    frames[i] = img;
+                }
+            } catch (e) {
+                const img = new Image();
+                img.src = FRAME_PATH(i + 1);
+                await new Promise((r) => { img.onload = img.onerror = r; });
+                frames[i] = img;
+            }
+        };
+
+        initLenis();
+        computeTargetProgress();
+
+        // Phase 1: Load 28 evenly-spaced keyframes immediately in parallel
+        await Promise.all(priorityIndices.map((idx) => loadOne(idx)));
+        drawFrame(currentProgress);
+
+        // Phase 2: Silently decode remaining frames into GPU ImageBitmaps in background
+        const BATCH_SIZE = 24;
+        for (let start = 0; start < restIndices.length; start += BATCH_SIZE) {
+            const batch = restIndices.slice(start, start + BATCH_SIZE).map((idx) => loadOne(idx));
+            await Promise.all(batch);
+        }
+        lastDrawnExact = -1;
+        drawFrame(currentProgress);
+    }
+
+    window.addEventListener('scroll', computeTargetProgress, { passive: true });
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+
+    resizeCanvas();
+    preloadAllFrames();
+    requestAnimationFrame(tick);
+})();
+</script>
 
 
 <section id="testimonials" class="py-16 md:py-20 text-white relative overflow-hidden border-t border-gray-900"

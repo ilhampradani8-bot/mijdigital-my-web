@@ -379,6 +379,40 @@ echo json_encode([
     background: #c2410c;
     border-color: #c2410c;
 }
+.prophet-reading-shell .prophet-code {
+    margin: 0.9rem 0 1.1rem;
+    padding: 1rem 1.15rem;
+    background: #141418;
+    color: #e5e7eb;
+    border-left: 4px solid #c2410c;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    white-space: pre;
+    break-inside: avoid;
+    column-span: all;
+}
+.prophet-reading-shell .prophet-sources {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--black);
+}
+.prophet-reading-shell .prophet-sources ol {
+    margin: 0.6rem 0 0 1.2rem;
+    padding: 0;
+    font-family: var(--font-sans-serif);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.prophet-reading-shell .prophet-sources li {
+    margin-bottom: 0.4rem;
+}
+.prophet-reading-shell .prophet-sources a {
+    color: #c2410c;
+    text-decoration: underline;
+    word-break: break-word;
+}
 </style>
 
 <div class="prophet-reading-shell">
@@ -429,6 +463,29 @@ echo json_encode([
             </div>
 
             <div class="prophet-article-body">
+                <?php
+                if (!function_exists('renderProphetParagraph')) {
+                    function renderProphetParagraph($para) {
+                        $pattern = '/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/';
+                        if (!preg_match($pattern, $para)) {
+                            echo '<p>' . htmlspecialchars($para) . '</p>';
+                            return;
+                        }
+                        $parts = preg_split($pattern, $para, -1, PREG_SPLIT_DELIM_CAPTURE);
+                        // preg_split with 2 capturing groups: [text, lang, code, text, lang, code, ...]
+                        for ($i = 0; $i < count($parts); $i += 3) {
+                            $txt = trim($parts[$i] ?? '');
+                            if ($txt !== '') {
+                                echo '<p>' . htmlspecialchars($txt) . '</p>';
+                            }
+                            if (isset($parts[$i + 2])) {
+                                $code = trim($parts[$i + 2]);
+                                echo '<pre class="prophet-code"><code>' . htmlspecialchars($code) . '</code></pre>';
+                            }
+                        }
+                    }
+                }
+                ?>
                 <?php foreach ($sections as $sec): ?>
                 <section class="prophet-section">
                     <h2><?php echo htmlspecialchars($sec['heading'] ?? ''); ?></h2>
@@ -436,7 +493,7 @@ echo json_encode([
                     <?php if (!empty($sec['paragraphs']) && is_array($sec['paragraphs'])): ?>
                     <div class="multi-column">
                         <?php foreach ($sec['paragraphs'] as $para): ?>
-                        <p><?php echo htmlspecialchars($para); ?></p>
+                        <?php renderProphetParagraph($para); ?>
                         <?php endforeach; ?>
                     </div>
                     <?php endif; ?>
@@ -485,6 +542,30 @@ echo json_encode([
                     </div>
                 </section>
                 <?php endif; ?>
+
+                <?php
+                $articleSources = (!empty($article['sources']) && is_array($article['sources']))
+                    ? $article['sources']
+                    : [
+                        ['title' => 'Google Search Central — Structured Data & Search Essentials', 'url' => 'https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data'],
+                        ['title' => 'Schema.org — Official Vocabulary & JSON-LD Specification', 'url' => 'https://schema.org/docs/gs.html'],
+                        ['title' => 'web.dev — Core Web Vitals & Page Experience Benchmarks', 'url' => 'https://web.dev/articles/vitals'],
+                        ['title' => 'MIJ Digital ENT — Custom Web & GEO Engineering Standards', 'url' => 'https://mijdigital.my/audit'],
+                    ];
+                ?>
+                <section class="prophet-sources">
+                    <h2 style="font-size: 1.25rem; border-bottom: none; margin-bottom: 0.25rem;">Sources &amp; References</h2>
+                    <ol>
+                        <?php foreach ($articleSources as $src): ?>
+                        <li>
+                            <strong><?php echo htmlspecialchars($src['title'] ?? 'Reference'); ?></strong>
+                            <?php if (!empty($src['url'])): ?>
+                            &mdash; <a href="<?php echo htmlspecialchars($src['url']); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($src['url']); ?></a>
+                            <?php endif; ?>
+                        </li>
+                        <?php endforeach; ?>
+                    </ol>
+                </section>
             </div>
 
             <!-- Newspaper Sidebar -->
