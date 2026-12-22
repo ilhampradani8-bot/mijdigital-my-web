@@ -5,6 +5,14 @@
     "price_corporate": "3500",
     "portfolio_items": [
         {
+            "name": "MIJ Digital 3D Interactive",
+            "role": "3D Website Dev",
+            "link": "https:\/\/3d.mijdigital.my",
+            "images": [
+                "uploads\/porto_3d_mijdigital.webp"
+            ]
+        },
+        {
             "name": "on-chain, Staking dApp, Dex, Contract Deploy",
             "role": "Web3",
             "link": "https:\/\/web3.ilhampradani.me",

@@ -766,6 +766,53 @@ include 'header.php';
     </div>
 </section>
 
+<!-- 3D Website Dev Showcase Section -->
+<section id="3d-website-dev" class="py-16 sm:py-24 bg-[#07090e] text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-6" data-aos="fade-right">
+                <div class="inline-flex items-center gap-2.5 mb-3">
+                    <span class="w-8 h-[2px] bg-orange-500 inline-block"></span>
+                    <span class="text-orange-500 font-bold tracking-[0.25em] text-xs uppercase">3D WEBSITE DEV</span>
+                </div>
+                <h2 class="font-modernica text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.05] mb-5">
+                    <span x-show="lang === 'ENG'">Interactive <span class="text-orange-500">3D Scroll</span> Experience</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Pengalaman Web <span class="text-orange-500">3D Interaktif</span></span>
+                </h2>
+                <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
+                    <span x-show="lang === 'ENG'">Elevate your brand with cinema-grade 3D scroll storytelling — powered by 360 Full HD WebP frames, Lenis smooth momentum, and GPU-accelerated Canvas rendering.</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Tingkatkan imej jenama anda dengan penceritaan web 3D sinematik — dibina menggunakan 360 frame WebP Full HD, Lenis smooth scroll, dan enjin Canvas berprestasi tinggi.</span>
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="https://3d.mijdigital.my" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-7 py-3.5 bg-orange-600 hover:bg-orange-500 text-white font-modernica font-black text-xs tracking-[0.18em] uppercase rounded-full shadow-lg shadow-orange-600/30 transition transform hover:-translate-y-0.5">
+                        <span x-show="lang === 'ENG'">Launch 3D Demo</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Lihat Demo 3D</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                    <a href="/portfolio" class="inline-flex items-center gap-2 px-6 py-3.5 border border-white/25 hover:border-white text-white font-modernica font-bold text-xs tracking-[0.16em] uppercase rounded-full transition">
+                        <span x-show="lang === 'ENG'">View Portfolio</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Lihat Portfolio</span>
+                    </a>
+                </div>
+            </div>
+            <div class="lg:col-span-6" data-aos="fade-left">
+                <a href="https://3d.mijdigital.my" target="_blank" rel="noopener noreferrer" class="group block relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+                    <img src="/uploads/porto_3d_mijdigital.webp"
+                         alt="MIJ Digital 3D Interactive Website Demo"
+                         width="1920"
+                         height="1080"
+                         loading="lazy"
+                         class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end justify-between p-5">
+                        <span class="font-mono text-xs tracking-widest uppercase text-orange-400">3d.mijdigital.my</span>
+                        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 text-white">360 HD Frames</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- Services Showcase Section (3D Seamless Trio) -->
 <section id="services" class="py-16 sm:py-24 bg-[#ffffff] text-gray-900 relative overflow-hidden border-t border-gray-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
