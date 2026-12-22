@@ -156,11 +156,11 @@ html, body {
     background: linear-gradient(90deg, #ea580c, #fb923c);
 }
 
-/* Scroll Track */
+/* Scroll Track (1500vh: perjalanan lebih lama & santai) */
 .scroll-track {
     position: relative;
     z-index: 10;
-    height: 750vh;
+    height: 1500vh;
     pointer-events: none;
 }
 

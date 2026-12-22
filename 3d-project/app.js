@@ -1,7 +1,6 @@
 (() => {
     const TOTAL_FRAMES = 360;
-    const INITIAL_PRELOAD_COUNT = 15;
-    const FRAME_BASE_PATH = 'frames/drone-city-hd/';
+    const FRAME_BASE_PATH = 'frames/fpv-city-hd/';
 
     const canvas = document.getElementById('fpv-canvas');
     const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
@@ -17,12 +16,12 @@
     const sequence = { frame: 0 };
     let lastDrawnIndex = -1;
 
-    // Responsif & mulus tanpa double-lag
+    // Glide lebih pelan, panjang & tetap responsif
     const lenis = new Lenis({
-        lerp: 0.14,
+        lerp: 0.09,
         smoothWheel: true,
-        wheelMultiplier: 1.15,
-        touchMultiplier: 1.35
+        wheelMultiplier: 0.75,
+        touchMultiplier: 1.0
     });
 
     gsap.registerPlugin(ScrollTrigger);
@@ -122,45 +121,31 @@
     }
 
     async function preloadFrames() {
-        let initialDone = 0;
-        const initialPromises = [];
-        for (let i = 0; i < INITIAL_PRELOAD_COUNT; i++) {
-            initialPromises.push(
-                loadSingleFrame(i).then(() => {
-                    initialDone++;
-                    const pct = Math.round((initialDone / INITIAL_PRELOAD_COUNT) * 100);
-                    preloaderBar.style.width = `${pct}%`;
-                    preloaderText.textContent = `Memuat frame HD (${pct}%)...`;
-                })
-            );
-        }
-        await Promise.all(initialPromises);
-        renderFrame(0);
-        preloader.classList.add('hidden');
+        lenis.stop();
+        document.documentElement.style.overflow = 'hidden';
 
-        // Tahap 2: Multi-pass stride loading (tiap 4 frame -> tiap 2 frame -> sisanya)
-        // agar seluruh timeline 0%-100% cepat terisi frame HD saat di-scroll cepat
-        const order = [];
-        const queued = new Array(TOTAL_FRAMES).fill(false);
-        for (let i = 0; i < INITIAL_PRELOAD_COUNT; i++) queued[i] = true;
+        let doneCount = 0;
+        const batchSize = 20;
 
-        for (const step of [4, 2, 1]) {
-            for (let i = INITIAL_PRELOAD_COUNT; i < TOTAL_FRAMES; i += step) {
-                if (!queued[i]) {
-                    queued[i] = true;
-                    order.push(i);
-                }
-            }
-        }
-
-        const batchSize = 18;
-        for (let start = 0; start < order.length; start += batchSize) {
+        for (let start = 0; start < TOTAL_FRAMES; start += batchSize) {
             const batch = [];
-            for (let j = start; j < Math.min(order.length, start + batchSize); j++) {
-                batch.push(loadSingleFrame(order[j]));
+            for (let i = start; i < Math.min(TOTAL_FRAMES, start + batchSize); i++) {
+                batch.push(
+                    loadSingleFrame(i).then(() => {
+                        doneCount++;
+                        const pct = Math.round((doneCount / TOTAL_FRAMES) * 100);
+                        preloaderBar.style.width = `${pct}%`;
+                        preloaderText.textContent = `Memuat pengalaman 3D HD (${pct}%)...`;
+                    })
+                );
             }
             await Promise.all(batch);
         }
+
+        renderFrame(0);
+        document.documentElement.style.overflow = '';
+        lenis.start();
+        preloader.classList.add('hidden');
     }
 
     window.addEventListener('resize', resizeCanvas);
