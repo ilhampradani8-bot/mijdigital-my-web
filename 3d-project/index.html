@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MIJ Digital — 3D Interactive FPV Journey</title>
-    <meta name="description" content="Pengalaman web interaktif 3D scroll-driven oleh MIJ Digital ENT.">
+    <title>MIJ Digital — 3D Interactive Experience</title>
+    <meta name="description" content="Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://3d.mijdigital.my/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Preloader Overlay -->
     <div id="preloader" class="preloader" aria-live="polite">
         <div class="preloader-inner">
-            <div class="preloader-brand">MIJ DIGITAL</div>
+            <img src="mij-logo.webp" alt="MIJ Digital" class="preloader-logo">
             <div class="preloader-bar-wrap">
                 <div id="preloader-bar" class="preloader-bar"></div>
             </div>
-            <p id="preloader-text" class="preloader-text">Memuat frame HD (0%)...</p>
+            <p id="preloader-text" class="preloader-text">Memuat pengalaman 3D HD (0%)...</p>
         </div>
     </div>
 
@@ -38,7 +38,7 @@
         </nav>
     </header>
 
-    <!-- Fixed 3D Canvas Stage (100% Bersih Tanpa Card Tengah) -->
+    <!-- Fixed 3D Canvas Stage -->
     <div class="canvas-stage" aria-hidden="true">
         <canvas id="fpv-canvas"></canvas>
     </div>
@@ -48,13 +48,59 @@
         <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
     </div>
 
-    <!-- Minimal Scroll Hint di Bawah (hilang otomatis saat mulai scroll) -->
+    <!-- Editorial Typography Layer (Tanpa Card, Bergerak Mengikut Scroll) -->
+    <div class="story-layer">
+        <!-- 1. Awalan Kiri (Frame 1 - 48, hide ke kiri saat masuk lubang server) -->
+        <div id="el-intro-left" class="story-block pos-left">
+            <span class="kicker">MIJ DIGITAL ENT</span>
+            <h1 class="display-title">SAYA BOLEH BINA<br><span class="accent-text">LAMAN WEB MENARIK</span><br>UNTUK ANDA.</h1>
+            <p class="lead-copy">Disiplin kod yang sempurna. Kami membina aset digital berprestasi tinggi khusus untuk perniagaan anda.</p>
+        </div>
+
+        <!-- 2A. Laut Kiri (Frame 80 - 185, hide ke kiri saat sampai server pertama kanan) -->
+        <div id="el-ocean-left" class="story-block pos-left">
+            <span class="kicker">01 / KARYA TERBAIK KAMI</span>
+            <h2 class="display-sub">KAMI BUKAN SEKADAR<br>BINA WEB.</h2>
+            <p class="lead-copy">Kami bina aset digital yang menjana nilai, kredibiliti dan kepercayaan pelanggan.</p>
+        </div>
+
+        <!-- 2B. Laut Kanan (Frame 95 - 185, hide ke kanan saat sampai server pertama kanan) -->
+        <div id="el-ocean-right" class="story-block pos-right">
+            <span class="kicker">02 / SKALA &amp; PRESTASI</span>
+            <h2 class="display-sub">PERSONAL. KORPORAT.<br>SISTEM PERNIAGAAN.</h2>
+            <p class="lead-copy">Dioptimumkan untuk kelajuan, SEO, GEO &amp; AEO supaya mudah ditemui di Google dan AI.</p>
+        </div>
+
+        <!-- 3. View Buka Pintu (Frame 305 - 338) -->
+        <div id="el-door-open" class="story-block pos-left">
+            <span class="kicker">KERAGUAN ANDA, TERJAWAB</span>
+            <h2 class="display-sub">PANTAS. TELUS.<br>MILIK PENUH ANDA.</h2>
+            <p class="lead-copy">Siap dalam 3–14 hari dengan 1 tahun sokongan &amp; penyelenggaraan percuma.</p>
+        </div>
+
+        <!-- 4. Akhir Center Setelah Buka Pintu (Frame 342 - 360) -->
+        <div id="el-final-center" class="story-block pos-center">
+            <span class="kicker">MIJ DIGITAL ENT • MALAYSIA</span>
+            <h2 class="display-title">BINA WEBSITE ANDA<br><span class="accent-text">HARI INI.</span></h2>
+            <p class="lead-copy center-copy">Pakar pembinaan website profesional, personal branding &amp; sistem perniagaan khas.</p>
+            <div class="cta-row">
+                <a href="https://mijdigital.my/pricing.php" class="cta-primary">Bina Website Anda</a>
+                <a href="https://mijdigital.my/audit.php" class="cta-ghost">Free SEO Audit</a>
+                <a href="https://wa.me/601155886905?text=Hai%20MIJ%20Digital%2C%20saya%20berminat%20untuk%20bina%20website." target="_blank" rel="noopener noreferrer" class="cta-ghost">WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimal Scroll Hint di Bawah -->
     <div id="scroll-hint" class="scroll-hint-floating">
         <span>Scroll ke bawah</span>
         <div class="mouse-icon"><span></span></div>
     </div>
 
-    <!-- Scroll Track (750vh: responsif & mulus) -->
+    <!-- Frame Counter di Pojok Kanan Bawah -->
+    <div id="frame-counter" class="frame-counter" aria-label="Frame Counter">001 / 360</div>
+
+    <!-- Scroll Track (1500vh) -->
     <main id="scroll-track" class="scroll-track"></main>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>

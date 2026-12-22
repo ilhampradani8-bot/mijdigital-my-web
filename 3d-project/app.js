@@ -9,6 +9,14 @@
     const preloaderText = document.getElementById('preloader-text');
     const progressFill = document.getElementById('scroll-progress-fill');
     const scrollHint = document.getElementById('scroll-hint');
+    const frameCounter = document.getElementById('frame-counter');
+
+    // Story typography blocks
+    const elIntroLeft = document.getElementById('el-intro-left');
+    const elOceanLeft = document.getElementById('el-ocean-left');
+    const elOceanRight = document.getElementById('el-ocean-right');
+    const elDoorOpen = document.getElementById('el-door-open');
+    const elFinalCenter = document.getElementById('el-final-center');
 
     const bitmaps = new Array(TOTAL_FRAMES);
     const loadedFlags = new Array(TOTAL_FRAMES).fill(false);
@@ -16,7 +24,7 @@
     const sequence = { frame: 0 };
     let lastDrawnIndex = -1;
 
-    // Glide lebih pelan, panjang & tetap responsif
+    // Glide pelan, panjang & tetap responsif
     const lenis = new Lenis({
         lerp: 0.09,
         smoothWheel: true,
@@ -50,20 +58,8 @@
         renderFrame(Math.round(sequence.frame));
     }
 
-    function getNearestLoadedIndex(desiredIndex) {
-        if (loadedFlags[desiredIndex]) return desiredIndex;
-        for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
-            const back = desiredIndex - offset;
-            if (back >= 0 && loadedFlags[back]) return back;
-            const fwd = desiredIndex + offset;
-            if (fwd < TOTAL_FRAMES && loadedFlags[fwd]) return fwd;
-        }
-        return 0;
-    }
-
     function renderFrame(rawIndex) {
-        const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, rawIndex));
-        const targetIdx = getNearestLoadedIndex(clamped);
+        const targetIdx = Math.max(0, Math.min(TOTAL_FRAMES - 1, rawIndex));
         if (targetIdx === lastDrawnIndex) return;
 
         const bmp = bitmaps[targetIdx];
@@ -84,6 +80,61 @@
         ctx.drawImage(bmp, dx, dy, dw, dh);
     }
 
+    function clamp01(v) {
+        return Math.max(0, Math.min(1, v));
+    }
+
+    function range(val, min, max) {
+        return clamp01((val - min) / (max - min));
+    }
+
+    /**
+     * Animasi tulisan mengikuti nomor frame secara langsung (scroll-driven)
+     * 1. Intro Kiri: Frame 1..48 -> hide ke kiri saat masuk lubang server (36..52)
+     * 2. Laut Kiri & Kanan: masuk frame laut (75..188) -> hide saat sampai server kanan (168..188)
+     * 3. Buka Pintu: Frame 302..338
+     * 4. Final Center: Frame 340..360 (pemandangan setelah buka pintu)
+     */
+    function updateStoryTypography(frameNum) {
+        // 1. Awalan Kiri (muncul dari frame 1, hide ke kiri 36 -> 52)
+        const introExit = range(frameNum, 36, 52);
+        const introOpacity = 1 - introExit;
+        const introX = -110 * introExit;
+        elIntroLeft.style.opacity = introOpacity.toFixed(3);
+        elIntroLeft.style.transform = `translate3d(${introX.toFixed(1)}px, -50%, 0)`;
+
+        // 2A. Laut Kiri (masuk 75 -> 92, hide ke kiri 168 -> 186)
+        const oceanLIn = range(frameNum, 75, 92);
+        const oceanLOut = range(frameNum, 168, 186);
+        const oceanLOp = Math.min(oceanLIn, 1 - oceanLOut);
+        const oceanLX = (1 - oceanLIn) * -60 + oceanLOut * -110;
+        elOceanLeft.style.opacity = oceanLOp.toFixed(3);
+        elOceanLeft.style.transform = `translate3d(${oceanLX.toFixed(1)}px, -50%, 0)`;
+
+        // 2B. Laut Kanan (masuk 88 -> 106, hide ke kanan 170 -> 188)
+        const oceanRIn = range(frameNum, 88, 106);
+        const oceanROut = range(frameNum, 170, 188);
+        const oceanROp = Math.min(oceanRIn, 1 - oceanROut);
+        const oceanRX = (1 - oceanRIn) * 60 + oceanROut * 110;
+        elOceanRight.style.opacity = oceanROp.toFixed(3);
+        elOceanRight.style.transform = `translate3d(${oceanRX.toFixed(1)}px, -50%, 0)`;
+
+        // 3. View Buka Pintu (302 -> 316 masuk, 330 -> 340 keluar)
+        const doorIn = range(frameNum, 302, 316);
+        const doorOut = range(frameNum, 330, 340);
+        const doorOp = Math.min(doorIn, 1 - doorOut);
+        const doorX = (1 - doorIn) * -50 + doorOut * -80;
+        elDoorOpen.style.opacity = doorOp.toFixed(3);
+        elDoorOpen.style.transform = `translate3d(${doorX.toFixed(1)}px, -50%, 0)`;
+
+        // 4. Final Center Setelah Buka Pintu (340 -> 352 masuk & bertahan)
+        const finalIn = range(frameNum, 340, 352);
+        const finalY = -50 + (1 - finalIn) * 8;
+        elFinalCenter.style.opacity = finalIn.toFixed(3);
+        elFinalCenter.style.transform = `translate3d(-50%, ${finalY.toFixed(1)}%, 0)`;
+        elFinalCenter.style.pointerEvents = finalIn > 0.6 ? 'auto' : 'none';
+    }
+
     function initScrollTrigger() {
         gsap.to(sequence, {
             frame: TOTAL_FRAMES - 1,
@@ -97,11 +148,15 @@
                 onUpdate: (self) => {
                     const p = self.progress;
                     progressFill.style.width = `${(p * 100).toFixed(2)}%`;
-                    scrollHint.classList.toggle('hidden', p > 0.02);
+                    scrollHint.classList.toggle('hidden', p > 0.015);
                 }
             },
             onUpdate: () => {
-                renderFrame(Math.round(sequence.frame));
+                const idx = Math.round(sequence.frame);
+                const frameNum = idx + 1;
+                renderFrame(idx);
+                updateStoryTypography(frameNum);
+                frameCounter.textContent = `${String(frameNum).padStart(3, '0')} / ${TOTAL_FRAMES}`;
             }
         });
     }
@@ -143,6 +198,8 @@
         }
 
         renderFrame(0);
+        updateStoryTypography(1);
+        frameCounter.textContent = `001 / ${TOTAL_FRAMES}`;
         document.documentElement.style.overflow = '';
         lenis.start();
         preloader.classList.add('hidden');
@@ -151,6 +208,7 @@
     window.addEventListener('resize', resizeCanvas);
 
     resizeCanvas();
+    updateStoryTypography(1);
     initScrollTrigger();
     preloadFrames();
 })();

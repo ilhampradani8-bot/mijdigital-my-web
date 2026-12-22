@@ -1,8 +1,16 @@
+@font-face {
+    font-family: 'HonestModernica';
+    src: url('HonestModernica.otf') format('opentype');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     --bg-dark: #07090e;
-    --accent: #ea580c;
-    --text-main: #f8fafc;
-    --text-muted: #cbd5e1;
+    --accent: #f97316;
+    --text-main: #ffffff;
+    --text-muted: rgba(248, 250, 252, 0.86);
 }
 
 *, *::before, *::after {
@@ -14,7 +22,7 @@
 html, body {
     background-color: var(--bg-dark);
     color: var(--text-main);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 }
@@ -38,22 +46,21 @@ html, body {
 }
 
 .preloader-inner {
-    width: min(360px, 86vw);
+    width: min(340px, 84vw);
     text-align: center;
 }
 
-.preloader-brand {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: 1.25rem;
-    letter-spacing: 0.08em;
-    margin-bottom: 1rem;
+.preloader-logo {
+    height: 52px;
+    width: auto;
+    margin: 0 auto 1.25rem;
+    display: block;
 }
 
 .preloader-bar-wrap {
     width: 100%;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.12);
+    height: 3px;
+    background: rgba(255, 255, 255, 0.14);
     border-radius: 999px;
     overflow: hidden;
     margin-bottom: 0.75rem;
@@ -62,13 +69,14 @@ html, body {
 .preloader-bar {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #ea580c, #fb923c);
-    transition: width 0.15s ease;
+    background: var(--accent);
+    transition: width 0.12s linear;
 }
 
 .preloader-text {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
 }
 
 /* Top Navbar */
@@ -82,7 +90,7 @@ html, body {
     align-items: center;
     justify-content: space-between;
     padding: 1rem 2rem;
-    background: linear-gradient(to bottom, rgba(7, 9, 14, 0.75), transparent);
+    background: linear-gradient(to bottom, rgba(7, 9, 14, 0.7), transparent);
 }
 
 .nav-brand {
@@ -96,7 +104,7 @@ html, body {
     width: auto;
     object-fit: contain;
     display: block;
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
 }
 
 .nav-links {
@@ -109,7 +117,7 @@ html, body {
     color: var(--text-muted);
     text-decoration: none;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     transition: color 0.2s;
 }
 
@@ -120,9 +128,8 @@ html, body {
 .nav-links .nav-cta {
     background: var(--accent);
     color: #fff;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 1.05rem;
     border-radius: 999px;
-    font-weight: 600;
 }
 
 /* Fixed Canvas Stage */
@@ -153,10 +160,126 @@ html, body {
 .scroll-progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #ea580c, #fb923c);
+    background: var(--accent);
 }
 
-/* Scroll Track (1500vh: perjalanan lebih lama & santai) */
+/* Editorial Story Layer (Tanpa Card) */
+.story-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.story-block {
+    position: absolute;
+    top: 50%;
+    max-width: min(520px, 84vw);
+    opacity: 0;
+    will-change: transform, opacity;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85), 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.story-block.pos-left {
+    left: clamp(1.5rem, 6vw, 5.5rem);
+    text-align: left;
+}
+
+.story-block.pos-right {
+    right: clamp(1.5rem, 6vw, 5.5rem);
+    text-align: right;
+}
+
+.story-block.pos-center {
+    left: 50%;
+    max-width: min(720px, 90vw);
+    text-align: center;
+}
+
+.kicker {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #fb923c;
+    margin-bottom: 0.65rem;
+    text-transform: uppercase;
+}
+
+.display-title {
+    font-family: 'HonestModernica', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.1rem, 4.8vw, 4.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+}
+
+.display-sub {
+    font-family: 'HonestModernica', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.65rem, 3.4vw, 2.9rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+}
+
+.accent-text {
+    color: #fb923c;
+}
+
+.lead-copy {
+    font-size: clamp(0.92rem, 1.3vw, 1.08rem);
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 44ch;
+}
+
+.story-block.pos-right .lead-copy {
+    margin-left: auto;
+}
+
+.center-copy {
+    margin: 0 auto;
+}
+
+.cta-row {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.cta-primary,
+.cta-ghost {
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 0.82rem 1.45rem;
+    border-radius: 999px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cta-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(249, 115, 22, 0.35);
+}
+
+.cta-ghost {
+    background: rgba(7, 9, 14, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    color: #fff;
+}
+
+.cta-primary:hover,
+.cta-ghost:hover {
+    transform: translateY(-2px);
+}
+
+/* Scroll Track (1500vh) */
 .scroll-track {
     position: relative;
     z-index: 10;
@@ -175,8 +298,8 @@ html, body {
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.85);
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
@@ -211,6 +334,25 @@ html, body {
     60% { transform: translateY(7px); opacity: 0.25; }
 }
 
+/* Frame Counter di Pojok Kanan Bawah */
+.frame-counter {
+    position: fixed;
+    bottom: 1.15rem;
+    right: 1.25rem;
+    z-index: 35;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.88);
+    background: rgba(7, 9, 14, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
 @media (max-width: 768px) {
     .top-nav {
         padding: 0.85rem 1.1rem;
@@ -220,5 +362,11 @@ html, body {
     }
     .nav-links a:not(.nav-cta) {
         display: none;
+    }
+    .story-block.pos-left {
+        top: 34%;
+    }
+    .story-block.pos-right {
+        top: 64%;
     }
 }
