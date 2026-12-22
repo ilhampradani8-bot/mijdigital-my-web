@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIJ Digital — 3D Interactive FPV Journey</title>
+    <meta name="description" content="Pengalaman web interaktif 3D scroll-driven oleh MIJ Digital ENT.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://3d.mijdigital.my/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader Overlay -->
+    <div id="preloader" class="preloader" aria-live="polite">
+        <div class="preloader-inner">
+            <div class="preloader-brand">MIJ DIGITAL</div>
+            <div class="preloader-bar-wrap">
+                <div id="preloader-bar" class="preloader-bar"></div>
+            </div>
+            <p id="preloader-text" class="preloader-text">Memuat frame HD (0%)...</p>
+        </div>
+    </div>
+
+    <!-- Top Minimal Navbar -->
+    <header class="top-nav">
+        <a href="https://mijdigital.my/" class="nav-brand" aria-label="MIJ Digital">
+            <img src="mij-logo.webp" alt="MIJ Digital" class="nav-logo">
+        </a>
+        <nav class="nav-links">
+            <a href="https://mijdigital.my/portfolio.php">Portfolio</a>
+            <a href="https://mijdigital.my/services.php">Services</a>
+            <a href="https://mijdigital.my/pricing.php">Pricing</a>
+            <a href="https://wa.me/601155886905" target="_blank" rel="noopener noreferrer" class="nav-cta">WhatsApp</a>
+        </nav>
+    </header>
+
+    <!-- Fixed 3D Canvas Stage (100% Bersih Tanpa Card Tengah) -->
+    <div class="canvas-stage" aria-hidden="true">
+        <canvas id="fpv-canvas"></canvas>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-track">
+        <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
+    </div>
+
+    <!-- Minimal Scroll Hint di Bawah (hilang otomatis saat mulai scroll) -->
+    <div id="scroll-hint" class="scroll-hint-floating">
+        <span>Scroll ke bawah</span>
+        <div class="mouse-icon"><span></span></div>
+    </div>
+
+    <!-- Scroll Track (750vh: responsif & mulus) -->
+    <main id="scroll-track" class="scroll-track"></main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
