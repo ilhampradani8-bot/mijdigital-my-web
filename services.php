@@ -171,4 +171,6 @@ include 'header.php';
     </div>
 </section>
 
+<?php include __DIR__ . '/tools/_partials/tools-section.php'; ?>
+
 <?php include 'footer.php'; ?>

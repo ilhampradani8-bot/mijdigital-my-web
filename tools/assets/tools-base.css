@@ -1,0 +1,44 @@
+/* MIJ Digital Tools: Accessible Base Layer (antislop R-03, R-32, R-39) */
+.mij-tools-scope a[href],
+.mij-tools-scope button:not(:disabled),
+.mij-tools-scope summary,
+.mij-tools-scope select:not(:disabled),
+.mij-tools-scope input[type="range"]:not(:disabled),
+.mij-tools-scope input[type="checkbox"]:not(:disabled),
+.mij-tools-scope input[type="radio"]:not(:disabled),
+.mij-tools-scope label[for],
+.mij-tools-scope [role="button"]:not([aria-disabled="true"]),
+.mij-tools-scope [role="tab"] {
+    cursor: pointer;
+}
+
+.mij-tools-scope button:disabled,
+.mij-tools-scope select:disabled,
+.mij-tools-scope input:disabled,
+.mij-tools-scope [aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+.mij-tools-scope a:focus-visible,
+.mij-tools-scope button:focus-visible,
+.mij-tools-scope input:focus-visible,
+.mij-tools-scope select:focus-visible,
+.mij-tools-scope [tabindex]:focus-visible {
+    outline: 2px solid #c2410c;
+    outline-offset: 2px;
+}
+
+.mij-tools-scope .tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mij-tools-scope *,
+    .mij-tools-scope *::before,
+    .mij-tools-scope *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

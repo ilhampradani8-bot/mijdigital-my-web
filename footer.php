@@ -278,7 +278,7 @@
                         <div class="footer-widget">
                             <div class="footer-logo flex items-center mb-6">
                                 <a href="/" class="inline-block">
-                                    <img src="mij-logo.webp" width="160" height="80" loading="lazy" class="h-16 md:h-20 w-auto object-contain transition-transform duration-200 hover:scale-105" alt="MIJ Digital Logo">
+                                    <img src="/mij-logo.webp" width="160" height="80" loading="lazy" class="h-16 md:h-20 w-auto object-contain transition-transform duration-200 hover:scale-105" alt="MIJ Digital Logo">
                                 </a>
                             </div>
                             <div class="footer-text">

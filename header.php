@@ -224,7 +224,7 @@ if (!headers_sent() && strpos($_SERVER['SCRIPT_NAME'] ?? '', 'admin') === false)
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
     
     <script defer src="https://cdn.tailwindcss.com"></script>
-    <script defer src="tailwind-config.js"></script>
+    <script defer src="/tailwind-config.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <style>
@@ -972,11 +972,21 @@ $is_articles = ($current_page == 'articles.php' || $current_page == 'articles' |
                                         <div class="text-[10px] text-gray-400 group-hover/item:text-orange-100 font-normal">Digital corporate identity</div>
                                     </div>
                                 </a>
-                                <a href="/services#business-system" class="flex items-center gap-3 px-4 py-2.5 hover:bg-orange-600/90 transition group/item">
+                                <a href="/services#business-system" class="flex items-center gap-3 px-4 py-2.5 hover:bg-orange-600/90 transition border-b border-white/5 group/item">
                                     <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"/></svg>
                                     <div>
                                         <div class="font-bold text-white" x-text="text.s3_title ? text.s3_title[lang] : 'Business System'">Business System</div>
                                         <div class="text-[10px] text-gray-400 group-hover/item:text-orange-100 font-normal">Management System</div>
+                                    </div>
+                                </a>
+                                <a href="/tools" class="flex items-center gap-3 px-4 py-2.5 hover:bg-orange-600/90 transition group/item">
+                                    <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                    <div>
+                                        <div class="font-bold text-white">
+                                            <span x-show="lang === 'BM'">Tools Akuntansi</span>
+                                            <span x-show="lang === 'ENG'" style="display: none;">Accounting Tools</span>
+                                        </div>
+                                        <div class="text-[10px] text-gray-400 group-hover/item:text-orange-100 font-normal">Bank cleaner, LHDN &amp; ROI</div>
                                     </div>
                                 </a>
                             </div>
@@ -1147,6 +1157,13 @@ $is_articles = ($current_page == 'articles.php' || $current_page == 'articles' |
                 <dd>
                     <a href="/services" @click="mobileMenu = false" class="makisu-link <?php echo $is_services ? 'bg-orange-600/90 text-white' : ''; ?>">
                         <span x-text="text.nav_services[lang]">Services</span>
+                        <span class="text-orange-400 text-xs">→</span>
+                    </a>
+                </dd>
+                <dd>
+                    <a href="/tools" @click="mobileMenu = false" class="makisu-link">
+                        <span x-show="lang === 'BM'">Tools Akuntansi</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Accounting Tools</span>
                         <span class="text-orange-400 text-xs">→</span>
                     </a>
                 </dd>

@@ -3,10 +3,18 @@
 $uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 $root = dirname(__DIR__);
 
-// 1. Clean URL for /articles/<slug>
+// 1. Clean URL for /articles/<slug> and /kira
 if (preg_match('#^/articles/([a-zA-Z0-9_-]+)/?$#', $uri, $m)) {
     $_GET['slug'] = $m[1];
     require $root . '/article.php';
+    return true;
+}
+if (preg_match('#^/kira/?$#', $uri)) {
+    require $root . '/tools/kira.php';
+    return true;
+}
+if (preg_match('#^/tools/?$#', $uri)) {
+    require $root . '/tools/index.php';
     return true;
 }
 
