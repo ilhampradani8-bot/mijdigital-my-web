@@ -780,8 +780,8 @@ include 'header.php';
                     <span x-show="lang === 'BM'" style="display: none;">Pengalaman Web <span class="text-orange-500">3D Interaktif</span></span>
                 </h2>
                 <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
-                    <span x-show="lang === 'ENG'">Elevate your brand with cinema-grade 3D scroll storytelling — powered by 360 Full HD WebP frames, Lenis smooth momentum, and GPU-accelerated Canvas rendering.</span>
-                    <span x-show="lang === 'BM'" style="display: none;">Tingkatkan imej jenama anda dengan penceritaan web 3D sinematik — dibina menggunakan 360 frame WebP Full HD, Lenis smooth scroll, dan enjin Canvas berprestasi tinggi.</span>
+                    <span x-show="lang === 'ENG'">Elevate your brand with cinema-grade 3D scroll storytelling — powered by smooth inertial physics, ultra-crisp 1080p visuals, and GPU-accelerated rendering.</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Tingkatkan imej jenama anda dengan penceritaan web 3D sinematik — dibina menggunakan fizik skrol yang lancar, visual 1080p yang tajam, dan enjin paparan berprestasi tinggi.</span>
                 </p>
                 <div class="flex flex-wrap items-center gap-4">
                     <a href="https://3d.mijdigital.my" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-7 py-3.5 bg-orange-600 hover:bg-orange-500 text-white font-modernica font-black text-xs tracking-[0.18em] uppercase rounded-full shadow-lg shadow-orange-600/30 transition transform hover:-translate-y-0.5">
@@ -805,7 +805,7 @@ include 'header.php';
                          class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end justify-between p-5">
                         <span class="font-mono text-xs tracking-widest uppercase text-orange-400">3d.mijdigital.my</span>
-                        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 text-white">360 HD Frames</span>
+                        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 text-white">Interactive 3D</span>
                     </div>
                 </a>
             </div>
