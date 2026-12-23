@@ -163,7 +163,9 @@ include 'header.php';
 
     if (!track || !canvas) return;
 
-    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' })
+            || canvas.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    const ctx = gl ? null : canvas.getContext('2d', { alpha: false, desynchronized: true });
     const gateLeftCtx = gateLeft ? gateLeft.getContext('2d', { alpha: false }) : null;
     const gateRightCtx = gateRight ? gateRight.getContext('2d', { alpha: false }) : null;
     const frames = new Array(TOTAL_FRAMES);
@@ -175,6 +177,130 @@ include 'header.php';
     let isReady = true;
     let lenis = null;
 
+    // WebGL Shader State (GPU Sharpening + Dual-Frame Blend + Subtle Mouse Parallax)
+    let glProgram = null;
+    let glTexA = null;
+    let glTexB = null;
+    let glUploadedA = null;
+    let glUploadedB = null;
+    let glUniforms = null;
+    let targetMouseX = 0, targetMouseY = 0;
+    let curMouseX = 0, curMouseY = 0;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion) {
+        window.addEventListener('pointermove', (e) => {
+            targetMouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+            targetMouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+        }, { passive: true });
+    }
+
+    function initWebGLHero() {
+        if (!gl) return false;
+        const vsSrc = `
+            attribute vec2 aPos;
+            varying vec2 vUv;
+            void main() {
+                vUv = aPos * 0.5 + 0.5;
+                vUv.y = 1.0 - vUv.y;
+                gl_Position = vec4(aPos, 0.0, 1.0);
+            }
+        `;
+        const fsSrc = `
+            precision highp float;
+            varying vec2 vUv;
+            uniform sampler2D uTexA;
+            uniform sampler2D uTexB;
+            uniform float uBlend;
+            uniform vec2 uCanvasSize;
+            uniform vec2 uImgSize;
+            uniform vec2 uMouse;
+            uniform float uSharp;
+
+            vec2 coverUv(vec2 uv) {
+                float canvasAspect = uCanvasSize.x / max(1.0, uCanvasSize.y);
+                float imgAspect = uImgSize.x / max(1.0, uImgSize.y);
+                vec2 scale = vec2(1.0);
+                if (canvasAspect > imgAspect) {
+                    scale.y = imgAspect / canvasAspect;
+                } else {
+                    scale.x = canvasAspect / imgAspect;
+                }
+                vec2 centered = (uv - 0.5) * (scale / 1.03) + 0.5;
+                centered += vec2(uMouse.x * 0.012, uMouse.y * 0.008);
+                return clamp(centered, 0.001, 0.999);
+            }
+
+            vec3 sampleSharp(sampler2D tex, vec2 uv, vec2 px) {
+                vec3 c = texture2D(tex, uv).rgb;
+                vec3 n = texture2D(tex, uv + vec2(0.0, -px.y)).rgb;
+                vec3 s = texture2D(tex, uv + vec2(0.0,  px.y)).rgb;
+                vec3 e = texture2D(tex, uv + vec2( px.x, 0.0)).rgb;
+                vec3 w = texture2D(tex, uv + vec2(-px.x, 0.0)).rgb;
+                vec3 blur = (n + s + e + w) * 0.25;
+                return clamp(c + (c - blur) * uSharp, 0.0, 1.0);
+            }
+
+            void main() {
+                vec2 uv = coverUv(vUv);
+                vec2 px = 1.0 / max(vec2(1.0), uImgSize);
+                vec3 colA = sampleSharp(uTexA, uv, px);
+                vec3 col = colA;
+                if (uBlend > 0.02 && uBlend < 0.98) {
+                    vec3 colB = sampleSharp(uTexB, uv, px);
+                    col = mix(colA, colB, uBlend);
+                }
+                gl_FragColor = vec4(col, 1.0);
+            }
+        `;
+        const compile = (type, src) => {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            return s;
+        };
+        const vs = compile(gl.VERTEX_SHADER, vsSrc);
+        const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+        glProgram = gl.createProgram();
+        gl.attachShader(glProgram, vs);
+        gl.attachShader(glProgram, fs);
+        gl.linkProgram(glProgram);
+        gl.useProgram(glProgram);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(glProgram, 'aPos');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        const mkTex = () => {
+            const t = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, t);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            return t;
+        };
+        glTexA = mkTex();
+        glTexB = mkTex();
+
+        glUniforms = {
+            uTexA: gl.getUniformLocation(glProgram, 'uTexA'),
+            uTexB: gl.getUniformLocation(glProgram, 'uTexB'),
+            uBlend: gl.getUniformLocation(glProgram, 'uBlend'),
+            uCanvasSize: gl.getUniformLocation(glProgram, 'uCanvasSize'),
+            uImgSize: gl.getUniformLocation(glProgram, 'uImgSize'),
+            uMouse: gl.getUniformLocation(glProgram, 'uMouse'),
+            uSharp: gl.getUniformLocation(glProgram, 'uSharp')
+        };
+        gl.uniform1i(glUniforms.uTexA, 0);
+        gl.uniform1i(glUniforms.uTexB, 1);
+        return true;
+    }
+    initWebGLHero();
+
     function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = Math.floor(window.innerWidth * dpr);
@@ -183,8 +309,12 @@ include 'header.php';
         canvas.height = h;
         if (gateLeft) { gateLeft.width = w; gateLeft.height = h; }
         if (gateRight) { gateRight.width = w; gateRight.height = h; }
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
+        if (gl) {
+            gl.viewport(0, 0, w, h);
+        } else if (ctx) {
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+        }
         lastDrawnExact = -1;
         gateCaptured = false;
         if (isReady) drawFrame(currentProgress, 0);
@@ -223,7 +353,38 @@ include 'header.php';
         return null;
     }
 
-    function drawFrame(p, velocity = 0) {
+    function renderWebGLPair(imgA, imgB, blend) {
+        if (!gl || !glProgram || !isFrameReady(imgA)) return;
+        gl.useProgram(glProgram);
+
+        if (glUploadedA !== imgA) {
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, glTexA);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgA);
+            glUploadedA = imgA;
+        }
+        if (imgB && imgB !== imgA && blend > 0.02 && blend < 0.98 && isFrameReady(imgB)) {
+            if (glUploadedB !== imgB) {
+                gl.activeTexture(gl.TEXTURE1);
+                gl.bindTexture(gl.TEXTURE_2D, glTexB);
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgB);
+                glUploadedB = imgB;
+            }
+        } else {
+            blend = 0.0;
+        }
+
+        const iw = imgA.width || imgA.naturalWidth || 2560;
+        const ih = imgA.height || imgA.naturalHeight || 1440;
+        gl.uniform1f(glUniforms.uBlend, blend);
+        gl.uniform2f(glUniforms.uCanvasSize, canvas.width, canvas.height);
+        gl.uniform2f(glUniforms.uImgSize, iw, ih);
+        gl.uniform2f(glUniforms.uMouse, curMouseX, curMouseY);
+        gl.uniform1f(glUniforms.uSharp, 0.55);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    function drawFrame(p, velocity = 0, forceRedraw = false) {
         const seqP = Math.max(0, Math.min(1, (p - 0.02) / 0.86));
         const exactFrame = seqP * (TOTAL_FRAMES - 1);
 
@@ -231,15 +392,21 @@ include 'header.php';
         const isSettled = velocity < 0.004;
         const targetExact = isSettled ? Math.round(exactFrame) : exactFrame;
 
-        if (isSettled && lastWasSettled && Math.abs(targetExact - lastDrawnExact) < 0.0015 && lastDrawnExact >= 0) return;
-        if (!isSettled && Math.abs(targetExact - lastDrawnExact) < 0.0015 && lastDrawnExact >= 0) return;
+        if (!forceRedraw) {
+            if (isSettled && lastWasSettled && Math.abs(targetExact - lastDrawnExact) < 0.0015 && lastDrawnExact >= 0) return;
+            if (!isSettled && Math.abs(targetExact - lastDrawnExact) < 0.0015 && lastDrawnExact >= 0) return;
+        }
 
         if (isSettled) {
             const singleIdx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(exactFrame)));
             const img = getBestLoadedFrame(singleIdx);
             if (img) {
-                ctx.globalAlpha = 1;
-                drawCoverImage(img);
+                if (gl) {
+                    renderWebGLPair(img, null, 0);
+                } else if (ctx) {
+                    ctx.globalAlpha = 1;
+                    drawCoverImage(img);
+                }
                 lastDrawnExact = targetExact;
                 lastWasSettled = true;
             }
@@ -255,13 +422,17 @@ include 'header.php';
         const imgB = getBestLoadedFrame(idxB);
 
         if (imgA) {
-            ctx.globalAlpha = 1;
-            drawCoverImage(imgA);
-            if (imgB && imgB !== imgA && blend > 0.04 && blend < 0.96) {
-                ctx.globalAlpha = blend;
-                drawCoverImage(imgB);
+            if (gl) {
+                renderWebGLPair(imgA, imgB, blend);
+            } else if (ctx) {
+                ctx.globalAlpha = 1;
+                drawCoverImage(imgA);
+                if (imgB && imgB !== imgA && blend > 0.04 && blend < 0.96) {
+                    ctx.globalAlpha = blend;
+                    drawCoverImage(imgB);
+                }
+                ctx.globalAlpha = 1;
             }
-            ctx.globalAlpha = 1;
             lastDrawnExact = targetExact;
         }
     }
@@ -295,7 +466,8 @@ include 'header.php';
         });
     }
 
-    function updateScene(p, velocity = 0) {
+    let mouseMoved = false;
+    function updateScene(p, velocity = 0, didMouseMove = false) {
         // 1. Intro phase (0.00 -> 0.08): left text & scrim hide immediately on scroll
         const introP = clamp01(p / 0.08);
         if (textCol) {
@@ -322,7 +494,7 @@ include 'header.php';
         // 3. 3 Aesthetic Quotes moving top-to-bottom
         updateMovingTexts(p);
 
-        drawFrame(p, velocity);
+        drawFrame(p, velocity, mouseMoved);
 
         // 4. Finale Split-Gate (0.88 -> 1.00): Belah 2 buka gerbang kiri & kanan langsung ke Section 2!
         if (p >= 0.88 && gateLeft && gateRight && gateLeftCtx && gateRightCtx) {
@@ -381,7 +553,12 @@ include 'header.php';
                 currentProgress = targetProgress;
             }
             const velocity = Math.abs(targetProgress - currentProgress) + Math.abs(currentProgress - prevProgress);
-            updateScene(currentProgress, velocity);
+            const prevMX = curMouseX, prevMY = curMouseY;
+            const mAlpha = 1 - Math.exp(-6.0 * dt);
+            curMouseX += (targetMouseX - curMouseX) * mAlpha;
+            curMouseY += (targetMouseY - curMouseY) * mAlpha;
+            mouseMoved = gl && (Math.abs(curMouseX - prevMX) > 0.0005 || Math.abs(curMouseY - prevMY) > 0.0005);
+            updateScene(currentProgress, velocity, mouseMoved);
         }
         requestAnimationFrame(tick);
     }
