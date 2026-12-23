@@ -57,3 +57,22 @@ web-mij/
 - **Subdomain Produksi**: `https://3d.mijdigital.my/` (cPanel *Document Root*: `public_html/3d-project`).
 - **Auto-Deploy**: Setiap push ke branch `main` otomatis disinkronkan oleh `.github/workflows/deploy.yml` ke `public_html/` di cPanel.
 - **Integrasi Portfolio & Home**: Terdaftar di `data.json` (kategori `3D Website Dev`) dan ditampilkan di section `#3d-website-dev` pada `index.php`.
+
+---
+
+## 🌐 Referensi Pipeline Real-Time 3D WebGL (Studi Kasus: `mont-fort.com`)
+
+Berbeda dari pendekatan *pre-rendered frame sequence* (`.webp`), website kelas enterprise seperti `mont-fort.com` merender poligon 3D dan shader secara *real-time* di GPU browser sehingga gambar selalu tajam di resolusi apa pun tanpa *motion blur* video:
+
+1. **Framework & Transisi Halaman**:
+   - **Astro + Vite** dengan **View Transitions (`ClientRouter` + `data-astro-transition-persist`)** agar `<canvas>` WebGL, header, custom cursor, dan ambient audio tetap persisten tanpa reload penuh saat berpindah rute.
+2. **Engine 3D & Aset Modular**:
+   - **Three.js** di `<canvas>` *full-screen*.
+   - Model 3D dipecah per *chapter*/halaman dalam format `.glb` terkompresi menggunakan **`GLTFLoader` + `DRACOLoader`** (geometri) + **`KTX2Loader`** (tekstur GPU).
+3. **Baked Lightmap + EXR Environment Map (Kunci 60 FPS)**:
+   - Pencahayaan dan bayangan tidak dihitung *real-time* secara berat di browser, melainkan di-*bake* dari **Blender** menjadi tekstur `.webp` (*lightmap*) + file `.exr` (*environment map*) untuk pantulan realistis.
+4. **Custom GLSL Shaders (`ShaderMaterial`)**:
+   - Efek dinamis (air laut via *normal map*, salju, rumput, kabut/awan via *Perlin noise*) ditulis memakai *vertex* & *fragment shader* ringan.
+5. **Koreografi Scroll & Interaksi**:
+   - **Lenis** (*smooth scroll*) + **GSAP ScrollTrigger** untuk menggerakkan kamera 3D mengikuti posisi scroll, plus **3D Raycasting** untuk interaksi hover/klik pada objek 3D.
+

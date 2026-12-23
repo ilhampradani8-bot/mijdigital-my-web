@@ -53,7 +53,7 @@ jobs:
 
 | File / Folder | Fungsi Utama |
 | :--- | :--- |
-| `index.php` | Halaman utama (Hero 3D 90-frame Office/Factory Fly-Through + belahan miring `/`, Reviews, Marquee, Portfolio, 3D Services, Tools Akuntansi, Concerns, Design Difference VS, Pricing, The Leader & Core Engineering Squad, Audit Promo, Our Client, Articles, FAQ, Contact, Verified Channels) |
+| `index.php` | Halaman utama (Hero 3D 90-frame Office/Factory Fly-Through 2560x1440 Real-ESRGAN + belahan miring `/` & quotes bersih, Reviews, Marquee, Portfolio, 3D Services, Tools Akuntansi, Concerns, Design Difference VS, Pricing, The Leader & Core Engineering Squad, Audit Promo, Our Client, Articles, FAQ, Contact, Verified Channels) |
 | `contact.php` | Halaman Contact (`/contact`) berisi saluran langsung, alamat operasi, Google Business Profile, dan daftar lengkap saluran media sosial |
 | `tools/` | Folder khusus 6 *client-side* tools (`bank-cleaner.php`, `reconcile.php`, `marketplace-cleaner.php`, `einvoice-validator.php`, `pdf-splitter.php`, `kira.php` / `/kira`), hub `index.php`, `DESIGN.md`, `assets/`, dan `_partials/` |
 | `portfolio.php` | Halaman katalog portofolio proyek klien (slider hero, marquee, material cards) |
@@ -61,16 +61,16 @@ jobs:
 | `pricing.php` | Halaman paket harga website |
 | `audit.php` | Halaman checker gratis SEO, GEO & AEO (dengan explainer WebP & analisis live) |
 | `faq.php` | Halaman Tanya Jawab (FAQ) |
-| `articles.php` & `article.php` | Halaman daftar artikel SEO (`/articles`) & mode baca koran (`/articles/<slug>`) dengan Schema `BlogPosting` & `FAQPage` |
-| `includes/article-slider.php`, `includes/article-cards-grid.php` & `includes/social-channels.php` | Komponen UI Top 3 *Trending SEO & Tech Insights*, grid kartu artikel, dan daftar saluran media sosial resmi (`render_social_channels`) |
-| `3d-project/` & `3D_WEBSITE_PLAN.md` | Side-project 3D Interactive Website MIJ Digital beserta aset 360 frame FPV (`3d-project/frames/fpv-city-journey/`) |
+| `articles.php` & `article.php` | Halaman daftar artikel SEO (`/articles`) & mode baca koran (`/articles/<slug>`) dengan rendering tabel terstruktur JSON (`table`), fallback Markdown pipe table, inline bold, serta Schema `BlogPosting` & `FAQPage` |
+| `includes/article-slider.php`, `includes/article-cards-grid.php` & `includes/social-channels.php` | Komponen UI Top 3 *Trending SEO & Tech Insights* (dengan tanggal publikasi `published_at`), grid kartu artikel, dan daftar saluran media sosial resmi (`render_social_channels`) |
+| `3d-project/` & `3D_WEBSITE_PLAN.md` | Rencana & catatan side-project 3D Interactive Website MIJ Digital (aset frame lama sudah dibersihkan) |
 | `articles.json` | Database flat-file artikel SEO yang diisi otomatis oleh mesin AI di `marketing-mij` |
 | `header.php` | Navigasi atas (Desktop dropdown & Mobile Makisu 3D), Meta SEO/GEO, Schema JSON-LD, Favicon (`?v=2`), multi-bahasa `ENG`/`BM` |
 | `footer.php` | Bagian bawah website, kontak, copyright |
 | `data.json` | Database flat-file untuk daftar portofolio (termasuk status hide/show) & harga paket |
 | `lang.json` | Kamus multi-bahasa (Bahasa Melayu `BM` & English `ENG`) |
 | `admin.php` | Panel admin untuk upload, hide/show, dan kelola portofolio tanpa coding |
-| `assets/` & `ornamen-3d/` | Aset gambar terkompresi (`.webp` / `.avif`), `frames-office-1080p/` (90 frame Hero 3D), `kalkulator-3d-nobg.webp`, & animasi WebP |
+| `assets/` & `ornamen-3d/` | Aset gambar terkompresi (`.webp` / `.avif`), `frames-office-1080p/` (90 frame Hero 3D 2560x1440 Real-ESRGAN x2plus), `fonts/` (font kustom footer & judul tools), `kalkulator-3d-nobg.webp`, & animasi WebP |
 | `uploads/` | Direktori penyimpanan gambar screenshot portofolio & chunked upload (`upload-zip.php`) |
 | `robots.txt` | Aturan crawling untuk Googlebot, Bingbot, dan AI search crawlers (`OAI-SearchBot`, `Claude-SearchBot`, dll.) |
 | `llms.txt` & `llms-full.txt` | Ringkasan entitas, layanan, 6 tools, dan artikel resmi untuk AI assistants / LLM crawlers (GEO) |
@@ -97,5 +97,5 @@ jobs:
 - Halaman portofolio harus menyajikan data HTML langsung dari server (`data.json`) agar crawler Googlebot tidak membaca halaman sebagai "kosong".
 - **Pemisahan Tugas `web-mij` vs `marketing-mij`**:
   - `web-mij` **hanya bertugas menampilkan** artikel (`articles.php`, `article.php`, `articles.json`, `uploads/articles/`).
-  - Mesin generator AI SEO 24/7 (`seoArticleWorker.js`) berada di repositori privat **`/root/marketing-mij`** (`marketing-mij-seo-articles.service`), yang setiap hari pada jam optimal MYT menulis 1 artikel SEO bahasa Inggris + cover Pixabay, memperbarui `articles.json`, `sitemap.xml`, dan `llms.txt` di `/root/web-mij`, menyinkronkan link ke bank konten `marketing-mij`, lalu menjalankan `git push origin main` agar otomatis ter-deploy ke cPanel.
+  - Mesin generator AI SEO 24/7 (`seoArticleWorker.js`) berada di repositori privat **`/root/marketing-mij`** (`marketing-mij-seo-articles.service`), yang setiap hari pada jam optimal MYT menulis 1 artikel SEO bahasa Inggris (terkunci ke tahun aktif `currentYear` dan skema JSON `"table"` terstruktur untuk tabel perbandingan) + cover Pixabay, memperbarui `articles.json`, `sitemap.xml`, dan `llms.txt` di `/root/web-mij`, menyinkronkan link ke bank konten `marketing-mij`, lalu menjalankan `git push origin main` agar otomatis ter-deploy ke cPanel.
 
