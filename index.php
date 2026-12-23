@@ -14,59 +14,75 @@ include 'header.php';
              cursorDetected: true
          }">
 
-    <!-- Dark Backdrop Revealed When Split-Gate Opens -->
+    <!-- Last-Frame White-Blur Backdrop Revealed When Diagonal Split-Gate Opens -->
     <div id="hero-gate-backdrop"
-         class="absolute inset-0 z-0 bg-[#111114] pointer-events-none opacity-0 flex items-center justify-center">
-        <div class="text-center px-6">
-            <p class="text-orange-500 font-modernica font-bold tracking-[0.35em] text-xs uppercase mb-2">MIJ Digital ENT</p>
-            <p class="font-modernica text-2xl sm:text-4xl font-black text-white/90 uppercase tracking-tight">What Clients Say ↓</p>
+         class="absolute inset-0 z-0 bg-[#FFFBF5] pointer-events-none opacity-0 flex items-center justify-center overflow-hidden">
+        <img src="/assets/frames-office-1080p/frame_0090.webp"
+             alt=""
+             width="1920"
+             height="1080"
+             loading="lazy"
+             decoding="async"
+             style="filter: blur(8px) brightness(1.08);"
+             class="absolute inset-0 w-full h-full object-cover scale-105 select-none">
+        <div class="absolute inset-0 bg-white/70 backdrop-blur-sm"></div>
+        <div class="relative z-10 text-center px-6">
+            <p class="text-orange-700 font-modernica font-bold tracking-[0.35em] text-xs uppercase mb-2">MIJ Digital ENT</p>
+            <p class="font-modernica text-2xl sm:text-4xl font-black text-zinc-900 uppercase tracking-tight">What Clients Say ↓</p>
         </div>
     </div>
 
-    <!-- 3D Scroll-Driven WebP Sequence Canvas -->
+    <!-- 3D Scroll-Driven WebP Sequence Canvas (Sharp & Vibrant Color) -->
     <canvas id="hero-3d-canvas"
-            class="absolute inset-0 w-full h-full z-10 pointer-events-none opacity-0 will-change-transform"></canvas>
+            style="filter: contrast(1.08) saturate(1.15) brightness(1.02);"
+            class="absolute inset-0 w-full h-full z-10 pointer-events-none opacity-100 will-change-transform"></canvas>
 
-    <!-- Split-Gate Half Canvases (Belah 2 Buka Gerbang di Akhir Frame) -->
+    <!-- Left-Side Soft Scrim for Hero Text Readability at p=0 (fades out on scroll) -->
+    <div id="hero-text-scrim"
+         class="absolute inset-0 z-15 pointer-events-none bg-gradient-to-b lg:bg-gradient-to-r from-[#FFFBF5]/95 via-[#FFFBF5]/85 lg:via-[#FFFBF5]/70 to-transparent will-change-[opacity]"></div>
+
+    <!-- Diagonal Split-Gate Half Canvases (Belah Miring / di Akhir Frame) -->
     <canvas id="hero-gate-left"
-            class="absolute top-0 left-0 w-1/2 h-full z-35 pointer-events-none opacity-0 will-change-transform border-r border-white/20"></canvas>
+            style="clip-path: polygon(0 0, 58% 0, 42% 100%, 0 100%);"
+            class="absolute inset-0 w-full h-full z-35 pointer-events-none opacity-0 will-change-transform"></canvas>
     <canvas id="hero-gate-right"
-            class="absolute top-0 right-0 w-1/2 h-full z-35 pointer-events-none opacity-0 will-change-transform border-l border-white/20"></canvas>
+            style="clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%);"
+            class="absolute inset-0 w-full h-full z-35 pointer-events-none opacity-0 will-change-transform"></canvas>
 
-    <!-- Subtle Dark Vignette for Crisp Aesthetic Text Readability over Lake -->
+    <!-- Subtle Dark Vignette for Crisp Aesthetic Text Readability over 3D Video -->
     <div id="hero-canvas-vignette"
          class="absolute inset-0 z-15 pointer-events-none opacity-0 bg-gradient-to-t from-black/55 via-black/15 to-black/35"></div>
 
-    <!-- 3 Aesthetic Quotes Moving Top-to-Bottom Across the 3D Frames -->
+    <!-- 3 Aesthetic Quotes (1: Right in/out, 2: Center top-in/top-out, 3: Left in/out) -->
     <div id="hero-frame-texts" class="absolute inset-0 z-30 pointer-events-none flex items-center justify-center px-6">
-        <!-- Quote 1 -->
-        <blockquote id="frame-text-1" class="absolute max-w-3xl text-center opacity-0 will-change-[transform,opacity]">
+        <!-- Quote 1 (Right Edge) -->
+        <blockquote id="frame-text-1" class="absolute right-6 sm:right-12 lg:right-16 max-w-xl text-right opacity-0 will-change-[transform,opacity]">
             <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
             <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
                 Calm in vision, focused in execution, precision in every line of code.
             </p>
             <footer class="mt-4 text-[11px] sm:text-xs font-modernica font-bold tracking-[0.35em] uppercase text-orange-400 drop-shadow">
-                &mdash; 01 / Philosophy
+                01 / Philosophy
             </footer>
         </blockquote>
-        <!-- Quote 2 -->
+        <!-- Quote 2 (Center Top-In / Top-Out) -->
         <blockquote id="frame-text-2" class="absolute max-w-3xl text-center opacity-0 will-change-[transform,opacity]">
             <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
             <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
-                A website is more than a display &mdash; it is a digital asset working for you.
+                A website is more than a display, it is a digital asset working for you.
             </p>
             <footer class="mt-4 text-[11px] sm:text-xs font-modernica font-bold tracking-[0.35em] uppercase text-orange-400 drop-shadow">
-                &mdash; 02 / Digital Innovation
+                02 / Digital Innovation
             </footer>
         </blockquote>
-        <!-- Quote 3 -->
-        <blockquote id="frame-text-3" class="absolute max-w-3xl text-center opacity-0 will-change-[transform,opacity]">
+        <!-- Quote 3 (Left Edge) -->
+        <blockquote id="frame-text-3" class="absolute left-6 sm:left-12 lg:left-16 max-w-xl text-left opacity-0 will-change-[transform,opacity]">
             <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
             <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
-                From the summit to your business &mdash; the future of your brand begins here.
+                From the summit to your business, the future of your brand begins here.
             </p>
             <footer class="mt-4 text-[11px] sm:text-xs font-modernica font-bold tracking-[0.35em] uppercase text-orange-400 drop-shadow">
-                &mdash; 03 / The Future
+                03 / The Future
             </footer>
         </blockquote>
     </div>
@@ -120,21 +136,6 @@ include 'header.php';
         </div>
     </div>
 
-    <!-- Hero Image (Now on the RIGHT, fades out on scroll) -->
-    <div id="hero-image-col"
-         class="relative w-full lg:w-5/12 order-2 lg:order-2 flex-1 min-h-[280px] sm:min-h-[360px] lg:min-h-full z-20 overflow-hidden bg-[#FFFBF5] will-change-transform">
-         <div class="hidden lg:block absolute top-20 bottom-20 -left-32 w-64 bg-black/20 blur-[120px] -z-10 pointer-events-none"></div>
-         <div class="w-full h-full bg-[#FFFBF5] overflow-hidden group relative z-10 min-h-[280px] sm:min-h-[360px] lg:min-h-full">
-            <picture>
-                <source srcset="hero.webp" type="image/webp">
-                <img src="hero.jpg" alt="Profile" 
-                     width="900" height="1200"
-                     class="w-full h-full lg:h-[115%] top-0 lg:-top-[7%] relative object-cover object-top sm:object-center transition-transform duration-300 ease-out group-hover:scale-105"
-                     fetchpriority="high">
-            </picture>
-         </div>
-    </div>
-
     <!-- Subtle Scroll Indicator -->
     <div id="hero-scroll-cue"
          class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 pointer-events-none transition-opacity duration-300">
@@ -150,7 +151,7 @@ include 'header.php';
 (function() {
     const TOTAL_FRAMES = 90;
     // 90 frame Full HD 1080p WebP (hasil ekstrak 360 frame ZIP, tiap 4 frame + Canvas Frame-Blending)
-    const FRAME_PATH = (i) => `assets/frames-lake-1080p/frame_${String(i).padStart(4, '0')}.webp?v=1`;
+    const FRAME_PATH = (i) => `assets/frames-office-1080p/frame_${String(i).padStart(4, '0')}.webp?v=1`;
 
     const track = document.getElementById('hero-scroll-track');
     const homeSection = document.getElementById('home');
@@ -160,13 +161,13 @@ include 'header.php';
     const gateBackdrop = document.getElementById('hero-gate-backdrop');
     const vignette = document.getElementById('hero-canvas-vignette');
     const textCol = document.getElementById('hero-text-col');
-    const imageCol = document.getElementById('hero-image-col');
+    const textScrim = document.getElementById('hero-text-scrim');
     const scrollCue = document.getElementById('hero-scroll-cue');
 
     const frameTexts = [
-        { el: document.getElementById('frame-text-1'), start: 0.16, end: 0.37 },
-        { el: document.getElementById('frame-text-2'), start: 0.40, end: 0.61 },
-        { el: document.getElementById('frame-text-3'), start: 0.64, end: 0.85 }
+        { el: document.getElementById('frame-text-1'), start: 0.14, end: 0.36, dir: 'right' },
+        { el: document.getElementById('frame-text-2'), start: 0.39, end: 0.61, dir: 'top' },
+        { el: document.getElementById('frame-text-3'), start: 0.64, end: 0.86, dir: 'left' }
     ];
 
     if (!track || !canvas) return;
@@ -188,8 +189,8 @@ include 'header.php';
         const h = Math.floor(window.innerHeight * dpr);
         canvas.width = w;
         canvas.height = h;
-        if (gateLeft) { gateLeft.width = Math.floor(w / 2); gateLeft.height = h; }
-        if (gateRight) { gateRight.width = Math.floor(w / 2); gateRight.height = h; }
+        if (gateLeft) { gateLeft.width = w; gateLeft.height = h; }
+        if (gateRight) { gateRight.width = w; gateRight.height = h; }
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
         lastDrawnExact = -1;
@@ -231,14 +232,14 @@ include 'header.php';
     }
 
     function drawFrame(p, velocity = 0) {
-        const seqP = Math.max(0, Math.min(1, (p - 0.10) / 0.78));
+        const seqP = Math.max(0, Math.min(1, (p - 0.02) / 0.86));
         const exactFrame = seqP * (TOTAL_FRAMES - 1);
 
         // Saat berhenti (velocity kecil), kunci ke 1 frame tunggal terdekat agar tidak blur/dobel!
         const isSettled = velocity < 0.0025;
         const targetExact = isSettled ? Math.round(exactFrame) : exactFrame;
 
-        if (Math.abs(targetExact - lastDrawnExact) < 0.0015 && p > 0.10) return;
+        if (Math.abs(targetExact - lastDrawnExact) < 0.0015 && lastDrawnExact >= 0) return;
 
         if (isSettled) {
             const singleIdx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(exactFrame)));
@@ -281,38 +282,45 @@ include 'header.php';
             }
             const localP = (p - item.start) / (item.end - item.start); // 0 -> 1
             let opacity = 1;
-            if (localP < 0.22) opacity = localP / 0.22;
-            else if (localP > 0.78) opacity = (1 - localP) / 0.22;
+            if (localP < 0.24) opacity = localP / 0.24;
+            else if (localP > 0.76) opacity = (1 - localP) / 0.24;
+            opacity = clamp01(opacity);
 
-            // Geser dari atas ke bawah saat scroll turun (-90px -> +90px)
-            const yOffset = (localP - 0.5) * 180;
-            item.el.style.opacity = String(clamp01(opacity));
-            item.el.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0)`;
+            item.el.style.opacity = String(opacity);
+            if (item.dir === 'right') {
+                const x = (1 - opacity) * 90;
+                item.el.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+            } else if (item.dir === 'top') {
+                const y = (1 - opacity) * -80;
+                item.el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+            } else {
+                const x = (1 - opacity) * -90;
+                item.el.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+            }
         });
     }
 
     function updateScene(p, velocity = 0) {
-        // 1. Intro phase (0.00 -> 0.16): text slides left & hides, right image fades out, canvas fades in
-        const introP = clamp01(p / 0.16);
+        // 1. Intro phase (0.00 -> 0.08): left text & scrim hide immediately on scroll
+        const introP = clamp01(p / 0.08);
         if (textCol) {
             textCol.style.opacity = String(1 - introP);
-            textCol.style.transform = `translate3d(${-introP * 150}px, 0, 0)`;
-            textCol.style.pointerEvents = introP > 0.5 ? 'none' : 'auto';
+            textCol.style.transform = `translate3d(${-introP * 140}px, 0, 0)`;
+            textCol.style.pointerEvents = introP > 0.4 ? 'none' : 'auto';
         }
-        if (imageCol) {
-            imageCol.style.opacity = String(1 - introP);
-            imageCol.style.transform = `scale(${1 + introP * 0.06})`;
-            imageCol.style.pointerEvents = introP > 0.5 ? 'none' : 'auto';
+        if (textScrim) {
+            textScrim.style.opacity = String(1 - introP);
         }
         if (scrollCue) {
             scrollCue.style.opacity = p > 0.02 ? '0' : '1';
         }
 
-        // Canvas & vignette fade-in (0.03 -> 0.16)
-        const canvasOpacity = clamp01((p - 0.03) / 0.13);
+        // Canvas is always visible from p=0 as Hero background; vignette fades in once text hides
+        const canvasOpacity = 1;
+        const vignetteOpacity = introP;
 
         // 2. Gentle, sharp forward zoom (max 1.08x)
-        const seqZoomP = clamp01((p - 0.10) / 0.78);
+        const seqZoomP = clamp01((p - 0.02) / 0.86);
         const zoomScale = 1.0 + seqZoomP * 0.08;
         canvas.style.transform = `scale(${zoomScale.toFixed(4)})`;
 
@@ -325,17 +333,15 @@ include 'header.php';
         if (p >= 0.88 && gateLeft && gateRight && gateLeftCtx && gateRightCtx) {
             const gateP = clamp01((p - 0.88) / 0.12);
             if (!gateCaptured) {
-                // Pastikan frame terakhir digambar tunggal & tajam sebelum dibelah 2
+                // Pastikan frame terakhir digambar tunggal & tajam sebelum dibelah miring /
                 drawFrame(0.88, 0);
-                const halfW = gateLeft.width;
-                const h = gateLeft.height;
-                gateLeftCtx.drawImage(canvas, 0, 0, halfW, h, 0, 0, halfW, h);
-                gateRightCtx.drawImage(canvas, halfW, 0, halfW, h, 0, 0, halfW, h);
+                gateLeftCtx.drawImage(canvas, 0, 0);
+                gateRightCtx.drawImage(canvas, 0, 0);
                 gateCaptured = true;
             }
             canvas.style.opacity = '0';
             if (vignette) vignette.style.opacity = '0';
-            if (homeSection) homeSection.style.backgroundColor = '#111114';
+            if (homeSection) homeSection.style.backgroundColor = '#FFFBF5';
             if (gateBackdrop) gateBackdrop.style.opacity = '1';
 
             gateLeft.style.opacity = '1';
@@ -345,7 +351,7 @@ include 'header.php';
         } else {
             gateCaptured = false;
             canvas.style.opacity = String(canvasOpacity);
-            if (vignette) vignette.style.opacity = String(canvasOpacity);
+            if (vignette) vignette.style.opacity = String(vignetteOpacity);
             if (homeSection) homeSection.style.backgroundColor = '#FFFBF5';
             if (gateBackdrop) gateBackdrop.style.opacity = '0';
             if (gateLeft) { gateLeft.style.opacity = '0'; gateLeft.style.transform = 'translate3d(0,0,0)'; }
@@ -386,6 +392,10 @@ include 'header.php';
     }
 
     function initLenis() {
+        if ('scrollRestoration' in history && !window.location.hash) {
+            history.scrollRestoration = 'manual';
+            window.scrollTo(0, 0);
+        }
         document.documentElement.style.scrollBehavior = 'auto';
         if (typeof Lenis !== 'undefined') {
             lenis = new Lenis({
