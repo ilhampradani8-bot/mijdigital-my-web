@@ -17,15 +17,15 @@ include 'header.php';
     <!-- Last-Frame White-Blur Backdrop Revealed When Diagonal Split-Gate Opens -->
     <div id="hero-gate-backdrop"
          class="absolute inset-0 z-0 bg-[#FFFBF5] pointer-events-none opacity-0 flex items-center justify-center overflow-hidden">
-        <img src="/assets/frames-office-1080p/frame_0090.webp"
+        <img src="/assets/frames-office-1080p/frame_0090.webp?v=4"
              alt=""
              width="1920"
              height="1080"
              loading="lazy"
              decoding="async"
-             style="filter: blur(8px) brightness(1.08);"
+             style="filter: contrast(1.05) saturate(1.05);"
              class="absolute inset-0 w-full h-full object-cover scale-105 select-none">
-        <div class="absolute inset-0 bg-white/70 backdrop-blur-sm"></div>
+        <div class="absolute inset-0 bg-white/45"></div>
         <div class="relative z-10 text-center px-6">
             <p class="text-orange-700 font-modernica font-bold tracking-[0.35em] text-xs uppercase mb-2">MIJ Digital ENT</p>
             <p class="font-modernica text-2xl sm:text-4xl font-black text-zinc-900 uppercase tracking-tight">What Clients Say ↓</p>
@@ -61,29 +61,20 @@ include 'header.php';
             <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
                 Calm in vision, focused in execution, precision in every line of code.
             </p>
-            <footer class="mt-4 text-[11px] sm:text-xs font-modernica font-bold tracking-[0.35em] uppercase text-orange-400 drop-shadow">
-                01 / Philosophy
-            </footer>
         </blockquote>
-        <!-- Quote 2 (Center Top-In / Top-Out) -->
-        <blockquote id="frame-text-2" class="absolute max-w-3xl text-center opacity-0 will-change-[transform,opacity]">
+        <!-- Quote 2 (Center Top-In / Top-Out, slightly higher) -->
+        <blockquote id="frame-text-2" class="absolute -mt-20 sm:-mt-28 max-w-3xl text-center opacity-0 will-change-[transform,opacity]">
             <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
             <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
                 A website is more than a display, it is a digital asset working for you.
             </p>
-            <footer class="mt-4 text-[11px] sm:text-xs font-modernica font-bold tracking-[0.35em] uppercase text-orange-400 drop-shadow">
-                02 / Digital Innovation
-            </footer>
         </blockquote>
-        <!-- Quote 3 (Left Edge) -->
-        <blockquote id="frame-text-3" class="absolute left-6 sm:left-12 lg:left-16 max-w-xl text-left opacity-0 will-change-[transform,opacity]">
+        <!-- Quote 3 (Left Edge, slightly higher) -->
+        <blockquote id="frame-text-3" class="absolute left-6 sm:left-12 lg:left-16 -mt-16 sm:-mt-24 max-w-xl text-left opacity-0 will-change-[transform,opacity]">
             <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
             <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
                 From the summit to your business, the future of your brand begins here.
             </p>
-            <footer class="mt-4 text-[11px] sm:text-xs font-modernica font-bold tracking-[0.35em] uppercase text-orange-400 drop-shadow">
-                03 / The Future
-            </footer>
         </blockquote>
     </div>
 
@@ -151,7 +142,7 @@ include 'header.php';
 (function() {
     const TOTAL_FRAMES = 90;
     // 90 frame Full HD 1080p WebP (hasil ekstrak 360 frame ZIP, tiap 4 frame + Canvas Frame-Blending)
-    const FRAME_PATH = (i) => `assets/frames-office-1080p/frame_${String(i).padStart(4, '0')}.webp?v=1`;
+    const FRAME_PATH = (i) => `assets/frames-office-1080p/frame_${String(i).padStart(4, '0')}.webp?v=4`;
 
     const track = document.getElementById('hero-scroll-track');
     const homeSection = document.getElementById('home');
@@ -177,6 +168,7 @@ include 'header.php';
     const gateRightCtx = gateRight ? gateRight.getContext('2d', { alpha: false }) : null;
     const frames = new Array(TOTAL_FRAMES);
     let lastDrawnExact = -1;
+    let lastWasSettled = false;
     let gateCaptured = false;
     let targetProgress = 0;
     let currentProgress = 0;
@@ -184,7 +176,7 @@ include 'header.php';
     let lenis = null;
 
     function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = Math.floor(window.innerWidth * dpr);
         const h = Math.floor(window.innerHeight * dpr);
         canvas.width = w;
@@ -236,10 +228,11 @@ include 'header.php';
         const exactFrame = seqP * (TOTAL_FRAMES - 1);
 
         // Saat berhenti (velocity kecil), kunci ke 1 frame tunggal terdekat agar tidak blur/dobel!
-        const isSettled = velocity < 0.0025;
+        const isSettled = velocity < 0.004;
         const targetExact = isSettled ? Math.round(exactFrame) : exactFrame;
 
-        if (Math.abs(targetExact - lastDrawnExact) < 0.0015 && lastDrawnExact >= 0) return;
+        if (isSettled && lastWasSettled && Math.abs(targetExact - lastDrawnExact) < 0.0015 && lastDrawnExact >= 0) return;
+        if (!isSettled && Math.abs(targetExact - lastDrawnExact) < 0.0015 && lastDrawnExact >= 0) return;
 
         if (isSettled) {
             const singleIdx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(exactFrame)));
@@ -248,9 +241,11 @@ include 'header.php';
                 ctx.globalAlpha = 1;
                 drawCoverImage(img);
                 lastDrawnExact = targetExact;
+                lastWasSettled = true;
             }
             return;
         }
+        lastWasSettled = false;
 
         const idxA = Math.min(TOTAL_FRAMES - 1, Math.floor(exactFrame));
         const idxB = Math.min(TOTAL_FRAMES - 1, idxA + 1);

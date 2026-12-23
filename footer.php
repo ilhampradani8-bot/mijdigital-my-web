@@ -2,6 +2,20 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
 <style>
+@font-face {
+  font-family: 'Anallop';
+  src: url('/assets/fonts/Anallop.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anallop';
+  src: url('/assets/fonts/Anallop-Italic.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
 /* Professional Footer Styling */
 .footer-section {
   background-color: #ffffff;
@@ -344,8 +358,8 @@
 
         <!-- Giant Full-Width Sharp Display Wordmark -->
         <div class="w-full overflow-hidden pt-2 sm:pt-4 pb-1 sm:pb-2 select-none pointer-events-none relative z-10">
-            <div class="w-full text-center font-black uppercase tracking-[-0.04em] leading-[0.82] whitespace-nowrap text-black"
-                 style="font-size: 13.8vw; font-family: Arial, Helvetica, sans-serif;">
+            <div class="w-full text-center font-black uppercase tracking-[-0.02em] leading-[0.88] whitespace-nowrap text-black"
+                 style="font-size: 13.8vw; font-family: 'Anallop', Arial, Helvetica, sans-serif;">
                 MIJ DIGITAL
             </div>
         </div>

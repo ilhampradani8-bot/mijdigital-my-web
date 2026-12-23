@@ -13,7 +13,7 @@ include __DIR__ . '/_partials/tool-shell.php';
 
     <section class="max-w-7xl mx-auto px-5 sm:px-6">
         <div class="max-w-3xl mb-8">
-            <h1 class="font-modernica text-3xl sm:text-5xl font-black tracking-tight text-zinc-900 leading-tight mb-3">
+            <h1 class="font-pena-hitam text-3xl sm:text-5xl font-black tracking-tight text-zinc-900 leading-tight mb-3">
                 <span x-show="lang === 'BM'">Validator Data <span class="text-orange-600">LHDN e-Invoice</span></span>
                 <span x-show="lang === 'ENG'" style="display:none;">LHDN <span class="text-orange-600">e-Invoice</span> Data Validator</span>
             </h1>

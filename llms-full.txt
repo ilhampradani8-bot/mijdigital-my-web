@@ -39,8 +39,20 @@ A: 50% deposit before project initiation, remaining 50% upon final verification 
 Q: Are domain and hosting included?
 A: Yes, 1 year of free high-speed cloud hosting and .com/.my domain is included with Personal and Corporate packages.
 
+## Free Client-Side Tools (https://mijdigital.my/tools)
+All 6 tools run 100% locally in the user's browser with zero server file uploads:
+1. Bank Statement Cleaner (/tools/bank-cleaner): Converts Maybank, CIMB, Public Bank, RHB CSV/XLSX/PDF statements into AutoCount & SQL Accounting format.
+2. Mini Reconciliation & Duplicate Checker (/tools/reconcile): Matches invoice lists against bank statements and flags duplicate payments.
+3. Shopee & TikTok Settlement Cleaner (/tools/marketplace-cleaner): Reconciles gross sales, commissions, vouchers, shipping adjustments, and refunds to net bank payout.
+4. LHDN e-Invoice Validator (/tools/einvoice-validator): Validates TIN, SSM/BRN, MSIC, and ISO country codes (MYS) for MyInvois compliance.
+5. Bulk PDF Invoice & Payslip Splitter (/tools/pdf-splitter): Splits multi-page PDFs into individual auto-named PDFs in a ZIP file.
+6. Manual Cost & ROI Calculator (/kira): Estimates annual RM cost of manual workflows and exports a 1-page PDF summary.
+
 ## Contact & Links
 - Website: https://mijdigital.my
+- Contact & Social Channels: https://mijdigital.my/contact
+- Free Accounting & Ops Tools: https://mijdigital.my/tools
+- Free SEO/AEO/GEO Audit: https://mijdigital.my/audit
 - Services: https://mijdigital.my/services
 - Pricing: https://mijdigital.my/pricing
 - Portfolio: https://mijdigital.my/portfolio

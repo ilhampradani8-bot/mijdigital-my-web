@@ -11,7 +11,7 @@ include dirname(__DIR__) . '/header.php';
         <!-- Asymmetric Header Ledger (no eyebrow pill, no pulsing dot) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-zinc-200 items-end">
             <div class="lg:col-span-8">
-                <h1 class="font-modernica text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-900 leading-tight mb-4">
+                <h1 class="font-pena-hitam text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-900 leading-tight mb-4">
                     <span x-show="lang === 'BM'">6 Alat Kerja Untuk <span class="text-orange-600">Finance, Akaun &amp; Operasi</span></span>
                     <span x-show="lang === 'ENG'" style="display:none;">6 Practical Tools For <span class="text-orange-600">Finance, Accounting &amp; Ops</span></span>
                 </h1>

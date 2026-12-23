@@ -287,6 +287,44 @@ echo json_encode([
     padding-top: 1.1rem;
     margin-top: 1.4rem;
 }
+.prophet-reading-shell .prophet-table-wrap {
+    margin: 18px 0 24px;
+    overflow-x: auto;
+    border: 1px solid #d4cfc7;
+    background: #ffffff;
+}
+.prophet-reading-shell .prophet-table-caption {
+    padding: 10px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #3f3b35;
+    background: #f3f0ea;
+    border-bottom: 1px solid #d4cfc7;
+}
+.prophet-reading-shell table.prophet-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+.prophet-reading-shell table.prophet-table th,
+.prophet-reading-shell table.prophet-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e7e3dc;
+    vertical-align: top;
+}
+.prophet-reading-shell table.prophet-table th {
+    background: #faf8f5;
+    color: #1c1917;
+    font-weight: 700;
+    border-bottom: 2px solid #d4cfc7;
+}
+.prophet-reading-shell table.prophet-table tbody tr:last-child td {
+    border-bottom: none;
+}
 .prophet-reading-shell .prophet-section h2 {
     font-family: var(--font-title);
     font-size: 1.55rem;
@@ -464,11 +502,98 @@ echo json_encode([
 
             <div class="prophet-article-body">
                 <?php
+                if (!function_exists('renderProphetInlineText')) {
+                    function renderProphetInlineText($text) {
+                        $safe = htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8');
+                        return preg_replace('/\*\*([^*]+)\*\*/', '<strong>$1</strong>', $safe);
+                    }
+                }
+                if (!function_exists('renderProphetTable')) {
+                    function renderProphetTable($headers, $rows, $caption = '') {
+                        if (empty($headers) && empty($rows)) {
+                            return;
+                        }
+                        echo '<div class="prophet-table-wrap">';
+                        if (is_string($caption) && trim($caption) !== '') {
+                            echo '<div class="prophet-table-caption">' . renderProphetInlineText(trim($caption)) . '</div>';
+                        }
+                        echo '<table class="prophet-table">';
+                        if (!empty($headers) && is_array($headers)) {
+                            echo '<thead><tr>';
+                            foreach ($headers as $h) {
+                                echo '<th>' . renderProphetInlineText($h) . '</th>';
+                            }
+                            echo '</tr></thead>';
+                        }
+                        if (!empty($rows) && is_array($rows)) {
+                            echo '<tbody>';
+                            foreach ($rows as $row) {
+                                if (!is_array($row)) {
+                                    continue;
+                                }
+                                echo '<tr>';
+                                foreach ($row as $cell) {
+                                    echo '<td>' . renderProphetInlineText($cell) . '</td>';
+                                }
+                                echo '</tr>';
+                            }
+                            echo '</tbody>';
+                        }
+                        echo '</table></div>';
+                    }
+                }
+                if (!function_exists('renderProphetTextOrPipeTable')) {
+                    function renderProphetTextOrPipeTable($text) {
+                        $lines = preg_split("/\r\n|\n|\r/", (string)$text);
+                        $buffer = [];
+                        $i = 0;
+                        $n = count($lines);
+                        while ($i < $n) {
+                            $line = trim($lines[$i]);
+                            $next = isset($lines[$i + 1]) ? trim($lines[$i + 1]) : '';
+                            if (strpos($line, '|') !== false && preg_match('/^\|?[\s:\-|\+]+\|?$/', $next) && strpos($next, '-') !== false) {
+                                if (!empty($buffer)) {
+                                    $p = trim(implode("\n", $buffer));
+                                    if ($p !== '') {
+                                        echo '<p>' . renderProphetInlineText($p) . '</p>';
+                                    }
+                                    $buffer = [];
+                                }
+                                $splitRow = function ($raw) {
+                                    $trimmed = trim($raw);
+                                    $trimmed = trim($trimmed, '|');
+                                    return array_map('trim', explode('|', $trimmed));
+                                };
+                                $headers = $splitRow($line);
+                                $i += 2;
+                                $rows = [];
+                                while ($i < $n) {
+                                    $rLine = trim($lines[$i]);
+                                    if ($rLine === '' || strpos($rLine, '|') === false) {
+                                        break;
+                                    }
+                                    $rows[] = $splitRow($rLine);
+                                    $i++;
+                                }
+                                renderProphetTable($headers, $rows);
+                                continue;
+                            }
+                            $buffer[] = $lines[$i];
+                            $i++;
+                        }
+                        if (!empty($buffer)) {
+                            $p = trim(implode("\n", $buffer));
+                            if ($p !== '') {
+                                echo '<p>' . renderProphetInlineText($p) . '</p>';
+                            }
+                        }
+                    }
+                }
                 if (!function_exists('renderProphetParagraph')) {
                     function renderProphetParagraph($para) {
                         $pattern = '/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/';
                         if (!preg_match($pattern, $para)) {
-                            echo '<p>' . htmlspecialchars($para) . '</p>';
+                            renderProphetTextOrPipeTable($para);
                             return;
                         }
                         $parts = preg_split($pattern, $para, -1, PREG_SPLIT_DELIM_CAPTURE);
@@ -476,7 +601,7 @@ echo json_encode([
                         for ($i = 0; $i < count($parts); $i += 3) {
                             $txt = trim($parts[$i] ?? '');
                             if ($txt !== '') {
-                                echo '<p>' . htmlspecialchars($txt) . '</p>';
+                                renderProphetTextOrPipeTable($txt);
                             }
                             if (isset($parts[$i + 2])) {
                                 $code = trim($parts[$i + 2]);
@@ -498,10 +623,20 @@ echo json_encode([
                     </div>
                     <?php endif; ?>
 
+                    <?php if (!empty($sec['table']) && is_array($sec['table'])): ?>
+                    <?php
+                        renderProphetTable(
+                            $sec['table']['headers'] ?? [],
+                            $sec['table']['rows'] ?? [],
+                            $sec['table']['caption'] ?? ''
+                        );
+                    ?>
+                    <?php endif; ?>
+
                     <?php if (!empty($sec['bullets']) && is_array($sec['bullets'])): ?>
                     <ul class="prophet-bullets">
                         <?php foreach ($sec['bullets'] as $b): ?>
-                        <li><strong>&diams;</strong> <?php echo htmlspecialchars($b); ?></li>
+                        <li><strong>&diams;</strong> <?php echo renderProphetInlineText($b); ?></li>
                         <?php endforeach; ?>
                     </ul>
                     <?php endif; ?>

@@ -39,6 +39,14 @@ $sliderArticles = array_slice($sliderArticles, 0, 3);
         <?php foreach ($sliderArticles as $art):
             $bgImg = !empty($art['cover_image']) ? $art['cover_image'] : '/hero.webp';
             $artUrl = '/articles/' . rawurlencode($art['slug']);
+            $pubRaw = $art['published_at'] ?? '';
+            $pubFormatted = '';
+            if (!empty($pubRaw)) {
+                $ts = strtotime($pubRaw);
+                if ($ts !== false) {
+                    $pubFormatted = date('d M Y', $ts);
+                }
+            }
         ?>
         <a href="<?php echo htmlspecialchars($artUrl); ?>"
            class="group bg-white border border-zinc-200 hover:border-orange-700 rounded-xl overflow-hidden flex flex-col justify-between transition">
@@ -53,9 +61,16 @@ $sliderArticles = array_slice($sliderArticles, 0, 3);
                          class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                 </div>
                 <div class="p-5">
-                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-orange-700 mb-2">
-                        <?php echo htmlspecialchars($art['category'] ?? 'SEO'); ?>
-                    </span>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-orange-700">
+                            <?php echo htmlspecialchars($art['category'] ?? 'SEO'); ?>
+                        </span>
+                        <?php if ($pubFormatted !== ''): ?>
+                        <time datetime="<?php echo htmlspecialchars($pubRaw); ?>" class="text-[11px] font-medium text-zinc-600">
+                            <?php echo htmlspecialchars($pubFormatted); ?>
+                        </time>
+                        <?php endif; ?>
+                    </div>
                     <h3 class="font-modernica text-lg font-black text-zinc-900 leading-snug mb-2 line-clamp-2 group-hover:text-orange-700 transition-colors">
                         <?php echo htmlspecialchars($art['title']); ?>
                     </h3>

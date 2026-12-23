@@ -1,4 +1,17 @@
 /* MIJ Digital Tools: Accessible Base Layer (antislop R-03, R-32, R-39) */
+@font-face {
+    font-family: 'PenaHitam';
+    src: url('/assets/fonts/PenaHitam.otf') format('opentype');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+.font-pena-hitam {
+    font-family: 'PenaHitam', 'Outfit', 'Inter', sans-serif !important;
+    font-weight: 400 !important;
+}
+
 .mij-tools-scope a[href],
 .mij-tools-scope button:not(:disabled),
 .mij-tools-scope summary,

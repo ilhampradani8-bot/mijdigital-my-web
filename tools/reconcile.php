@@ -13,7 +13,7 @@ include __DIR__ . '/_partials/tool-shell.php';
 
     <section class="max-w-7xl mx-auto px-5 sm:px-6">
         <div class="max-w-3xl mb-8">
-            <h1 class="font-modernica text-3xl sm:text-5xl font-black tracking-tight text-zinc-900 leading-tight mb-3">
+            <h1 class="font-pena-hitam text-3xl sm:text-5xl font-black tracking-tight text-zinc-900 leading-tight mb-3">
                 <span x-show="lang === 'BM'">Mini Reconciliation &amp; <span class="text-orange-600">Detektor Bayar Ganda</span></span>
                 <span x-show="lang === 'ENG'" style="display:none;">Mini Reconciliation &amp; <span class="text-orange-600">Duplicate Checker</span></span>
             </h1>
