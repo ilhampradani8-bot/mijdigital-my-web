@@ -80,8 +80,7 @@ include 'header.php';
 
             <div class="mb-4 flex items-center"> 
                 <p class="text-orange-600 font-display font-bold tracking-[0.25em] uppercase text-[10px] sm:text-xs flex items-center gap-3">
-                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span x-text="text.hero_badge[lang]">Tentang Saya</span>
+                                        <span x-text="text.hero_badge[lang]">Tentang Saya</span>
                 </p>
             </div>
 
@@ -474,8 +473,7 @@ include 'header.php';
         <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5 text-left" data-aos="fade-up">
             <div>
                 <div class="flex items-center gap-2.5 mb-2">
-                    <span class="w-8 h-[2px] bg-white inline-block"></span>
-                    <span class="text-orange-500 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.testi_badge[lang]">Testimoni</span>
+                                        <span class="text-orange-500 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.testi_badge[lang]">Testimoni</span>
                 </div>
                 <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight leading-tight max-w-3xl" x-text="text.testi_head[lang]">Apa kata mereka tentang website kami.</h2>
             </div>
@@ -732,8 +730,7 @@ include 'header.php';
             <div class="lg:col-span-5 lg:min-h-[80vh] lg:py-24 flex flex-col justify-center text-left" data-aos="fade-right">
                 
                 <div class="flex items-center gap-2.5 mb-3">
-                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.work_badge ? text.work_badge[lang] : 'PORTFOLIO'">PORTFOLIO</span>
+                                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.work_badge ? text.work_badge[lang] : 'PORTFOLIO'">PORTFOLIO</span>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
@@ -780,14 +777,17 @@ include 'header.php';
                     <span x-show="lang === 'ENG'">Scroll-driven 3D storytelling built for product launches and flagship brand pages. Runs smoothly at 1080p with inertial scroll physics and GPU-accelerated rendering.</span>
                     <span x-show="lang === 'BM'" style="display: none;">Penceritaan web 3D berasaskan skrol untuk pelancaran produk dan halaman utama jenama. Paparan 1080p yang lancar dengan fizik skrol inersia dan enjin grafik GPU.</span>
                 </p>
-                <div class="flex flex-wrap items-center gap-3">
+                <div class="flex flex-wrap items-center gap-4">
                     <a href="https://3d.mijdigital.my" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-modernica font-bold text-xs tracking-wider uppercase rounded-md transition focus-visible:outline-2 focus-visible:outline-orange-400 focus-visible:outline-offset-2">
+                       class="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs tracking-[0.15em] uppercase rounded-full border border-white/90 shadow-[6px_6px_14px_#020305,-4px_-4px_12px_#141926] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-300 group whitespace-nowrap active:scale-95 focus-visible:outline-2 focus-visible:outline-orange-400 focus-visible:outline-offset-2">
                         <span x-show="lang === 'ENG'">Open 3D Demo</span>
                         <span x-show="lang === 'BM'" style="display: none;">Buka Demo 3D</span>
+                        <svg class="w-4 h-4 text-orange-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
                     </a>
                     <a href="/portfolio"
-                       class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-zinc-600 hover:border-white text-white font-modernica font-bold text-xs tracking-wider uppercase rounded-md transition focus-visible:outline-2 focus-visible:outline-orange-400 focus-visible:outline-offset-2">
+                       class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-[#10141e] hover:bg-[#161c2a] text-white hover:text-orange-400 font-modernica font-bold text-xs tracking-[0.15em] uppercase rounded-full border border-white/10 shadow-[6px_6px_14px_#020305,-4px_-4px_12px_#192030] hover:shadow-[inset_3px_3px_6px_#05070b,inset_-3px_-3px_6px_#1a2233] transition-all duration-300 whitespace-nowrap active:scale-95 focus-visible:outline-2 focus-visible:outline-orange-400 focus-visible:outline-offset-2">
                         <span x-show="lang === 'ENG'">View Portfolio</span>
                         <span x-show="lang === 'BM'" style="display: none;">Lihat Portfolio</span>
                     </a>
@@ -822,8 +822,7 @@ include 'header.php';
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14" data-aos="fade-up">
             <div>
                 <div class="inline-flex items-center gap-2.5 mb-3">
-                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.nav_services ? text.nav_services[lang] : 'Services'">Services</span>
+                                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.nav_services ? text.nav_services[lang] : 'Services'">Services</span>
                 </div>
                 <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-tight">
                     <span x-show="lang === 'ENG'">3 Core <span class="text-orange-600">Digital Solutions</span></span>
@@ -1112,13 +1111,11 @@ include 'header.php';
             <!-- Header -->
             <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14" data-aos="fade-up">
                 <div class="inline-flex items-center gap-2.5 mb-3">
-                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
+                                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
                         <span x-show="lang === 'ENG'">The Design Difference</span>
                         <span x-show="lang === 'BM'" style="display: none;">Perbezaan Rekaan</span>
                     </span>
-                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                </div>
+                                    </div>
                 <h2 class="font-modernica text-xl sm:text-3xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-tight mb-3">
                     <span class="relative inline-block text-gray-400 px-1">
                         <span x-show="lang === 'ENG'">Old Template</span>
@@ -1197,8 +1194,7 @@ include 'header.php';
                 <!-- Left: Text + Price Button -->
                 <div class="lg:col-span-5 lg:min-h-[80vh] lg:py-24 flex flex-col justify-center text-left" data-aos="fade-right">
                     <div class="flex items-center gap-2.5 mb-3">
-                        <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
+                                                <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.price_badge ? text.price_badge[lang] : 'Price List'">Price List</span>
                     </div>
 
                     <h2 class="font-modernica text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 uppercase tracking-tight leading-none mb-4">
@@ -1242,8 +1238,7 @@ include 'header.php';
         <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="max-w-3xl mb-8 sm:mb-10" data-aos="fade-up">
                     <div class="flex items-center gap-2.5 mb-3">
-                        <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
+                                                <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
                             <span x-show="lang === 'ENG'">FREE SEO · AEO · GEO AUDIT</span>
                             <span x-show="lang === 'BM'">SEO GRATIS · AEO · AUDIT GEO</span>
                         </span>
@@ -1310,8 +1305,7 @@ include 'header.php';
     <section id="our-client" class="pt-20 pb-8 bg-[#eee] border-t border-gray-200 overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 mb-4">
             <div class="flex items-center gap-2.5 mb-2">
-                <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
+                                <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
                     <span x-show="lang === 'ENG'">Clients</span>
                     <span x-show="lang === 'BM'" style="display: none;">Klien</span>
                 </span>
@@ -1463,8 +1457,7 @@ include 'header.php';
             <!-- Left-Aligned Section Header -->
             <div class="text-left mb-8" data-aos="fade-right">
                 <div class="flex items-center gap-2.5 mb-2">
-                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.faq_head ? text.faq_head[lang] : 'FAQ'">FAQ</span>
+                                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.faq_head ? text.faq_head[lang] : 'FAQ'">FAQ</span>
                 </div>
                 <h2 class="font-modernica text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tight leading-none">
                     <span x-show="lang === 'ENG'">FREQUENTLY <span class="text-orange-600">ASKED</span></span>
@@ -1552,8 +1545,7 @@ include 'header.php';
             <!-- Left Column: Title, Subtitle, WhatsApp Capsule Input & Action Buttons -->
             <div class="lg:col-span-6 lg:min-h-[78vh] lg:py-20 flex flex-col justify-center text-left" data-aos="fade-right">
                 <div class="flex items-center gap-2.5 mb-3">
-                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.footer_head ? text.footer_head[lang] : 'READY TO LAUNCH?'">READY TO LAUNCH?</span>
+                                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase" x-text="text.footer_head ? text.footer_head[lang] : 'READY TO LAUNCH?'">READY TO LAUNCH?</span>
                 </div>
                 
                 <h2 class="font-modernica text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 uppercase tracking-tight leading-none mb-4">
@@ -1591,10 +1583,10 @@ include 'header.php';
                         <span class="tracking-wider uppercase" x-text="text?.btn_wa?.[lang] || (lang === 'BM' ? 'WhatsApp Sekarang' : 'WhatsApp Now')">WhatsApp Now</span>
                     </a>
                     
-                    <a href="mailto:info@mijdigital.my" 
+                    <a href="/contact"
                        class="inline-flex items-center justify-center gap-3 bg-white border-2 border-gray-200 text-gray-900 font-bold text-sm sm:text-base px-8 py-4 rounded-full hover:bg-gray-100 hover:border-gray-300 transition shadow-sm transform hover:-translate-y-0.5 active:scale-95 w-full sm:w-auto">
                         <svg class="w-5 h-5 text-orange-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                        <span x-text="text?.btn_contact?.[lang] || (lang === 'BM' ? 'Hubungi Saya' : 'Contact Me')">Contact Me</span>
+                        <span x-text="text?.btn_contact?.[lang] || (lang === 'BM' ? 'Halaman Hubungi' : 'Contact Page')">Contact Page</span>
                     </a>
                 </div>
             </div>
@@ -1619,8 +1611,7 @@ include 'header.php';
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10" data-aos="fade-up">
             <div>
                 <div class="flex items-center gap-2.5 mb-3">
-                    <span class="w-8 h-[2px] bg-orange-600 inline-block"></span>
-                    <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
+                                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
                         <span x-show="lang === 'ENG'">Social Media &middot; Business Credibility</span>
                         <span x-show="lang === 'BM'" style="display: none;">Media Sosial &middot; Kredibiliti Perniagaan</span>
                     </span>
@@ -1636,82 +1627,15 @@ include 'header.php';
             </p>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" data-aos="fade-up">
-            <a href="https://www.threads.com/@mijdigital.my" target="_blank" rel="noopener noreferrer"
-               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-black shadow-sm hover:shadow-lg transition-all duration-300">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-black text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
-                    <i class="fa-solid fa-at"></i>
-                </div>
-                <div class="min-w-0">
-                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">Threads</div>
-                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">@mijdigital.my</div>
-                </div>
-            </a>
+        <?php
+        include __DIR__ . '/includes/social-channels.php';
+        render_social_channels(false);
+        ?>
 
-            <a href="https://www.facebook.com/profile.php?id=61585014656403" target="_blank" rel="noopener noreferrer"
-               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-[#1877F2] shadow-sm hover:shadow-lg transition-all duration-300">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white border border-gray-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
-                    <img src="/assets/fb-logo.webp" alt="Facebook" width="44" height="44" loading="lazy" class="w-full h-full object-cover">
-                </div>
-                <div class="min-w-0">
-                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">Facebook Page</div>
-                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">MIJ Digital</div>
-                </div>
-            </a>
-
-            <a href="https://www.youtube.com/channel/UC5TjxMZDzCNqrgoaJs2qHkA" target="_blank" rel="noopener noreferrer"
-               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-[#FF0000] shadow-sm hover:shadow-lg transition-all duration-300">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FF0000] text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
-                    <i class="fab fa-youtube"></i>
-                </div>
-                <div class="min-w-0">
-                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">YouTube</div>
-                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">MIJ Digital</div>
-                </div>
-            </a>
-
-            <a href="https://www.instagram.com/mijdigital2026/" target="_blank" rel="noopener noreferrer"
-               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-[#E4405F] shadow-sm hover:shadow-lg transition-all duration-300">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
-                    <i class="fab fa-instagram"></i>
-                </div>
-                <div class="min-w-0">
-                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">Instagram</div>
-                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">@mijdigital2026</div>
-                </div>
-            </a>
-
-            <a href="https://share.google/6m5qfy7g6bOgKh0IL" target="_blank" rel="noopener noreferrer"
-               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-orange-600 shadow-sm hover:shadow-lg transition-all duration-300">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white border border-gray-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
-                    <img src="/assets/gbp-logo.webp" alt="Google Business Profile" width="44" height="44" loading="lazy" class="w-full h-full object-cover">
-                </div>
-                <div class="min-w-0">
-                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">Google Business</div>
-                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">MIJ Digital ENT</div>
-                </div>
-            </a>
-
-            <a href="https://www.tiktok.com/@mijdigital.my" target="_blank" rel="noopener noreferrer"
-               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-black shadow-sm hover:shadow-lg transition-all duration-300">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-black text-white flex items-center justify-center shrink-0 text-sm sm:text-lg group-hover:scale-105 transition">
-                    <i class="fab fa-tiktok"></i>
-                </div>
-                <div class="min-w-0">
-                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">TikTok</div>
-                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">@mijdigital.my</div>
-                </div>
-            </a>
-
-            <a href="https://x.com/systemmij" target="_blank" rel="noopener noreferrer"
-               class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-gray-50 hover:bg-white border border-gray-200 hover:border-black shadow-sm hover:shadow-lg transition-all duration-300">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-black border border-gray-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
-                    <img src="/assets/x-logo.webp" alt="X" width="44" height="44" loading="lazy" class="w-full h-full object-cover">
-                </div>
-                <div class="min-w-0">
-                    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">X</div>
-                    <div class="font-bold text-xs sm:text-base text-gray-900 truncate">@systemmij</div>
-                </div>
+        <div class="mt-8 flex justify-start" data-aos="fade-up">
+            <a href="/contact#saluran-sosial" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-modernica font-bold text-xs uppercase tracking-wider rounded-md transition">
+                <span x-show="lang === 'BM'">Lihat Semua Saluran di Halaman Contact</span>
+                <span x-show="lang === 'ENG'" style="display: none;">View All Channels on Contact Page</span>
             </a>
         </div>
     </div>

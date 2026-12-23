@@ -803,6 +803,7 @@ $is_services = ($current_page == 'services.php' || $current_page == 'services');
 $is_portfolio = ($current_page == 'portfolio.php' || $current_page == 'portfolio');
 $is_pricing = ($current_page == 'pricing.php' || $current_page == 'pricing');
 $is_faq = ($current_page == 'faq.php' || $current_page == 'faq');
+$is_contact = ($current_page == 'contact.php' || $current_page == 'contact');
 $is_audit = ($current_page == 'audit.php' || $current_page == 'audit');
 $is_articles = ($current_page == 'articles.php' || $current_page == 'articles' || $current_page == 'article.php' || $current_page == 'article');
 ?>
@@ -927,7 +928,7 @@ $is_articles = ($current_page == 'articles.php' || $current_page == 'articles' |
                                     <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
                                     <span x-text="text.nav_faq ? text.nav_faq[lang] : 'FAQ'">FAQ</span>
                                 </a>
-                                <a href="/#ready-to-launch" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
+                                <a href="/contact" @click="openHome = false" class="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-600/90 transition text-gray-200 hover:text-white group/item">
                                     <svg class="w-4 h-4 text-orange-400 group-hover/item:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
                                     <span x-text="text.nav_contact ? text.nav_contact[lang] : 'Contact Us'">Contact Us</span>
                                 </a>
@@ -1026,9 +1027,10 @@ $is_articles = ($current_page == 'articles.php' || $current_page == 'articles' |
                         </div>
                     </div>
 
-                    <a href="https://wa.me/601155886905" target="_blank" class="bg-orange-600 text-white font-bold text-xs px-4 py-2 rounded-full shadow-lg hover:bg-orange-500 transition transform hover:scale-105 flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.991c-.001 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></path></svg>
-                        <span x-text="text.nav_chat[lang]">Chat</span>
+                    <a href="/contact" class="bg-orange-600 text-white font-bold text-xs px-4 py-2 rounded-full shadow-lg hover:bg-orange-500 transition transform hover:scale-105 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                        <span x-show="lang === 'ENG'">Contact</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Contact</span>
                     </a>
                 </div>
 
@@ -1188,6 +1190,12 @@ $is_articles = ($current_page == 'articles.php' || $current_page == 'articles' |
                 <dd>
                     <a href="/faq" @click="mobileMenu = false" class="makisu-link <?php echo $is_faq ? 'bg-orange-600/90 text-white' : ''; ?>">
                         <span x-text="text.nav_faq[lang]">FAQ</span>
+                        <span class="text-orange-400 text-xs">→</span>
+                    </a>
+                </dd>
+                <dd>
+                    <a href="/contact" @click="mobileMenu = false" class="makisu-link <?php echo $is_contact ? 'bg-orange-600/90 text-white' : ''; ?>">
+                        <span x-text="text.nav_contact ? text.nav_contact[lang] : 'Contact Us'">Contact Us</span>
                         <span class="text-orange-400 text-xs">→</span>
                     </a>
                 </dd>
