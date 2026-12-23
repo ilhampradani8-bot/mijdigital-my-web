@@ -1,11 +1,6 @@
 <?php
-if (!function_exists('render_social_channels')) {
-    /**
-     * Render MIJ Digital ENT verified social channels.
-     *
-     * @param bool $showAll True on /contact (all channels), false on Home (main accounts only).
-     */
-    function render_social_channels($showAll = true) {
+if (!function_exists('get_social_channels_data')) {
+    function get_social_channels_data() {
         $main = [
             [
                 'url' => 'https://www.threads.com/@mijdigital.my',
@@ -112,7 +107,26 @@ if (!function_exists('render_social_channels')) {
             ],
         ];
 
-        $items = $showAll ? array_merge($main, $extra) : $main;
+        return ['main' => $main, 'extra' => $extra];
+    }
+}
+
+if (!function_exists('get_social_channels_count')) {
+    function get_social_channels_count() {
+        $data = get_social_channels_data();
+        return count($data['main']) + count($data['extra']);
+    }
+}
+
+if (!function_exists('render_social_channels')) {
+    /**
+     * Render MIJ Digital ENT verified social channels.
+     *
+     * @param bool $showAll True on /contact (all channels), false on Home (main accounts only).
+     */
+    function render_social_channels($showAll = true) {
+        $data = get_social_channels_data();
+        $items = $showAll ? array_merge($data['main'], $data['extra']) : $data['main'];
         ?>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <?php foreach ($items as $ch):

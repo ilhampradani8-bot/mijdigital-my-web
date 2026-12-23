@@ -37,56 +37,85 @@ include __DIR__ . '/includes/social-channels.php';
         <!-- Direct Contact & Address Only -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
             <div class="lg:col-span-7 bg-[#09090b] text-white rounded-xl p-6 sm:p-8 border border-zinc-800">
-                <p class="text-xs font-bold uppercase tracking-wider text-orange-400 mb-2">Saluran Terus</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-orange-400 mb-2">
+                    <span x-show="lang === 'BM'">Saluran Terus</span>
+                    <span x-show="lang === 'ENG'" style="display: none;">Direct Channels</span>
+                </p>
                 <h2 class="font-modernica text-2xl font-black mb-6">MIJ Digital ENT</h2>
 
                 <dl class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
                     <div class="border-b border-zinc-800 pb-4">
-                        <dt class="text-xs text-zinc-400 mb-1">Emel Rasmi</dt>
+                        <dt class="text-xs text-zinc-400 mb-1">
+                            <span x-show="lang === 'BM'">Emel Rasmi</span>
+                            <span x-show="lang === 'ENG'" style="display: none;">Official Email</span>
+                        </dt>
                         <dd><a href="mailto:info@mijdigital.my" class="font-semibold text-white hover:text-orange-400 underline-offset-4 hover:underline">info@mijdigital.my</a></dd>
                     </div>
                     <div class="border-b border-zinc-800 pb-4">
-                        <dt class="text-xs text-zinc-400 mb-1">Telefon &amp; WhatsApp</dt>
+                        <dt class="text-xs text-zinc-400 mb-1">
+                            <span x-show="lang === 'BM'">Telefon &amp; WhatsApp</span>
+                            <span x-show="lang === 'ENG'" style="display: none;">Phone &amp; WhatsApp</span>
+                        </dt>
                         <dd><a href="https://wa.me/601155886905" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-orange-400 underline-offset-4 hover:underline">+6011-5588 6905</a></dd>
                     </div>
                     <div class="border-b sm:border-b-0 border-zinc-800 pb-4 sm:pb-0">
-                        <dt class="text-xs text-zinc-400 mb-1">Waktu Operasi</dt>
-                        <dd class="text-zinc-200">Isnin hingga Jumaat, 9:00 AM - 6:00 PM (MYT)</dd>
+                        <dt class="text-xs text-zinc-400 mb-1">
+                            <span x-show="lang === 'BM'">Waktu Operasi</span>
+                            <span x-show="lang === 'ENG'" style="display: none;">Operating Hours</span>
+                        </dt>
+                        <dd class="text-zinc-200">
+                            <span x-show="lang === 'BM'">Isnin hingga Jumaat, 9:00 AM - 6:00 PM (MYT)</span>
+                            <span x-show="lang === 'ENG'" style="display: none;">Monday to Friday, 9:00 AM - 6:00 PM (MYT)</span>
+                        </dd>
                     </div>
                     <div>
-                        <dt class="text-xs text-zinc-400 mb-1">Liputan &amp; Lokasi</dt>
-                        <dd class="text-zinc-200">Johor Bahru, Kuala Lumpur, Selangor &amp; Seluruh Malaysia</dd>
+                        <dt class="text-xs text-zinc-400 mb-1">
+                            <span x-show="lang === 'BM'">Liputan &amp; Lokasi</span>
+                            <span x-show="lang === 'ENG'" style="display: none;">Coverage &amp; Location</span>
+                        </dt>
+                        <dd class="text-zinc-200">
+                            <span x-show="lang === 'BM'">Johor Bahru, Kuala Lumpur, Selangor &amp; Seluruh Malaysia</span>
+                            <span x-show="lang === 'ENG'" style="display: none;">Johor Bahru, Kuala Lumpur, Selangor &amp; All of Malaysia</span>
+                        </dd>
                     </div>
                 </dl>
 
                 <div class="mt-7 pt-6 border-t border-zinc-800 flex flex-wrap gap-3">
                     <a href="https://wa.me/601155886905" target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-modernica font-bold text-xs uppercase tracking-wider rounded-md transition">
-                        WhatsApp Sekarang
+                        <span x-show="lang === 'BM'">WhatsApp Sekarang</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">WhatsApp Now</span>
                     </a>
                     <a href="mailto:info@mijdigital.my"
                        class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-modernica font-bold text-xs uppercase tracking-wider rounded-md border border-zinc-700 transition">
-                        Hantar Emel
+                        <span x-show="lang === 'BM'">Hantar Emel</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Send Email</span>
                     </a>
                 </div>
             </div>
 
             <div class="lg:col-span-5 bg-zinc-50 border border-zinc-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-wider text-orange-700 mb-2">Lokasi &amp; Profil Perniagaan</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-orange-700 mb-2">
+                        <span x-show="lang === 'BM'">Lokasi &amp; Profil Perniagaan</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Location &amp; Business Profile</span>
+                    </p>
                     <h2 class="font-modernica text-xl font-black text-zinc-900 mb-2">Google Business Profile</h2>
                     <p class="text-sm text-zinc-600 leading-relaxed mb-6">
-                        Semak profil perniagaan berdaftar MIJ Digital ENT, ulasan pelanggan, dan pautan rasmi kami di Google.
+                        <span x-show="lang === 'BM'">Semak profil perniagaan berdaftar MIJ Digital ENT, ulasan pelanggan, dan pautan rasmi kami di Google.</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">View MIJ Digital ENT's verified business profile, client reviews, and official links on Google.</span>
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-3">
                     <a href="https://share.google/6m5qfy7g6bOgKh0IL" target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold uppercase tracking-wider rounded-md transition">
-                        Buka Google Business Profile
+                        <span x-show="lang === 'BM'">Buka Google Business Profile</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Open Google Business Profile</span>
                     </a>
                     <a href="/tools"
                        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-bold uppercase tracking-wider rounded-md border border-zinc-300 transition">
-                        Tools Akuntansi
+                        <span x-show="lang === 'BM'">Tools Akuntansi</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Accounting Tools</span>
                     </a>
                 </div>
             </div>

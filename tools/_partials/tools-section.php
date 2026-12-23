@@ -33,27 +33,42 @@
                 <div class="py-10 lg:py-16 flex-1 flex flex-col justify-center items-start text-left">
                     <p class="text-xs font-semibold text-orange-700 mb-2">01 &bull; Maybank, CIMB, PBB, RHB</p>
                     <h3 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">Bank Statement Cleaner</h3>
-                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">Tukar mutasi bank CSV, Excel, atau PDF ke format AutoCount dan SQL Accounting secara automatik.</p>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">
+                        <span x-show="lang === 'BM'">Tukar mutasi bank CSV, Excel, atau PDF ke format AutoCount dan SQL Accounting secara automatik.</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Convert bank CSV, Excel, or PDF statements into AutoCount and SQL Accounting import format automatically.</span>
+                    </p>
                     <a href="/tools/bank-cleaner" class="inline-flex items-center min-h-[44px] text-sm font-bold text-orange-700 hover:text-orange-800 underline-offset-4 hover:underline">
-                        Buka Bank Cleaner &rarr;
+                        <span x-show="lang === 'BM'">Buka Bank Cleaner &rarr;</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Open Bank Cleaner &rarr;</span>
                     </a>
                 </div>
 
                 <div class="py-10 lg:py-16 flex-1 flex flex-col justify-center items-start text-left">
-                    <p class="text-xs font-semibold text-orange-700 mb-2">02 &bull; Invois vs Penyata Bank</p>
+                    <p class="text-xs font-semibold text-orange-700 mb-2">
+                        <span x-show="lang === 'BM'">02 &bull; Invois vs Penyata Bank</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">02 &bull; Invoices vs Bank Statement</span>
+                    </p>
                     <h3 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">Mini Reconciliation</h3>
-                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">Kesan invois belum masuk bank serta amaran bayaran ganda dalam beberapa saat.</p>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">
+                        <span x-show="lang === 'BM'">Kesan invois belum masuk bank serta amaran bayaran ganda dalam beberapa saat.</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Spot unpaid invoices and potential duplicate payments in seconds.</span>
+                    </p>
                     <a href="/tools/reconcile" class="inline-flex items-center min-h-[44px] text-sm font-bold text-orange-700 hover:text-orange-800 underline-offset-4 hover:underline">
-                        Buka Reconciliation &rarr;
+                        <span x-show="lang === 'BM'">Buka Reconciliation &rarr;</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Open Reconciliation &rarr;</span>
                     </a>
                 </div>
 
                 <div class="py-10 lg:py-16 flex-1 flex flex-col justify-center items-start text-left">
                     <p class="text-xs font-semibold text-orange-700 mb-2">03 &bull; Shopee &amp; TikTok Shop</p>
                     <h3 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">Settlement Cleaner</h3>
-                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">Pecahkan jualan kotor, komisen, baucar, pos, dan pulangan menyamai duit masuk bank.</p>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">
+                        <span x-show="lang === 'BM'">Pecahkan jualan kotor, komisen, baucar, pos, dan pulangan menyamai duit masuk bank.</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Break down gross sales, fees, vouchers, shipping, and refunds to match your bank payout.</span>
+                    </p>
                     <a href="/tools/marketplace-cleaner" class="inline-flex items-center min-h-[44px] text-sm font-bold text-orange-700 hover:text-orange-800 underline-offset-4 hover:underline">
-                        Buka Settlement Cleaner &rarr;
+                        <span x-show="lang === 'BM'">Buka Settlement Cleaner &rarr;</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Open Settlement Cleaner &rarr;</span>
                     </a>
                 </div>
             </div>
@@ -74,28 +89,49 @@
             <div class="lg:col-span-4 flex flex-col justify-between divide-y divide-zinc-200 order-3">
                 <div class="py-10 lg:py-16 flex-1 flex flex-col justify-center items-start lg:items-end lg:text-right">
                     <p class="text-xs font-semibold text-orange-700 mb-2">04 &bull; LHDN MyInvois</p>
-                    <h3 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">Validator Data e-Invoice</h3>
-                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">Semak format TIN, SSM/BRN, MSIC, dan kod negara MYS sebelum muat naik.</p>
+                    <h3 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">
+                        <span x-show="lang === 'BM'">Validator Data e-Invoice</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">LHDN e-Invoice Validator</span>
+                    </h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">
+                        <span x-show="lang === 'BM'">Semak format TIN, SSM/BRN, MSIC, dan kod negara MYS sebelum muat naik.</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Check TIN, SSM/BRN, MSIC, and MYS country codes before uploading to MyInvois.</span>
+                    </p>
                     <a href="/tools/einvoice-validator" class="inline-flex items-center min-h-[44px] text-sm font-bold text-orange-700 hover:text-orange-800 underline-offset-4 hover:underline">
-                        Buka LHDN Validator &rarr;
+                        <span x-show="lang === 'BM'">Buka LHDN Validator &rarr;</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Open LHDN Validator &rarr;</span>
                     </a>
                 </div>
 
                 <div class="py-10 lg:py-16 flex-1 flex flex-col justify-center items-start lg:items-end lg:text-right">
                     <p class="text-xs font-semibold text-orange-700 mb-2">05 &bull; Admin &amp; HR</p>
                     <h3 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">Bulk PDF Splitter (.ZIP)</h3>
-                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">Potong PDF pukal invois atau slip gaji dan namakan fail secara automatik.</p>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">
+                        <span x-show="lang === 'BM'">Potong PDF pukal invois atau slip gaji dan namakan fail secara automatik.</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Split bulk invoice or payslip PDFs and auto-name each file inside a ZIP.</span>
+                    </p>
                     <a href="/tools/pdf-splitter" class="inline-flex items-center min-h-[44px] text-sm font-bold text-orange-700 hover:text-orange-800 underline-offset-4 hover:underline">
-                        Buka PDF Splitter &rarr;
+                        <span x-show="lang === 'BM'">Buka PDF Splitter &rarr;</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Open PDF Splitter &rarr;</span>
                     </a>
                 </div>
 
                 <div class="py-10 lg:py-16 flex-1 flex flex-col justify-center items-start lg:items-end lg:text-right">
-                    <p class="text-xs font-semibold text-orange-700 mb-2">06 &bull; Untuk Pengurusan (/kira)</p>
-                    <h3 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">Kalkulator Kos Manual</h3>
-                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">Kira kebocoran RM setahun dan muat turun ringkasan PDF 1 halaman.</p>
+                    <p class="text-xs font-semibold text-orange-700 mb-2">
+                        <span x-show="lang === 'BM'">06 &bull; Untuk Pengurusan (/kira)</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">06 &bull; For Management (/kira)</span>
+                    </p>
+                    <h3 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">
+                        <span x-show="lang === 'BM'">Kalkulator Kos Manual</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Manual Cost &amp; ROI Calculator</span>
+                    </h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">
+                        <span x-show="lang === 'BM'">Kira kebocoran RM setahun dan muat turun ringkasan PDF 1 halaman.</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Calculate annual RM leakage and download a 1-page management PDF summary.</span>
+                    </p>
                     <a href="/kira" class="inline-flex items-center min-h-[44px] text-sm font-bold text-orange-700 hover:text-orange-800 underline-offset-4 hover:underline">
-                        Buka Kalkulator (/kira) &rarr;
+                        <span x-show="lang === 'BM'">Buka Kalkulator (/kira) &rarr;</span>
+                        <span x-show="lang === 'ENG'" style="display: none;">Open Calculator (/kira) &rarr;</span>
                     </a>
                 </div>
             </div>

@@ -1231,14 +1231,139 @@ include 'header.php';
         </div>
     </section>
 
-    <!-- Free SEO, AEO & GEO Audit Promo Section (White + Full-Width Mobile) -->
-    <section id="audit-promo" class="py-16 sm:py-20 bg-white text-gray-900 border-t border-gray-200/80 relative overflow-hidden">
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-orange-500/15 blur-[130px] rounded-full pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-400/15 blur-[120px] rounded-full pointer-events-none"></div>
+    <!-- The Leader Section -->
+    <section id="the-leader" class="py-16 sm:py-24 bg-zinc-50 text-zinc-900 border-t border-zinc-200">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div class="lg:col-span-5 flex justify-center lg:justify-start">
+                    <div class="w-full max-w-[360px] sm:max-w-[420px] rounded-xl overflow-hidden border border-zinc-200 bg-[#FFFBF5]">
+                        <picture>
+                            <source srcset="/hero.webp" type="image/webp">
+                            <img src="/hero.jpg"
+                                 alt="Ikhwan Jamal, Founder MIJ Digital ENT"
+                                 width="900"
+                                 height="1200"
+                                 loading="lazy"
+                                 decoding="async"
+                                 class="w-full h-auto object-cover object-top block select-none">
+                        </picture>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 text-left">
+                    <p class="text-xs font-bold uppercase tracking-wider text-orange-700 mb-2">THE LEADER</p>
+                    <h2 class="font-modernica text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 uppercase tracking-tight leading-tight mb-4">
+                        Ikhwan Jamal
+                    </h2>
+                    <p class="text-sm sm:text-base font-semibold text-zinc-800 mb-4">
+                        <span x-show="lang === 'ENG'">Founder of MIJ Digital ENT &amp; Senior Lecturer (UTM)</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Pengasas MIJ Digital ENT &amp; Pensyarah Kanan (UTM)</span>
+                    </p>
+                    <p class="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-xl mb-7">
+                        <span x-show="lang === 'ENG'">Leading custom web architecture, business system engineering, and practical AI-assisted workflows built from scratch for Malaysian professionals and SMEs.</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Memimpin pembinaan laman web khas, kejuruteraan sistem perniagaan, dan aliran kerja digital yang dibina dari kosong untuk usahawan serta PKS di Malaysia.</span>
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="/contact"
+                           class="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-7 py-3.5 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs tracking-[0.15em] uppercase rounded-full border border-white/90 shadow-[6px_6px_14px_#d1d5db,-6px_-6px_14px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-300 group whitespace-nowrap active:scale-95">
+                            <span x-show="lang === 'ENG'">Contact MIJ Digital</span>
+                            <span x-show="lang === 'BM'" style="display: none;">Hubungi MIJ Digital</span>
+                            <svg class="w-4 h-4 text-orange-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                        <a href="https://people.utm.my/ikhwanjamal" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 text-xs font-bold uppercase tracking-wider text-orange-700 hover:text-orange-800 underline-offset-4 hover:underline">
+                            <span x-show="lang === 'ENG'">Academic Profile (UTM)</span>
+                            <span x-show="lang === 'BM'" style="display: none;">Profil Akademik (UTM)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Engineering Squad (Sticky Left + Text-Only Vertical Scroll Right, No Cards) -->
+            <div id="the-team" class="mt-14 pt-12 border-t border-zinc-200 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                <div class="lg:col-span-6 lg:sticky lg:top-[22vh] text-left">
+                    <p class="text-xs font-bold uppercase tracking-wider text-orange-700 mb-2">Core Engineering Squad</p>
+                    <h3 class="font-modernica text-2xl sm:text-3xl lg:text-4xl font-black text-zinc-900 uppercase tracking-tight leading-tight mb-4">
+                        <span x-show="lang === 'ENG'">Meet Our Teams</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Kenali Pasukan Kami</span>
+                    </h3>
+                    <p class="text-sm sm:text-base text-zinc-700 leading-relaxed mb-4 max-w-lg">
+                        <span x-show="lang === 'ENG'">Meet our dedicated Johor Bahru team of architects, developers, designers, and engineers. Every project reflects deep technical craftsmanship, fast speed, and reliable local support.</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Pasukan khusus kami di Johor Bahru terdiri daripada arkitek sistem, pembangun, pereka, dan jurutera. Setiap projek dibina dengan ketelitian teknikal, kelajuan tinggi, dan sokongan tempatan yang boleh dipercayai.</span>
+                    </p>
+                    <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
+                        <span x-show="lang === 'ENG'">Every digital platform, booking engine, AI workflow, and custom web app is engineered 100% in-house. No overseas outsourcing, no fragile templates, just clean, high-performance architecture built for ambitious brands across Malaysia.</span>
+                        <span x-show="lang === 'BM'" style="display: none;">Setiap platform digital, enjin tempahan, aliran kerja AI, dan aplikasi web khas dibangunkan 100% secara dalaman. Tiada penyumberan luar ke luar negara dan tiada template rapuh, hanya seni bina bersih berprestasi tinggi untuk jenama di seluruh Malaysia.</span>
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 divide-y divide-zinc-200">
+                    <div class="py-12 lg:py-16">
+                        <p class="text-xs font-bold uppercase tracking-wider text-orange-700 mb-2">01 &bull; In-House</p>
+                        <h4 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">Systems Architects</h4>
+                        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                            <span x-show="lang === 'ENG'">Database modeling, API contracts, and scalable cloud structure.</span>
+                            <span x-show="lang === 'BM'" style="display: none;">Rekabentuk pangkalan data, kontrak API, dan struktur sistem berskala.</span>
+                        </p>
+                    </div>
+
+                    <div class="py-12 lg:py-16">
+                        <p class="text-xs font-bold uppercase tracking-wider text-orange-700 mb-2">02 &bull; Johor Bahru</p>
+                        <h4 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">Full-Stack Developers</h4>
+                        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                            <span x-show="lang === 'ENG'">Custom booking engines, business portals, and AI workflow integration.</span>
+                            <span x-show="lang === 'BM'" style="display: none;">Enjin tempahan khas, portal perniagaan, dan integrasi aliran kerja AI.</span>
+                        </p>
+                    </div>
+
+                    <div class="py-12 lg:py-16">
+                        <p class="text-xs font-bold uppercase tracking-wider text-orange-700 mb-2">03 &bull; Zero Templates</p>
+                        <h4 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">UI/UX Designers</h4>
+                        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                            <span x-show="lang === 'ENG'">Bespoke interfaces built for clarity, mobile speed, and conversion.</span>
+                            <span x-show="lang === 'BM'" style="display: none;">Antaramuka khas yang jelas, pantas di telefon pintar, dan mesra pengguna.</span>
+                        </p>
+                    </div>
+
+                    <div class="py-12 lg:py-16">
+                        <p class="text-xs font-bold uppercase tracking-wider text-orange-700 mb-2">04 &bull; Local Support</p>
+                        <h4 class="font-modernica text-xl sm:text-2xl font-black text-zinc-900 mb-2">QA &amp; Support Engineers</h4>
+                        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                            <span x-show="lang === 'ENG'">Direct local maintenance, security hardening, and post-launch care.</span>
+                            <span x-show="lang === 'BM'" style="display: none;">Penyelenggaraan tempatan terus, keselamatan sistem, dan sokongan selepas pelancaran.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free SEO, AEO & GEO Audit Promo Section (Alternating Auto-Rotate + Hover-to-Select) -->
+    <section id="audit-promo" class="py-16 sm:py-20 bg-white text-gray-900 border-t border-gray-200/80 relative overflow-hidden"
+             x-data="{
+                active: 0,
+                paused: false,
+                timer: null,
+                items: [
+                    { src: '/assets/seo.webp', alt: 'Apa itu SEO', tag: '01 · SEO', title: 'Search Engine Optimization' },
+                    { src: '/assets/aeo.webp', alt: 'Apa itu AEO', tag: '02 · AEO', title: 'Answer Engine Optimization' },
+                    { src: '/assets/geo.webp', alt: 'Apa itu GEO', tag: '03 · GEO', title: 'Generative Engine Optimization' }
+                ],
+                startCycle() {
+                    if (this.timer) clearInterval(this.timer);
+                    this.timer = setInterval(() => {
+                        if (!this.paused) this.active = (this.active + 1) % 3;
+                    }, 4000);
+                }
+             }"
+             x-init="startCycle()">
         <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="max-w-3xl mb-8 sm:mb-10" data-aos="fade-up">
+            <div class="max-w-3xl mb-8 sm:mb-10">
                     <div class="flex items-center gap-2.5 mb-3">
-                                                <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
+                        <span class="text-orange-600 font-bold tracking-[0.25em] text-xs uppercase">
                             <span x-show="lang === 'ENG'">FREE SEO · AEO · GEO AUDIT</span>
                             <span x-show="lang === 'BM'">SEO GRATIS · AEO · AUDIT GEO</span>
                         </span>
@@ -1257,41 +1382,76 @@ include 'header.php';
                     </p>
                 </div>
 
-                <!-- 3 Animated WebP Explainers (No Card Wrapper, Full-Width on Mobile) -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-6 mb-10" data-aos="fade-up">
-                    <div class="flex flex-col">
-                        <img src="/assets/seo.webp" alt="Apa itu SEO" width="450" height="800" loading="lazy" class="w-full max-h-[380px] sm:max-h-[300px] object-contain mb-4">
-                        <span class="text-[11px] font-black uppercase tracking-widest text-orange-600 mb-1">01 · SEO</span>
-                        <h3 class="font-modernica font-bold text-lg text-gray-900 mb-1.5">Search Engine Optimization</h3>
-                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                            <span x-show="lang === 'ENG'">Optimizing technical structure, meta tags, speed, and backlinks so your site ranks higher on Google Search.</span>
-                            <span x-show="lang === 'BM'">Mengoptimumkan struktur teknikal, meta tag, kelajuan, dan pautan supaya website anda berada di kedudukan teratas Google Search.</span>
-                        </p>
+                <!-- Alternating 1-at-a-time WebP Explainer (Zero simultaneous WebP lag) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10"
+                     @mouseenter="paused = true"
+                     @mouseleave="paused = false">
+                    <div class="lg:col-span-7 divide-y divide-zinc-200 border-y border-zinc-200">
+                        <button type="button"
+                                @mouseenter="active = 0"
+                                @click="active = 0"
+                                class="w-full text-left py-5 px-4 transition-colors duration-200 cursor-pointer"
+                                :class="active === 0 ? 'bg-orange-50/70' : 'hover:bg-zinc-50'">
+                            <span class="block text-[11px] font-black uppercase tracking-widest mb-1"
+                                  :class="active === 0 ? 'text-orange-700' : 'text-zinc-500'">01 · SEO</span>
+                            <span class="block font-modernica font-bold text-lg text-zinc-900 mb-1">Search Engine Optimization</span>
+                            <span class="block text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                                <span x-show="lang === 'ENG'">Optimizing technical structure, meta tags, speed, and backlinks so your site ranks higher on Google Search.</span>
+                                <span x-show="lang === 'BM'">Mengoptimumkan struktur teknikal, meta tag, kelajuan, dan pautan supaya website anda berada di kedudukan teratas Google Search.</span>
+                            </span>
+                        </button>
+
+                        <button type="button"
+                                @mouseenter="active = 1"
+                                @click="active = 1"
+                                class="w-full text-left py-5 px-4 transition-colors duration-200 cursor-pointer"
+                                :class="active === 1 ? 'bg-orange-50/70' : 'hover:bg-zinc-50'">
+                            <span class="block text-[11px] font-black uppercase tracking-widest mb-1"
+                                  :class="active === 1 ? 'text-orange-700' : 'text-zinc-500'">02 · AEO</span>
+                            <span class="block font-modernica font-bold text-lg text-zinc-900 mb-1">Answer Engine Optimization</span>
+                            <span class="block text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                                <span x-show="lang === 'ENG'">Structuring clear answers and FAQ schema so Google AI Overviews and voice assistants quote your content directly.</span>
+                                <span x-show="lang === 'BM'">Menyusun jawapan terus dan schema FAQ berstruktur supaya Google AI Overviews dan pembantu suara memetik jawapan anda secara langsung.</span>
+                            </span>
+                        </button>
+
+                        <button type="button"
+                                @mouseenter="active = 2"
+                                @click="active = 2"
+                                class="w-full text-left py-5 px-4 transition-colors duration-200 cursor-pointer"
+                                :class="active === 2 ? 'bg-orange-50/70' : 'hover:bg-zinc-50'">
+                            <span class="block text-[11px] font-black uppercase tracking-widest mb-1"
+                                  :class="active === 2 ? 'text-orange-700' : 'text-zinc-500'">03 · GEO</span>
+                            <span class="block font-modernica font-bold text-lg text-zinc-900 mb-1">Generative Engine Optimization</span>
+                            <span class="block text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                                <span x-show="lang === 'ENG'">Making your brand entity, llms.txt, and JSON-LD clear so ChatGPT, Perplexity, and Gemini cite and recommend you.</span>
+                                <span x-show="lang === 'BM'">Menjelaskan entiti jenama, llms.txt, dan JSON-LD supaya ChatGPT, Perplexity, dan Gemini mengenali serta mencadangkan bisnes anda.</span>
+                            </span>
+                        </button>
                     </div>
 
-                    <div class="flex flex-col">
-                        <img src="/assets/aeo.webp" alt="Apa itu AEO" width="450" height="800" loading="lazy" class="w-full max-h-[380px] sm:max-h-[300px] object-contain mb-4">
-                        <span class="text-[11px] font-black uppercase tracking-widest text-orange-600 mb-1">02 · AEO</span>
-                        <h3 class="font-modernica font-bold text-lg text-gray-900 mb-1.5">Answer Engine Optimization</h3>
-                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                            <span x-show="lang === 'ENG'">Structuring clear answers and FAQ schema so Google AI Overviews and voice assistants quote your content directly.</span>
-                            <span x-show="lang === 'BM'">Menyusun jawapan terus dan schema FAQ berstruktur supaya Google AI Overviews dan pembantu suara memetik jawapan anda secara langsung.</span>
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col">
-                        <img src="/assets/geo.webp" alt="Apa itu GEO" width="450" height="800" loading="lazy" class="w-full max-h-[380px] sm:max-h-[300px] object-contain mb-4">
-                        <span class="text-[11px] font-black uppercase tracking-widest text-orange-600 mb-1">03 · GEO</span>
-                        <h3 class="font-modernica font-bold text-lg text-gray-900 mb-1.5">Generative Engine Optimization</h3>
-                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                            <span x-show="lang === 'ENG'">Making your brand entity, llms.txt, and JSON-LD clear so ChatGPT, Perplexity, and Gemini cite and recommend you.</span>
-                            <span x-show="lang === 'BM'">Menjelaskan entiti jenama, llms.txt, dan JSON-LD supaya ChatGPT, Perplexity, dan Gemini mengenali serta mencadangkan bisnes anda.</span>
-                        </p>
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                        <img :src="items[active].src"
+                             :alt="items[active].alt"
+                             width="450"
+                             height="800"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full max-w-[260px] sm:max-w-[300px] max-h-[380px] object-contain mx-auto block select-none">
+                        <div class="flex items-center gap-2 mt-4">
+                            <template x-for="(it, idx) in items" :key="idx">
+                                <button type="button"
+                                        @click="active = idx"
+                                        :aria-label="it.title"
+                                        class="h-2 rounded-full transition-all cursor-pointer"
+                                        :class="active === idx ? 'w-7 bg-[#c2410c]' : 'w-2 bg-zinc-300 hover:bg-zinc-400'"></button>
+                            </template>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Scan CTA Button -->
-                <div class="flex justify-center" data-aos="fade-up">
+                <div class="flex justify-center">
                     <a href="/audit" class="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-10 py-4 bg-orange-600 hover:bg-orange-500 text-white font-modernica font-black text-xs sm:text-sm uppercase tracking-wider rounded-full shadow-[0_12px_30px_rgba(234,88,12,0.35)] transition transform hover:-translate-y-0.5">
                         <span x-show="lang === 'ENG'">Scan Website</span>
                         <span x-show="lang === 'BM'">Pindai Situs Web</span>
@@ -1629,14 +1789,35 @@ include 'header.php';
 
         <?php
         include __DIR__ . '/includes/social-channels.php';
+        $totalSocialCount = get_social_channels_count();
         render_social_channels(false);
         ?>
 
-        <div class="mt-8 flex justify-start" data-aos="fade-up">
-            <a href="/contact#saluran-sosial" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-modernica font-bold text-xs uppercase tracking-wider rounded-md transition">
-                <span x-show="lang === 'BM'">Lihat Semua Saluran di Halaman Contact</span>
-                <span x-show="lang === 'ENG'" style="display: none;">View All Channels on Contact Page</span>
-            </a>
+        <div class="mt-10 pt-8 border-t border-zinc-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6" data-aos="fade-up">
+            <div class="max-w-2xl">
+                <p class="text-xs font-bold uppercase tracking-wider text-orange-700 mb-1">
+                    <span x-show="lang === 'ENG'">How? Lightweight PHP &amp; Low-CPU Automation (<?php echo $totalSocialCount; ?> Accounts)</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Bagaimana? Automasi PHP Ringan &amp; Hemat CPU (<?php echo $totalSocialCount; ?> Akaun)</span>
+                </p>
+                <p class="text-sm text-zinc-600 leading-relaxed">
+                    <span x-show="lang === 'ENG'">All <?php echo $totalSocialCount; ?> channels stay updated automatically using lightweight PHP scripts with minimal CPU usage. Call for your own business automation (cost-effective &amp; budget-friendly).</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Semua <?php echo $totalSocialCount; ?> saluran dikemaskini secara automatik menggunakan skrip PHP ringan yang sangat menjimatkan CPU. Hubungi kami untuk automasi perniagaan anda (kos sangat hemat &amp; mampu milik).</span>
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="/contact#saluran-sosial" class="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-3 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 hover:text-orange-600 font-modernica font-black text-xs tracking-[0.15em] uppercase rounded-full border border-white/90 shadow-[6px_6px_14px_#d1d5db,-6px_-6px_14px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] transition-all duration-300 group whitespace-nowrap active:scale-95">
+                    <span x-show="lang === 'BM'">Lihat Semua <?php echo $totalSocialCount; ?> Saluran</span>
+                    <span x-show="lang === 'ENG'" style="display: none;">View All <?php echo $totalSocialCount; ?> Channels</span>
+                    <svg class="w-4 h-4 text-orange-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+                <a href="/contact" class="inline-flex items-center justify-center min-h-[44px] px-5 py-3 text-xs font-bold uppercase tracking-wider text-orange-700 hover:text-orange-800 underline-offset-4 hover:underline">
+                    <span x-show="lang === 'ENG'">Call for Your Automation</span>
+                    <span x-show="lang === 'BM'" style="display: none;">Hubungi Untuk Automasi</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>
