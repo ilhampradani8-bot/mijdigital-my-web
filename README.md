@@ -53,25 +53,28 @@ jobs:
 
 | File / Folder | Fungsi Utama |
 | :--- | :--- |
-| `index.php` | Halaman utama (Hero, Reviews, Marquee, Portfolio, 3D Services, Concerns, Design Difference VS, Pricing, Audit Promo, Our Client, FAQ, Contact, Verified Channels) |
+| `index.php` | Halaman utama (Hero 3D 90-frame Office/Factory Fly-Through + belahan miring `/`, Reviews, Marquee, Portfolio, 3D Services, Tools Akuntansi, Concerns, Design Difference VS, Pricing, The Leader & Core Engineering Squad, Audit Promo, Our Client, Articles, FAQ, Contact, Verified Channels) |
+| `contact.php` | Halaman Contact (`/contact`) berisi saluran langsung, alamat operasi, Google Business Profile, dan daftar lengkap saluran media sosial |
+| `tools/` | Folder khusus 6 *client-side* tools (`bank-cleaner.php`, `reconcile.php`, `marketplace-cleaner.php`, `einvoice-validator.php`, `pdf-splitter.php`, `kira.php` / `/kira`), hub `index.php`, `DESIGN.md`, `assets/`, dan `_partials/` |
 | `portfolio.php` | Halaman katalog portofolio proyek klien (slider hero, marquee, material cards) |
-| `services.php` | Halaman rincian layanan (Personal Branding, Corporate Branding, Business System) |
+| `services.php` | Halaman rincian layanan (Personal Branding, Corporate Branding, Business System) + section Tools Akuntansi |
 | `pricing.php` | Halaman paket harga website |
 | `audit.php` | Halaman checker gratis SEO, GEO & AEO (dengan explainer WebP & analisis live) |
 | `faq.php` | Halaman Tanya Jawab (FAQ) |
 | `articles.php` & `article.php` | Halaman daftar artikel SEO (`/articles`) & mode baca koran (`/articles/<slug>`) dengan Schema `BlogPosting` & `FAQPage` |
-| `includes/article-slider.php` & `includes/article-cards-grid.php` | Komponen UI *Trending SEO & Tech Insights* (Top 4 expandable slider di Home & `/articles`) serta grid kartu rekomendasi |
+| `includes/article-slider.php`, `includes/article-cards-grid.php` & `includes/social-channels.php` | Komponen UI Top 3 *Trending SEO & Tech Insights*, grid kartu artikel, dan daftar saluran media sosial resmi (`render_social_channels`) |
+| `3d-project/` & `3D_WEBSITE_PLAN.md` | Side-project 3D Interactive Website MIJ Digital beserta aset 360 frame FPV (`3d-project/frames/fpv-city-journey/`) |
 | `articles.json` | Database flat-file artikel SEO yang diisi otomatis oleh mesin AI di `marketing-mij` |
 | `header.php` | Navigasi atas (Desktop dropdown & Mobile Makisu 3D), Meta SEO/GEO, Schema JSON-LD, Favicon (`?v=2`), multi-bahasa `ENG`/`BM` |
 | `footer.php` | Bagian bawah website, kontak, copyright |
 | `data.json` | Database flat-file untuk daftar portofolio (termasuk status hide/show) & harga paket |
 | `lang.json` | Kamus multi-bahasa (Bahasa Melayu `BM` & English `ENG`) |
 | `admin.php` | Panel admin untuk upload, hide/show, dan kelola portofolio tanpa coding |
-| `assets/` & `ornamen-3d/` | Aset gambar terkompresi (`.webp` / `.avif`) & animasi WebP |
-| `uploads/` | Direktori penyimpanan gambar screenshot portofolio |
+| `assets/` & `ornamen-3d/` | Aset gambar terkompresi (`.webp` / `.avif`), `frames-office-1080p/` (90 frame Hero 3D), `kalkulator-3d-nobg.webp`, & animasi WebP |
+| `uploads/` | Direktori penyimpanan gambar screenshot portofolio & chunked upload (`upload-zip.php`) |
 | `robots.txt` | Aturan crawling untuk Googlebot, Bingbot, dan AI search crawlers (`OAI-SearchBot`, `Claude-SearchBot`, dll.) |
-| `llms.txt` | Ringkasan entitas & layanan resmi untuk AI assistants / LLM crawlers (GEO) |
-| `sitemap.xml` | Peta situs XML resmi untuk mesin pencari |
+| `llms.txt` & `llms-full.txt` | Ringkasan entitas, layanan, 6 tools, dan artikel resmi untuk AI assistants / LLM crawlers (GEO) |
+| `sitemap.xml` | Peta situs XML resmi untuk mesin pencari (termasuk `/contact`, `/tools/*`, `/kira`, dan artikel) |
 | `.well-known/security.txt` | Informasi kontak keamanan sesuai standar RFC 9116 |
 
 ---
