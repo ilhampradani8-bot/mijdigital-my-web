@@ -17,22 +17,30 @@ include 'header.php';
         font-style: normal;
         font-display: swap;
     }
-    .hero-holo-white {
-        font-family: 'Avalon', 'Montserrat', sans-serif;
-        font-weight: 400;
-        color: transparent;
-        background-image: radial-gradient(circle 115px at var(--hx, -999px) var(--hy, -999px), #ffffff 0%, rgba(255, 255, 255, 0.78) 60%, rgba(255, 255, 255, 0.78) 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
+    @font-face {
+        font-family: 'AvalonSolid';
+        src: url('/assets/fonts/AvalonSolid.ttf') format('truetype');
+        font-weight: 400 900;
+        font-style: normal;
+        font-display: swap;
     }
-    .hero-holo-orange {
+    .hero-avalon-wrap {
+        position: relative;
+        display: inline-block;
+    }
+    .hero-avalon-hollow {
         font-family: 'Avalon', 'Montserrat', sans-serif;
         font-weight: 400;
-        color: transparent;
-        background-image: radial-gradient(circle 115px at var(--hx, -999px) var(--hy, -999px), #ffedd5 0%, #fb923c 45%, #f97316 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        filter: drop-shadow(0 0 14px rgba(249, 115, 22, 0.25));
+    }
+    .hero-avalon-solid {
+        position: absolute;
+        inset: 0;
+        font-family: 'AvalonSolid', 'Montserrat', sans-serif;
+        font-weight: 400;
+        pointer-events: none;
+        user-select: none;
+        -webkit-mask-image: radial-gradient(circle 95px at var(--hx, -999px) var(--hy, -999px), #000 0%, #000 48%, transparent 76%);
+        mask-image: radial-gradient(circle 95px at var(--hx, -999px) var(--hy, -999px), #000 0%, #000 48%, transparent 76%);
     }
     #hero-cursor-glow {
         position: fixed;
@@ -132,10 +140,21 @@ include 'header.php';
             <h1 class="font-modernica text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.08] mb-6 tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
                 <span class="sr-only">MIJ Digital ENT — Pakar Pembinaan Website Profesional &amp; Sistem Perniagaan Malaysia: </span>
                 <span class="block" x-text="text.hero_and[lang]">DAN</span>
-                <span class="block hero-holo-white" x-text="text.hero_build[lang]">SAYA BOLEH BINA</span>
                 <span class="block">
-                    <span class="hero-holo-white" x-text="text.hero_a[lang]">SEBUAH </span>
-                    <span class="hero-holo-orange" x-text="text.hero_beautiful[lang]">LAMAN WEB MENARIK</span>
+                    <span class="hero-avalon-wrap">
+                        <span class="hero-avalon-hollow text-white/90" x-text="text.hero_build[lang]">SAYA BOLEH BINA</span>
+                        <span aria-hidden="true" class="hero-avalon-solid text-white" x-text="text.hero_build[lang]">SAYA BOLEH BINA</span>
+                    </span>
+                </span>
+                <span class="block">
+                    <span class="hero-avalon-wrap">
+                        <span class="hero-avalon-hollow text-white/90" x-text="text.hero_a[lang]">SEBUAH </span>
+                        <span aria-hidden="true" class="hero-avalon-solid text-white" x-text="text.hero_a[lang]">SEBUAH </span>
+                    </span>
+                    <span class="hero-avalon-wrap">
+                        <span class="hero-avalon-hollow text-orange-500 drop-shadow-[0_0_14px_rgba(249,115,22,0.25)]" x-text="text.hero_beautiful[lang]">LAMAN WEB MENARIK</span>
+                        <span aria-hidden="true" class="hero-avalon-solid text-orange-400 drop-shadow-[0_0_20px_rgba(249,115,22,0.45)]" x-text="text.hero_beautiful[lang]">LAMAN WEB MENARIK</span>
+                    </span>
                 </span>
                 <span class="block text-white" x-text="text.hero_foryou[lang]">UNTUK ANDA.</span>
             </h1>
@@ -188,7 +207,7 @@ include 'header.php';
     const textScrim = document.getElementById('hero-text-scrim');
     const scrollCue = document.getElementById('hero-scroll-cue');
     const cursorGlow = document.getElementById('hero-cursor-glow');
-    const holoEls = Array.from(document.querySelectorAll('.hero-holo-white, .hero-holo-orange'));
+    const holoEls = Array.from(document.querySelectorAll('.hero-avalon-wrap'));
 
     if (!track || !canvas || typeof THREE === 'undefined') return;
 
