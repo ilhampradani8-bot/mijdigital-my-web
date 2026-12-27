@@ -363,11 +363,11 @@
             </div>
         </div>
 
-        <!-- Giant Full-Width Sharp Display Wordmark (Auto-Fitted Edge-to-Edge SVG, Zero Clipping) -->
-        <div class="w-full m-0 p-0 select-none pointer-events-none relative z-10 leading-none">
+        <!-- Giant Full-Width Sharp Display Wordmark (Auto-Fitted Edge-to-Edge SVG, 1mm side breathing room) -->
+        <div class="w-full m-0 py-0 px-[4px] select-none pointer-events-none relative z-10 leading-none">
             <svg id="footer-wordmark-svg" class="w-full h-auto block" viewBox="0 0 1000 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                 <text id="footer-wordmark-text" x="0" y="150" fill="#000000"
-                      style="font-family: 'TypoGraphica', Arial, Helvetica, sans-serif; font-size: 160px; font-weight: 400; text-transform: uppercase;">MIJ DIGITAL</text>
+                      style="font-family: 'TypoGraphica', Arial, Helvetica, sans-serif; font-size: 160px; font-weight: 400;">Mij Digital</text>
             </svg>
         </div>
         <script>
