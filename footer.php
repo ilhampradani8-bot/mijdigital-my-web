@@ -356,10 +356,10 @@
             </div>
         </div>
 
-        <!-- Giant Full-Width Sharp Display Wordmark -->
-        <div class="w-full overflow-hidden pt-2 sm:pt-4 pb-1 sm:pb-2 select-none pointer-events-none relative z-10">
-            <div class="w-full text-center font-black uppercase tracking-[-0.02em] leading-[0.88] whitespace-nowrap text-black"
-                 style="font-size: 13.8vw; font-family: 'Anallop', Arial, Helvetica, sans-serif;">
+        <!-- Giant Full-Width Sharp Display Wordmark (Edge-to-Edge Top/Bottom/Left/Right) -->
+        <div class="w-full overflow-hidden m-0 p-0 select-none pointer-events-none relative z-10">
+            <div class="w-full text-center font-black uppercase tracking-[-0.03em] leading-[0.76] whitespace-nowrap text-black origin-center scale-x-[1.03] scale-y-[1.12]"
+                 style="font-size: 16.4vw; font-family: 'Anallop', Arial, Helvetica, sans-serif;">
                 MIJ DIGITAL
             </div>
         </div>
