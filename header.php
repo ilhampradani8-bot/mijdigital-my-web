@@ -851,7 +851,7 @@ $is_articles = ($current_page == 'articles.php' || $current_page == 'articles' |
             
             <!-- Logo -->
             <a href="/" class="flex items-center group pointer-events-auto">
-                <img src="/mij-logo.webp" alt="MIJ Digital" width="200" height="100" class="h-16 md:h-24 w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter drop-shadow-xl">
+                <img src="<?= htmlspecialchars($headerLogo ?? '/mij-logo.webp') ?>" alt="MIJ Digital" width="200" height="100" class="<?= htmlspecialchars($headerLogoClass ?? 'h-16 md:h-24') ?> w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter drop-shadow-xl">
             </a>
 
             <!-- Mobile Menu Toggle Button -->

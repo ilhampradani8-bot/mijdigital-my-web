@@ -3,43 +3,98 @@
 $pageTitle = 'MIJ Digital ENT | Pembinaan Website & Sistem Perniagaan Malaysia'; 
 $pageDescription = 'Pakar pembinaan website profesional, personal branding, corporate profile & sistem perniagaan khas di Malaysia. Percuma 1 tahun domain & cloud hosting.';
 $pageKeywords = 'bina website malaysia, web developer kuala lumpur, personal branding website, corporate website malaysia, sistem perniagaan, web design, mij digital';
+$headerLogo = '/mij-logo-dark.webp?v=1';
+$headerLogoClass = 'h-9 md:h-12';
 
 // Memanggil bagian atas website (Meta tag, CSS, Menu Navigasi)
 include 'header.php'; 
 ?>
+<style>
+    .hero-holo-white {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        color: transparent;
+        -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.88);
+        paint-order: stroke fill;
+        background-image: radial-gradient(circle 95px at var(--hx, -999px) var(--hy, -999px), #ffffff 0%, rgba(255, 255, 255, 0.92) 45%, transparent 72%);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    .hero-holo-orange {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        color: transparent;
+        -webkit-text-stroke: 1.5px #f97316;
+        paint-order: stroke fill;
+        background-image: radial-gradient(circle 95px at var(--hx, -999px) var(--hy, -999px), #fdba74 0%, #f97316 48%, transparent 74%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: drop-shadow(0 0 14px rgba(249, 115, 22, 0.25));
+    }
+    #hero-cursor-glow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 460px;
+        height: 460px;
+        margin-left: -230px;
+        margin-top: -230px;
+        border-radius: 9999px;
+        pointer-events: none;
+        z-index: 25;
+        opacity: 0;
+        background: radial-gradient(
+            circle,
+            rgba(251, 146, 60, 0.34) 0%,
+            rgba(234, 88, 12, 0.22) 38%,
+            rgba(234, 88, 12, 0.06) 68%,
+            transparent 100%
+        );
+        filter: blur(75px);
+        mix-blend-mode: screen;
+        transition: opacity 0.4s ease;
+        will-change: transform, opacity;
+    }
+</style>
 
-<div id="hero-scroll-track" class="relative w-full h-[550vh] bg-[#111114]">
-<section class="sticky top-0 w-full h-[100vh] flex flex-col lg:flex-row items-stretch bg-[#FFFBF5] overflow-hidden" id="home"
+<div id="hero-scroll-track" class="relative w-full h-[850vh] bg-[#050608]">
+<section class="sticky top-0 w-full h-[100vh] flex flex-col lg:flex-row items-stretch bg-[#09090d] overflow-hidden" id="home"
          x-data="{ 
              cursorDetected: true
          }">
 
-    <!-- Last-Frame White-Blur Backdrop Revealed When Diagonal Split-Gate Opens -->
+    <!-- Last-Frame Dark-Blur Backdrop Revealed When Diagonal Split-Gate Opens -->
     <div id="hero-gate-backdrop"
-         class="absolute inset-0 z-0 bg-[#FFFBF5] pointer-events-none opacity-0 flex items-center justify-center overflow-hidden">
-        <img src="/assets/frames-office-1080p/frame_0090.webp?v=4"
+         class="absolute inset-0 z-0 bg-[#09090d] pointer-events-none opacity-0 flex items-center justify-center overflow-hidden">
+        <img src="/assets/frames-glassmorphism-1080p/frame_0120.webp?v=1"
              alt=""
              width="1920"
              height="1080"
              loading="lazy"
              decoding="async"
-             style="filter: contrast(1.05) saturate(1.05);"
+             style="filter: brightness(0.58) contrast(1.14) saturate(1.08);"
              class="absolute inset-0 w-full h-full object-cover scale-105 select-none">
-        <div class="absolute inset-0 bg-white/45"></div>
+        <div class="absolute inset-0 bg-black/65"></div>
         <div class="relative z-10 text-center px-6">
-            <p class="text-orange-700 font-modernica font-bold tracking-[0.35em] text-xs uppercase mb-2">MIJ Digital ENT</p>
-            <p class="font-modernica text-2xl sm:text-4xl font-black text-zinc-900 uppercase tracking-tight">What Clients Say ↓</p>
+            <p class="text-orange-400 font-modernica font-bold tracking-[0.35em] text-xs uppercase mb-2">MIJ Digital ENT</p>
+            <p class="font-modernica text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">What Clients Say ↓</p>
         </div>
     </div>
 
-    <!-- 3D Scroll-Driven WebP Sequence Canvas (Sharp & Vibrant Color) -->
+    <!-- 3D Scroll-Driven WebP Sequence Canvas (Crisp native pixel render — brightness/contrast done in GLSL, no CSS filter blur) -->
     <canvas id="hero-3d-canvas"
-            style="filter: contrast(1.08) saturate(1.15) brightness(1.02);"
-            class="absolute inset-0 w-full h-full z-10 pointer-events-none opacity-100 will-change-transform"></canvas>
+            class="absolute inset-0 w-full h-full z-10 pointer-events-none opacity-100"></canvas>
 
-    <!-- Left-Side Soft Scrim for Hero Text Readability at p=0 (fades out on scroll) -->
+    <!-- Permanent Subtle Dark Veil over 3D Frames (masks compression/blur & improves cinematic depth) -->
+    <div id="hero-canvas-dark-veil"
+         class="absolute inset-0 z-12 pointer-events-none bg-gradient-to-b from-black/35 via-black/25 to-black/50"></div>
+
+    <!-- Circular Cursor Light Orb over Hero & 3D Frame -->
+    <div id="hero-cursor-glow" aria-hidden="true"></div>
+
+    <!-- Left-Side Soft Dark Scrim (keeps right-side 3D glass card bright & unobstructed) -->
     <div id="hero-text-scrim"
-         class="absolute inset-0 z-15 pointer-events-none bg-gradient-to-b lg:bg-gradient-to-r from-[#FFFBF5]/95 via-[#FFFBF5]/85 lg:via-[#FFFBF5]/70 to-transparent will-change-[opacity]"></div>
+         class="absolute inset-0 z-15 pointer-events-none bg-gradient-to-b lg:bg-gradient-to-r from-[#050608]/92 via-[#050608]/55 lg:via-[#050608]/35 to-transparent will-change-[opacity]"></div>
 
     <!-- Diagonal Split-Gate Half Canvases (Belah Miring / di Akhir Frame) -->
     <canvas id="hero-gate-left"
@@ -49,88 +104,65 @@ include 'header.php';
             style="clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%);"
             class="absolute inset-0 w-full h-full z-35 pointer-events-none opacity-0 will-change-transform"></canvas>
 
-    <!-- Subtle Dark Vignette for Crisp Aesthetic Text Readability over 3D Video -->
+    <!-- Subtle Dark Vignette for Crisp Depth over 3D Scene -->
     <div id="hero-canvas-vignette"
-         class="absolute inset-0 z-15 pointer-events-none opacity-0 bg-gradient-to-t from-black/55 via-black/15 to-black/35"></div>
+         class="absolute inset-0 z-15 pointer-events-none opacity-0 bg-gradient-to-t from-black/50 via-transparent to-black/30"></div>
 
-    <!-- 3 Aesthetic Quotes (1: Right in/out, 2: Center top-in/top-out, 3: Left in/out) -->
-    <div id="hero-frame-texts" class="absolute inset-0 z-30 pointer-events-none flex items-center justify-center px-6">
-        <!-- Quote 1 (Right Edge) -->
-        <blockquote id="frame-text-1" class="absolute right-6 sm:right-12 lg:right-16 max-w-xl text-right opacity-0 will-change-[transform,opacity]">
-            <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
-            <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
-                Calm in vision, focused in execution, precision in every line of code.
-            </p>
-        </blockquote>
-        <!-- Quote 2 (Center Top-In / Top-Out, slightly higher) -->
-        <blockquote id="frame-text-2" class="absolute -mt-20 sm:-mt-28 max-w-3xl text-center opacity-0 will-change-[transform,opacity]">
-            <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
-            <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
-                A website is more than a display, it is a digital asset working for you.
-            </p>
-        </blockquote>
-        <!-- Quote 3 (Left Edge, slightly higher) -->
-        <blockquote id="frame-text-3" class="absolute left-6 sm:left-12 lg:left-16 -mt-16 sm:-mt-24 max-w-xl text-left opacity-0 will-change-[transform,opacity]">
-            <span class="block font-serif italic text-5xl sm:text-6xl text-orange-400/90 leading-none mb-2 select-none">&ldquo;</span>
-            <p class="font-serif italic text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-snug drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]">
-                From the summit to your business, the future of your brand begins here.
-            </p>
-        </blockquote>
-    </div>
-
-    <!-- Hero Content (Now on the LEFT, slides left & hides on scroll) -->
+    <!-- Hero Content (Dark Theme on the LEFT, slides left & hides on scroll) -->
     <div id="hero-text-col"
-         class="w-full lg:w-7/12 flex flex-col justify-center px-6 sm:px-12 pt-28 sm:pt-36 lg:pt-32 pb-8 lg:pb-16 z-20 order-1 lg:order-1 text-left relative text-gray-900 will-change-transform">
+         class="w-full lg:w-7/12 flex flex-col justify-center px-6 sm:px-12 pt-28 sm:pt-36 lg:pt-32 pb-8 lg:pb-16 z-20 order-1 lg:order-1 text-left relative text-white will-change-transform">
         
         <div class="mx-auto max-w-3xl w-full flex flex-col justify-center transition-all duration-700 ease-out"
              :class="cursorDetected ? 'opacity-100 translate-y-0 filter-none' : 'opacity-0 translate-y-6 blur-sm pointer-events-none'">
 
             <div class="mb-4 flex items-center"> 
-                <p class="text-orange-600 font-display font-bold tracking-[0.25em] uppercase text-[10px] sm:text-xs flex items-center gap-3">
-                                        <span x-text="text.hero_badge[lang]">Tentang Saya</span>
+                <p class="text-orange-400 font-display font-bold tracking-[0.25em] uppercase text-[10px] sm:text-xs flex items-center">
+                    <span x-text="text.hero_badge[lang]">Tentang Saya</span>
                 </p>
             </div>
 
-            <p class="font-modernica text-xl sm:text-2xl lg:text-3xl font-bold text-gray-500 mb-2 leading-tight tracking-wide flex items-center" 
+            <p class="font-modernica text-xl sm:text-2xl lg:text-3xl font-bold text-zinc-400 mb-2 leading-tight tracking-wide flex items-center" 
                 x-text="text.hero_sub[lang]">
                 SAYA MENDAKI. SAYA BERLARI.
             </p>
             
-            <h1 class="font-modernica text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.05] mb-6 tracking-tighter text-gray-900">
+            <h1 class="font-modernica text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.08] mb-6 tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
                 <span class="sr-only">MIJ Digital ENT — Pakar Pembinaan Website Profesional &amp; Sistem Perniagaan Malaysia: </span>
                 <span class="block" x-text="text.hero_and[lang]">DAN</span>
-                <span class="block text-gray-900" x-text="text.hero_build[lang]">SAYA BOLEH BINA</span>
+                <span class="block hero-holo-white" x-text="text.hero_build[lang]">SAYA BOLEH BINA</span>
                 <span class="block">
-                    <span class="text-gray-900" x-text="text.hero_a[lang]">SEBUAH </span>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-orange-500 to-yellow-500" x-text="text.hero_beautiful[lang]">LAMAN WEB MENARIK</span>
+                    <span class="hero-holo-white" x-text="text.hero_a[lang]">SEBUAH </span>
+                    <span class="hero-holo-orange" x-text="text.hero_beautiful[lang]">LAMAN WEB MENARIK</span>
                 </span>
-                <span class="block text-gray-900" x-text="text.hero_foryou[lang]">UNTUK ANDA.</span>
+                <span class="block text-white" x-text="text.hero_foryou[lang]">UNTUK ANDA.</span>
             </h1>
 
-            <div class="mb-8 pl-5 border-l-4 border-orange-600 flex items-center pr-4">
-                <p class="text-xs sm:text-sm md:text-base text-gray-600 font-sans font-medium leading-relaxed max-w-xl" x-text="text.hero_desc[lang]">
+            <div class="mb-8 flex items-center pr-4">
+                <p class="text-xs sm:text-sm md:text-base text-zinc-300 font-sans font-medium leading-relaxed max-w-xl" x-text="text.hero_desc[lang]">
                     Disiplin aktiviti luar diterapkan dalam kod yang sempurna. Saya membina aset digital berprestasi tinggi khusus untuk anda.
                 </p>
-            </div>
-
-            <div class="flex flex-wrap gap-4 justify-start items-center pb-2">
-                <a href="#pricing" class="px-8 py-4 bg-gradient-to-r from-[#e2e8f0] via-[#f8fafc] to-[#cbd5e1] text-slate-800 font-modernica font-black text-xs tracking-[0.2em] uppercase rounded-full border border-white/90 shadow-[8px_8px_18px_#d9dfd5,-8px_-8px_18px_#ffffff] hover:shadow-[inset_3px_3px_6px_#cbd5e1,inset_-3px_-3px_6px_#ffffff] hover:text-orange-600 transition-all duration-300 flex items-center gap-3 whitespace-nowrap group active:scale-95">
-                    <span x-text="text.btn_start[lang]">Bina Website Anda</span>
-                    <svg class="w-4 h-4 text-orange-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                </a>
-                
-                <a href="/portfolio" class="group px-8 py-4 bg-white border-2 border-gray-200 text-black font-modernica font-bold text-xs tracking-[0.2em] uppercase hover:border-black transition rounded-full flex items-center gap-2 whitespace-nowrap hover:shadow-lg">
-                    <span x-text="text.nav_portfolio[lang]">Portfolio</span>
-                </a>
             </div>
 
         </div>
     </div>
 
+    <!-- Corner Action Buttons (Pojok Kiri & Pojok Kanan) -->
+    <div id="hero-cta-bar"
+         class="absolute bottom-6 sm:bottom-8 left-4 right-4 sm:left-12 sm:right-12 z-30 flex items-center justify-between gap-3 pointer-events-none will-change-[transform,opacity]">
+        <a href="#pricing" class="pointer-events-auto px-5 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-modernica font-black text-[10px] sm:text-xs tracking-[0.18em] sm:tracking-[0.2em] uppercase rounded-full shadow-[0_10px_30px_rgba(234,88,12,0.35)] hover:from-orange-500 hover:to-amber-500 transition-all duration-300 flex items-center gap-2.5 sm:gap-3 whitespace-nowrap group active:scale-95">
+            <span x-text="text.btn_start[lang]">Bina Website Anda</span>
+            <svg class="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </a>
+
+        <a href="/portfolio" class="pointer-events-auto group px-5 sm:px-8 py-3.5 sm:py-4 bg-white/5 border border-white/20 text-white font-modernica font-bold text-[10px] sm:text-xs tracking-[0.18em] sm:tracking-[0.2em] uppercase hover:bg-white/10 hover:border-orange-400 transition rounded-full flex items-center gap-2 whitespace-nowrap backdrop-blur-sm">
+            <span x-text="text.nav_portfolio[lang]">Portfolio</span>
+        </a>
+    </div>
+
     <!-- Subtle Scroll Indicator -->
     <div id="hero-scroll-cue"
-         class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 pointer-events-none transition-opacity duration-300">
-        <span class="text-[10px] font-modernica font-bold tracking-[0.25em] uppercase text-gray-500 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm border border-gray-200/70">
+         class="absolute bottom-20 sm:bottom-9 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 pointer-events-none transition-opacity duration-300">
+        <span class="text-[10px] font-modernica font-bold tracking-[0.25em] uppercase text-zinc-200 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-lg border border-white/15">
             Scroll to Explore 3D ↓
         </span>
     </div>
@@ -138,12 +170,9 @@ include 'header.php';
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (function() {
-    const TOTAL_FRAMES = 90;
-    // 90 frame Full HD 1080p WebP (hasil ekstrak 360 frame ZIP, tiap 4 frame + Canvas Frame-Blending)
-    const FRAME_PATH = (i) => `assets/frames-office-1080p/frame_${String(i).padStart(4, '0')}.webp?v=4`;
-
     const track = document.getElementById('hero-scroll-track');
     const homeSection = document.getElementById('home');
     const canvas = document.getElementById('hero-3d-canvas');
@@ -152,374 +181,870 @@ include 'header.php';
     const gateBackdrop = document.getElementById('hero-gate-backdrop');
     const vignette = document.getElementById('hero-canvas-vignette');
     const textCol = document.getElementById('hero-text-col');
+    const ctaBar = document.getElementById('hero-cta-bar');
     const textScrim = document.getElementById('hero-text-scrim');
     const scrollCue = document.getElementById('hero-scroll-cue');
+    const cursorGlow = document.getElementById('hero-cursor-glow');
+    const holoEls = Array.from(document.querySelectorAll('.hero-holo-white, .hero-holo-orange'));
 
-    const frameTexts = [
-        { el: document.getElementById('frame-text-1'), start: 0.14, end: 0.36, dir: 'right' },
-        { el: document.getElementById('frame-text-2'), start: 0.39, end: 0.61, dir: 'top' },
-        { el: document.getElementById('frame-text-3'), start: 0.64, end: 0.86, dir: 'left' }
-    ];
+    if (!track || !canvas || typeof THREE === 'undefined') return;
 
-    if (!track || !canvas) return;
-
-    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' })
-            || canvas.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-    const ctx = gl ? null : canvas.getContext('2d', { alpha: false, desynchronized: true });
     const gateLeftCtx = gateLeft ? gateLeft.getContext('2d', { alpha: false }) : null;
     const gateRightCtx = gateRight ? gateRight.getContext('2d', { alpha: false }) : null;
-    const frames = new Array(TOTAL_FRAMES);
-    let lastDrawnExact = -1;
-    let lastWasSettled = false;
+
     let gateCaptured = false;
     let targetProgress = 0;
     let currentProgress = 0;
-    let isReady = true;
     let lenis = null;
 
-    // WebGL Shader State (GPU Sharpening + Dual-Frame Blend + Subtle Mouse Parallax)
-    let glProgram = null;
-    let glTexA = null;
-    let glTexB = null;
-    let glUploadedA = null;
-    let glUploadedB = null;
-    let glUniforms = null;
     let targetMouseX = 0, targetMouseY = 0;
     let curMouseX = 0, curMouseY = 0;
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let glowTargetX = -500, glowTargetY = -500;
+    let glowCurX = -500, glowCurY = -500;
+    let glowVisible = false;
 
-    if (!prefersReducedMotion) {
-        window.addEventListener('pointermove', (e) => {
-            targetMouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-            targetMouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-        }, { passive: true });
+    // Ensure cursor glow lives on document.body (avoids sticky/overflow clipping)
+    if (cursorGlow && cursorGlow.parentElement !== document.body) {
+        document.body.appendChild(cursorGlow);
     }
 
-    function initWebGLHero() {
-        if (!gl) return false;
-        const vsSrc = `
-            attribute vec2 aPos;
+    const updatePointerEffects = (e) => {
+        targetMouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        targetMouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+
+        if (homeSection && cursorGlow) {
+            const hRect = homeSection.getBoundingClientRect();
+            const insideHero = e.clientX >= hRect.left && e.clientX <= hRect.right && e.clientY >= hRect.top && e.clientY <= hRect.bottom;
+            if (insideHero) {
+                glowTargetX = e.clientX;
+                glowTargetY = e.clientY;
+                if (!glowVisible) {
+                    glowCurX = glowTargetX;
+                    glowCurY = glowTargetY;
+                    glowVisible = true;
+                    cursorGlow.style.opacity = '1';
+                }
+            } else if (glowVisible) {
+                glowVisible = false;
+                cursorGlow.style.opacity = '0';
+            }
+        }
+
+        for (let i = 0; i < holoEls.length; i++) {
+            const el = holoEls[i];
+            const r = el.getBoundingClientRect();
+            el.style.setProperty('--hx', (e.clientX - r.left).toFixed(1) + 'px');
+            el.style.setProperty('--hy', (e.clientY - r.top).toFixed(1) + 'px');
+        }
+    };
+
+    window.addEventListener('pointermove', updatePointerEffects, { passive: true });
+    window.addEventListener('mousemove', updatePointerEffects, { passive: true });
+    document.addEventListener('mouseleave', () => {
+        if (cursorGlow) {
+            glowVisible = false;
+            cursorGlow.style.opacity = '0';
+        }
+        for (let i = 0; i < holoEls.length; i++) {
+            holoEls[i].style.setProperty('--hx', '-999px');
+            holoEls[i].style.setProperty('--hy', '-999px');
+        }
+    }, { passive: true });
+
+    // =========================================================================
+    // REAL-TIME THREE.JS 4-ACT GLASSMORPHISM -> EXPLODE -> LAPTOP (NATIVE 4K)
+    // =========================================================================
+    const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: false,
+        preserveDrawingBuffer: false,
+        powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x050608, 1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    const maxAniso = renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 100);
+    camera.position.set(0, 0.1, 8.6);
+
+    // Studio Silver-Platinum Lighting
+    scene.add(new THREE.AmbientLight(0xd8e0ec, 0.85));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
+    keyLight.position.set(2.0, 6.0, 5.0);
+    scene.add(keyLight);
+
+    const rimLeft = new THREE.DirectionalLight(0xcbd5e1, 1.3);
+    rimLeft.position.set(-6.0, 2.0, 3.5);
+    scene.add(rimLeft);
+
+    const rimBottom = new THREE.DirectionalLight(0x94a3b8, 0.9);
+    rimBottom.position.set(0.0, -4.0, 4.0);
+    scene.add(rimBottom);
+
+    const cursorLight = new THREE.PointLight(0xffffff, 4.2, 10, 1.6);
+    cursorLight.position.set(0, 0, 3.6);
+    scene.add(cursorLight);
+
+    // Volumetric Dark Silver Smoke Shader (matches video's rolling mist behind glass & laptop)
+    const smokeUniforms = {
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uLaptopP: { value: 0 }
+    };
+    const smokeMat = new THREE.ShaderMaterial({
+        uniforms: smokeUniforms,
+        depthWrite: false,
+        vertexShader: `
             varying vec2 vUv;
             void main() {
-                vUv = aPos * 0.5 + 0.5;
-                vUv.y = 1.0 - vUv.y;
-                gl_Position = vec4(aPos, 0.0, 1.0);
+                vUv = uv;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
             }
-        `;
-        const fsSrc = `
+        `,
+        fragmentShader: `
             precision highp float;
             varying vec2 vUv;
-            uniform sampler2D uTexA;
-            uniform sampler2D uTexB;
-            uniform float uBlend;
-            uniform vec2 uCanvasSize;
-            uniform vec2 uImgSize;
+            uniform float uTime;
             uniform vec2 uMouse;
-            uniform float uSharp;
+            uniform float uLaptopP;
 
-            vec2 coverUv(vec2 uv) {
-                float canvasAspect = uCanvasSize.x / max(1.0, uCanvasSize.y);
-                float imgAspect = uImgSize.x / max(1.0, uImgSize.y);
-                vec2 scale = vec2(1.0);
-                if (canvasAspect > imgAspect) {
-                    scale.y = imgAspect / canvasAspect;
-                } else {
-                    scale.x = canvasAspect / imgAspect;
+            float hash(vec2 p) {
+                return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+            }
+            float noise(vec2 p) {
+                vec2 i = floor(p);
+                vec2 f = fract(p);
+                f = f * f * (3.0 - 2.0 * f);
+                float a = hash(i);
+                float b = hash(i + vec2(1.0, 0.0));
+                float c = hash(i + vec2(0.0, 1.0));
+                float d = hash(i + vec2(1.0, 1.0));
+                return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+            }
+            float fbm(vec2 p) {
+                float v = 0.0;
+                float a = 0.5;
+                mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+                for (int i = 0; i < 6; i++) {
+                    v += a * noise(p);
+                    p = rot * p * 2.01;
+                    a *= 0.5;
                 }
-                vec2 centered = (uv - 0.5) * (scale / 1.03) + 0.5;
-                centered += vec2(uMouse.x * 0.012, uMouse.y * 0.008);
-                return clamp(centered, 0.001, 0.999);
+                return v;
             }
-
-            vec3 sampleSharp(sampler2D tex, vec2 uv, vec2 px) {
-                vec3 c = texture2D(tex, uv).rgb;
-                vec3 n = texture2D(tex, uv + vec2(0.0, -px.y)).rgb;
-                vec3 s = texture2D(tex, uv + vec2(0.0,  px.y)).rgb;
-                vec3 e = texture2D(tex, uv + vec2( px.x, 0.0)).rgb;
-                vec3 w = texture2D(tex, uv + vec2(-px.x, 0.0)).rgb;
-                vec3 blur = (n + s + e + w) * 0.25;
-                return clamp(c + (c - blur) * uSharp, 0.0, 1.0);
-            }
-
             void main() {
-                vec2 uv = coverUv(vUv);
-                vec2 px = 1.0 / max(vec2(1.0), uImgSize);
-                vec3 colA = sampleSharp(uTexA, uv, px);
-                vec3 col = colA;
-                if (uBlend > 0.02 && uBlend < 0.98) {
-                    vec3 colB = sampleSharp(uTexB, uv, px);
-                    col = mix(colA, colB, uBlend);
-                }
+                vec2 uv = vUv;
+                vec2 p = (uv - 0.5) * vec2(3.1, 1.85);
+                // Silky double domain-warped volumetric mist
+                vec2 q = vec2(
+                    fbm(p + vec2(uTime * 0.032, -uTime * 0.012)),
+                    fbm(p + vec2(5.2, 1.3) - vec2(uTime * 0.024, uTime * 0.010))
+                );
+                float r = fbm(p + 1.9 * q + vec2(1.7, 9.2) + vec2(uTime * 0.022, -uTime * 0.008));
+                float wisp = fbm(p * 1.65 - 1.2 * q + vec2(-uTime * 0.028, uTime * 0.014));
+
+                // Soft billowing cloud band behind glass & laptop
+                float centerY = mix(0.45, 0.34, uLaptopP);
+                float band = exp(-pow((uv.y - centerY) * 2.75, 2.0));
+                float sideBillow = 0.72 + 0.45 * smoothstep(0.10, 0.46, abs(uv.x - 0.5));
+                float edgeFade = smoothstep(0.0, 0.14, uv.x) * smoothstep(1.0, 0.86, uv.x);
+                float smokeMain = smoothstep(0.22, 0.88, r) * band * sideBillow * edgeFade * 0.38;
+                float smokeFine = smoothstep(0.35, 0.90, wisp) * band * edgeFade * 0.16;
+
+                // Soft ambient depth glow behind subject
+                float rad = length((uv - vec2(0.54, 0.50)) * vec2(1.2, 1.0));
+                float bgGlow = exp(-rad * 2.1) * 0.08;
+
+                // Cursor soft ambient illumination on mist
+                vec2 mUv = vec2(uMouse.x * 0.5 + 0.5, 1.0 - (uMouse.y * 0.5 + 0.5));
+                float mDist = length((uv - mUv) * vec2(1.5, 1.0));
+                float mGlow = exp(-mDist * 3.8) * 0.12;
+
+                vec3 col = vec3(0.018, 0.021, 0.028);
+                col += vec3(0.52, 0.58, 0.66) * (smokeMain + bgGlow);
+                col += vec3(0.75, 0.80, 0.88) * smokeFine;
+                col += vec3(1.0, 0.96, 0.92) * mGlow;
                 gl_FragColor = vec4(col, 1.0);
             }
-        `;
-        const compile = (type, src) => {
-            const s = gl.createShader(type);
-            gl.shaderSource(s, src);
-            gl.compileShader(s);
-            return s;
-        };
-        const vs = compile(gl.VERTEX_SHADER, vsSrc);
-        const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
-        glProgram = gl.createProgram();
-        gl.attachShader(glProgram, vs);
-        gl.attachShader(glProgram, fs);
-        gl.linkProgram(glProgram);
-        gl.useProgram(glProgram);
+        `
+    });
+    const smokePlane = new THREE.Mesh(new THREE.PlaneGeometry(26, 15), smokeMat);
+    smokePlane.position.set(0, 0, -4.2);
+    scene.add(smokePlane);
 
-        const buf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-        const loc = gl.getAttribLocation(glProgram, 'aPos');
-        gl.enableVertexAttribArray(loc);
-        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-        const mkTex = () => {
-            const t = gl.createTexture();
-            gl.bindTexture(gl.TEXTURE_2D, t);
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-            return t;
-        };
-        glTexA = mkTex();
-        glTexB = mkTex();
-
-        glUniforms = {
-            uTexA: gl.getUniformLocation(glProgram, 'uTexA'),
-            uTexB: gl.getUniformLocation(glProgram, 'uTexB'),
-            uBlend: gl.getUniformLocation(glProgram, 'uBlend'),
-            uCanvasSize: gl.getUniformLocation(glProgram, 'uCanvasSize'),
-            uImgSize: gl.getUniformLocation(glProgram, 'uImgSize'),
-            uMouse: gl.getUniformLocation(glProgram, 'uMouse'),
-            uSharp: gl.getUniformLocation(glProgram, 'uSharp')
-        };
-        gl.uniform1i(glUniforms.uTexA, 0);
-        gl.uniform1i(glUniforms.uTexB, 1);
-        return true;
+    // Helper: Crisp HiDPI Rounded-Rect Glass Texture
+    function rr(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
     }
-    initWebGLHero();
+
+    function createGlassTexture(w, h, drawFn, opts = {}) {
+        const cvs = document.createElement('canvas');
+        cvs.width = w;
+        cvs.height = h;
+        const c = cvs.getContext('2d');
+        c.clearRect(0, 0, w, h);
+
+        const radius = opts.radius || 28;
+        const fillAlpha = opts.fillAlpha ?? 0.15;
+
+        // Frosted monochrome silver glass body
+        const grad = c.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${fillAlpha + 0.05})`);
+        grad.addColorStop(0.5, `rgba(180, 192, 208, ${fillAlpha * 0.65})`);
+        grad.addColorStop(1, `rgba(255, 255, 255, ${fillAlpha * 0.45})`);
+        rr(c, 3, 3, w - 6, h - 6, radius);
+        c.fillStyle = grad;
+        c.fill();
+
+        // Diagonal glossy glass highlight reflection
+        const sheen = c.createLinearGradient(0, 0, w * 0.72, h * 0.72);
+        sheen.addColorStop(0, 'rgba(255,255,255,0.20)');
+        sheen.addColorStop(0.32, 'rgba(255,255,255,0.03)');
+        sheen.addColorStop(0.55, 'rgba(255,255,255,0.0)');
+        c.fillStyle = sheen;
+        c.fill();
+
+        // Sharp platinum specular border (with bright top-left & bottom-right catchlights)
+        const borderGrad = c.createLinearGradient(0, 0, w, h);
+        borderGrad.addColorStop(0, 'rgba(255,255,255,0.95)');
+        borderGrad.addColorStop(0.28, 'rgba(255,255,255,0.45)');
+        borderGrad.addColorStop(0.65, 'rgba(210,220,235,0.38)');
+        borderGrad.addColorStop(1, 'rgba(255,255,255,0.85)');
+        c.lineWidth = opts.borderWidth || 3;
+        c.strokeStyle = borderGrad;
+        c.stroke();
+
+        drawFn(c, w, h);
+
+        const tex = new THREE.CanvasTexture(cvs);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAniso;
+        tex.generateMipmaps = true;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        return tex;
+    }
+
+    // Create 3D Glass Card with subtle real physical edge thickness
+    function createGlassCardMesh(width3D, height3D, tex, thickness = 0.028) {
+        const group = new THREE.Group();
+
+        // Main crisp front face
+        const frontMat = new THREE.MeshPhysicalMaterial({
+            map: tex,
+            transparent: true,
+            roughness: 0.12,
+            metalness: 0.08,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.08,
+            reflectivity: 1.0,
+            side: THREE.DoubleSide,
+            depthWrite: false
+        });
+        const frontMesh = new THREE.Mesh(new THREE.PlaneGeometry(width3D, height3D), frontMat);
+        frontMesh.position.z = thickness * 0.5;
+        group.add(frontMesh);
+
+        // Subtle back glass ghost layer for real 3D glass thickness on 3/4 angles
+        const backMat = new THREE.MeshBasicMaterial({
+            map: tex,
+            transparent: true,
+            opacity: 0.22,
+            side: THREE.DoubleSide,
+            depthWrite: false
+        });
+        const backMesh = new THREE.Mesh(new THREE.PlaneGeometry(width3D, height3D), backMat);
+        backMesh.position.z = -thickness * 0.5;
+        group.add(backMesh);
+
+        return group;
+    }
+
+    // Procedural Starburst Specular Glint Sprite (matches frame_0030 top-edge flare)
+    function createFlareTexture() {
+        const cvs = document.createElement('canvas');
+        cvs.width = 512;
+        cvs.height = 512;
+        const c = cvs.getContext('2d');
+        const cx = 256, cy = 256;
+
+        // Soft core halo
+        const core = c.createRadialGradient(cx, cy, 0, cx, cy, 220);
+        core.addColorStop(0, 'rgba(255,255,255,1.0)');
+        core.addColorStop(0.12, 'rgba(240,248,255,0.85)');
+        core.addColorStop(0.32, 'rgba(200,220,255,0.22)');
+        core.addColorStop(1, 'rgba(255,255,255,0.0)');
+        c.fillStyle = core;
+        c.fillRect(0, 0, 512, 512);
+
+        // 4-point diagonal & horizontal crisp lens rays
+        c.save();
+        c.translate(cx, cy);
+        const drawRay = (angle, len, thick, alpha) => {
+            c.save();
+            c.rotate(angle);
+            const g = c.createLinearGradient(-len, 0, len, 0);
+            g.addColorStop(0, 'rgba(255,255,255,0)');
+            g.addColorStop(0.5, `rgba(255,255,255,${alpha})`);
+            g.addColorStop(1, 'rgba(255,255,255,0)');
+            c.fillStyle = g;
+            c.fillRect(-len, -thick * 0.5, len * 2, thick);
+            c.restore();
+        };
+        drawRay(0, 250, 7, 0.85);
+        drawRay(Math.PI / 4, 240, 5, 0.72);
+        drawRay(-Math.PI / 4, 240, 5, 0.72);
+        drawRay(Math.PI / 2, 160, 4, 0.45);
+        c.restore();
+
+        const tex = new THREE.CanvasTexture(cvs);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+    }
+
+    const flareMat = new THREE.SpriteMaterial({
+        map: createFlareTexture(),
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        opacity: 0.0
+    });
+    const topFlare = new THREE.Sprite(flareMat);
+    topFlare.scale.set(2.8, 2.8, 1);
+
+    // =========================================================================
+    // DRAW ALL 9 EXACT MONOCHROME GLASS UI TEXTURES (MATCHING VIDEO)
+    // =========================================================================
+    // 1. Back Outer Glass Frame (Sidebar + Topbar)
+    const texOuterFrame = createGlassTexture(1600, 1020, (c, w, h) => {
+        // Topbar & Sidebar thin dividers
+        c.strokeStyle = 'rgba(255,255,255,0.24)';
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(6, 86); c.lineTo(w - 6, 86); c.stroke();
+        c.beginPath(); c.moveTo(315, 86); c.lineTo(315, h - 6); c.stroke();
+
+        // Left logo dot + pill
+        c.fillStyle = 'rgba(255,255,255,0.88)';
+        c.beginPath(); c.arc(54, 44, 15, 0, Math.PI * 2); c.fill();
+        rr(c, 88, 33, 105, 22, 11); c.fillStyle = 'rgba(255,255,255,0.34)'; c.fill();
+
+        // Top nav pills
+        rr(c, 355, 34, 88, 20, 10); c.fillStyle = 'rgba(255,255,255,0.82)'; c.fill();
+        [470, 575, 680].forEach((x) => {
+            rr(c, x, 36, 78, 16, 8); c.fillStyle = 'rgba(255,255,255,0.28)'; c.fill();
+        });
+
+        // Search icon + bell + CTA pill top right
+        c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 2.5;
+        c.beginPath(); c.arc(w - 235, 42, 10, 0, Math.PI * 2); c.stroke();
+        c.beginPath(); c.moveTo(w - 227, 50); c.lineTo(w - 220, 57); c.stroke();
+        c.beginPath(); c.arc(w - 190, 44, 9, Math.PI, 0); c.lineTo(w - 181, 53); c.lineTo(w - 199, 53); c.closePath(); c.stroke();
+        rr(c, w - 154, 26, 116, 36, 18); c.fillStyle = 'rgba(255,255,255,0.88)'; c.fill();
+
+        // Sidebar 8 nav items
+        for (let i = 0; i < 8; i++) {
+            const y = 144 + i * 66;
+            if (i === 1) {
+                rr(c, 26, y - 14, 264, 48, 12);
+                c.fillStyle = 'rgba(255,255,255,0.16)';
+                c.fill();
+            }
+            rr(c, 48, y, 22, 22, 6);
+            c.fillStyle = i === 1 ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.48)';
+            c.fill();
+            rr(c, 88, y + 4, 110 + (i % 3) * 28, 14, 7);
+            c.fillStyle = i === 1 ? 'rgba(255,255,255,0.88)' : 'rgba(255,255,255,0.34)';
+            c.fill();
+        }
+        // Bottom user avatar & name
+        c.beginPath(); c.arc(62, h - 62, 24, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(255,255,255,0.85)'; c.fill();
+        c.beginPath(); c.arc(62, h - 66, 9, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(30,35,45,0.85)'; c.fill();
+        rr(c, 102, h - 72, 130, 14, 7); c.fillStyle = 'rgba(255,255,255,0.62)'; c.fill();
+        rr(c, 102, h - 50, 86, 10, 5); c.fillStyle = 'rgba(255,255,255,0.28)'; c.fill();
+    }, { radius: 34, fillAlpha: 0.12 });
+
+    // 2. Second Translucent Shell Frame (creates the double-pane glass split in frame_0060)
+    const texMidShell = createGlassTexture(1600, 1020, (c, w, h) => {
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(6, 86); c.lineTo(w - 6, 86); c.stroke();
+        rr(c, w - 154, 26, 116, 36, 18); c.fillStyle = 'rgba(255,255,255,0.55)'; c.fill();
+    }, { radius: 34, fillAlpha: 0.04, borderWidth: 3.5 });
+
+    // 3. Top-Center Hero Banner Card (wavy glass sheen + 2 pills)
+    const texBanner = createGlassTexture(860, 380, (c, w, h) => {
+        // Signature curved wave gloss on right side (from video)
+        const wg = c.createRadialGradient(w * 0.72, h * 0.45, 20, w * 0.72, h * 0.45, 280);
+        wg.addColorStop(0, 'rgba(255,255,255,0.28)');
+        wg.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = wg;
+        c.fillRect(0, 0, w, h);
+
+        c.strokeStyle = 'rgba(255,255,255,0.38)'; c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(w * 0.48, h); c.quadraticCurveTo(w * 0.65, h * 0.25, w, h * 0.35); c.stroke();
+        c.beginPath(); c.moveTo(w * 0.56, 0); c.quadraticCurveTo(w * 0.72, h * 0.62, w, h * 0.78); c.stroke();
+
+        rr(c, 48, 74, 310, 32, 16); c.fillStyle = 'rgba(255,255,255,0.84)'; c.fill();
+        rr(c, 48, 130, 390, 18, 9); c.fillStyle = 'rgba(255,255,255,0.36)'; c.fill();
+        rr(c, 48, 166, 280, 16, 8); c.fillStyle = 'rgba(255,255,255,0.26)'; c.fill();
+
+        rr(c, 48, 250, 165, 56, 18); c.fillStyle = 'rgba(255,255,255,0.92)'; c.fill();
+        rr(c, 232, 250, 165, 56, 18); c.strokeStyle = 'rgba(255,255,255,0.65)'; c.lineWidth = 2.5; c.stroke();
+    }, { radius: 24, fillAlpha: 0.16 });
+
+    // 4. Top-Right Profile Card (avatar, 3 bars, checkmark, toggle)
+    const texProfile = createGlassTexture(460, 380, (c, w, h) => {
+        c.beginPath(); c.arc(76, 76, 36, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,0.88)'; c.fill();
+        c.beginPath(); c.arc(76, 70, 13, 0, Math.PI * 2); c.fillStyle = 'rgba(28,32,42,0.85)'; c.fill();
+        rr(c, 132, 54, 155, 20, 10); c.fillStyle = 'rgba(255,255,255,0.75)'; c.fill();
+        rr(c, 132, 86, 100, 14, 7); c.fillStyle = 'rgba(255,255,255,0.32)'; c.fill();
+
+        [0.84, 0.56, 0.72].forEach((pct, i) => {
+            const y = 158 + i * 44;
+            rr(c, 42, y, w - 84, 14, 7); c.fillStyle = 'rgba(255,255,255,0.16)'; c.fill();
+            rr(c, 42, y, (w - 84) * pct, 14, 7); c.fillStyle = 'rgba(255,255,255,0.75)'; c.fill();
+        });
+
+        c.strokeStyle = 'rgba(255,255,255,0.88)'; c.lineWidth = 3.5;
+        c.beginPath(); c.arc(68, 322, 22, 0, Math.PI * 2); c.stroke();
+        c.beginPath(); c.moveTo(58, 322); c.lineTo(65, 329); c.lineTo(79, 314); c.stroke();
+
+        rr(c, w - 110, 306, 68, 32, 16); c.fillStyle = 'rgba(255,255,255,0.28)'; c.fill();
+        c.beginPath(); c.arc(w - 58, 322, 12, 0, Math.PI * 2); c.fillStyle = '#ffffff'; c.fill();
+    }, { radius: 24, fillAlpha: 0.16 });
+
+    // 5. Mid-Left Line Chart Card
+    const texLineChart = createGlassTexture(420, 360, (c, w, h) => {
+        rr(c, 36, 40, 165, 18, 9); c.fillStyle = 'rgba(255,255,255,0.78)'; c.fill();
+        rr(c, 36, 70, 220, 12, 6); c.fillStyle = 'rgba(255,255,255,0.30)'; c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.14)'; c.lineWidth = 2;
+        for (let i = 0; i < 4; i++) {
+            const y = 134 + i * 48;
+            c.beginPath(); c.moveTo(36, y); c.lineTo(w - 36, y); c.stroke();
+        }
+        c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 4.5;
+        c.beginPath();
+        c.moveTo(38, 286);
+        c.bezierCurveTo(110, 260, 155, 190, 220, 220);
+        c.bezierCurveTo(285, 250, 330, 145, w - 38, 165);
+        c.stroke();
+
+        c.strokeStyle = 'rgba(255,255,255,0.48)'; c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(38, 300);
+        c.bezierCurveTo(125, 225, 195, 275, 270, 195);
+        c.bezierCurveTo(320, 150, 355, 185, w - 38, 130);
+        c.stroke();
+    }, { radius: 24, fillAlpha: 0.16 });
+
+    // 6. Mid-Center Bar Chart Card
+    const texBarChart = createGlassTexture(420, 360, (c, w, h) => {
+        rr(c, 36, 40, 150, 18, 9); c.fillStyle = 'rgba(255,255,255,0.78)'; c.fill();
+        rr(c, w - 110, 36, 72, 24, 12); c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 2; c.stroke();
+        const bars = [86, 148, 112, 185, 132, 198, 162];
+        bars.forEach((bh, i) => {
+            const x = 44 + i * 49;
+            const y = 304 - bh;
+            rr(c, x, y, 28, bh, 8);
+            c.fillStyle = i === 5 ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.68)';
+            c.fill();
+        });
+    }, { radius: 24, fillAlpha: 0.16 });
+
+    // 7. Mid-Right Activity Feed Card
+    const texList = createGlassTexture(460, 360, (c, w, h) => {
+        rr(c, 36, 40, 155, 18, 9); c.fillStyle = 'rgba(255,255,255,0.78)'; c.fill();
+        for (let i = 0; i < 3; i++) {
+            const y = 96 + i * 78;
+            rr(c, 32, y, w - 64, 62, 14); c.fillStyle = 'rgba(255,255,255,0.08)'; c.fill();
+            c.beginPath(); c.arc(70, y + 31, 19, 0, Math.PI * 2);
+            c.fillStyle = i === 0 ? 'rgba(255,255,255,0.90)' : 'rgba(255,255,255,0.58)'; c.fill();
+            rr(c, 106, y + 16, 175, 12, 6); c.fillStyle = 'rgba(255,255,255,0.78)'; c.fill();
+            rr(c, 106, y + 36, 115, 10, 5); c.fillStyle = 'rgba(255,255,255,0.32)'; c.fill();
+        }
+    }, { radius: 24, fillAlpha: 0.16 });
+
+    // 8. Bottom-Left 3-Tile Grid Card
+    const texGrid = createGlassTexture(860, 300, (c, w, h) => {
+        rr(c, 38, 34, 195, 18, 9); c.fillStyle = 'rgba(255,255,255,0.74)'; c.fill();
+        for (let i = 0; i < 3; i++) {
+            const x = 38 + i * 268;
+            rr(c, x, 76, 248, 145, 16); c.fillStyle = 'rgba(255,255,255,0.16)'; c.fill();
+            rr(c, x, 236, 155, 14, 7); c.fillStyle = 'rgba(255,255,255,0.55)'; c.fill();
+            rr(c, x, 258, 105, 10, 5); c.fillStyle = 'rgba(255,255,255,0.28)'; c.fill();
+        }
+    }, { radius: 24, fillAlpha: 0.16 });
+
+    // 9. Bottom-Right Message/Action Widget (exact 8th card from frame_0001/0120)
+    const texWidget = createGlassTexture(460, 300, (c, w, h) => {
+        c.beginPath(); c.arc(62, 64, 22, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,0.72)'; c.fill();
+        rr(c, 100, 52, 165, 16, 8); c.fillStyle = 'rgba(255,255,255,0.65)'; c.fill();
+        rr(c, 36, 110, w - 72, 92, 16); c.fillStyle = 'rgba(255,255,255,0.12)'; c.fill();
+        rr(c, 54, 134, 210, 12, 6); c.fillStyle = 'rgba(255,255,255,0.38)'; c.fill();
+        rr(c, 54, 160, 155, 12, 6); c.fillStyle = 'rgba(255,255,255,0.24)'; c.fill();
+        rr(c, w - 156, 226, 120, 42, 21); c.fillStyle = 'rgba(255,255,255,0.88)'; c.fill();
+    }, { radius: 24, fillAlpha: 0.16 });
+
+    // =========================================================================
+    // 3D SPACE-GRAY ALUMINUM LAPTOP CHASSIS (RISES IN ACT 3-4)
+    // =========================================================================
+    const laptopGroup = new THREE.Group();
+    const aluminumMat = new THREE.MeshStandardMaterial({
+        color: 0x3b4048,
+        metalness: 0.82,
+        roughness: 0.28,
+        transparent: true,
+        opacity: 0
+    });
+    const darkBezelMat = new THREE.MeshStandardMaterial({
+        color: 0x0b0c10,
+        metalness: 0.4,
+        roughness: 0.22,
+        transparent: true,
+        opacity: 0
+    });
+
+    // Screen Lid Outer Aluminum Frame (sits directly behind the assembled glass dashboard)
+    const lidFrame = new THREE.Mesh(new THREE.BoxGeometry(5.82, 3.74, 0.08), aluminumMat);
+    lidFrame.position.set(0, 0, -0.14);
+    laptopGroup.add(lidFrame);
+
+    const lidScreenBg = new THREE.Mesh(new THREE.PlaneGeometry(5.68, 3.60), darkBezelMat);
+    lidScreenBg.position.set(0, 0, -0.095);
+    laptopGroup.add(lidScreenBg);
+
+    // Laptop Base Deck + Crisp Procedural Backlit Keyboard Texture
+    const kbCanvas = document.createElement('canvas');
+    kbCanvas.width = 1024;
+    kbCanvas.height = 640;
+    const kc = kbCanvas.getContext('2d');
+    kc.fillStyle = '#2d3138';
+    kc.fillRect(0, 0, 1024, 640);
+    // Keyboard recessed well
+    rr(kc, 64, 44, 896, 320, 16);
+    kc.fillStyle = '#0e1014';
+    kc.fill();
+    // Crisp keyboard keys
+    for (let row = 0; row < 5; row++) {
+        const cols = row === 4 ? 8 : 13;
+        const kw = (852 - (cols - 1) * 10) / cols;
+        for (let col = 0; col < cols; col++) {
+            const x = 86 + col * (kw + 10);
+            const y = 64 + row * 58;
+            rr(kc, x, y, kw, 46, 6);
+            kc.fillStyle = '#1b1e25';
+            kc.fill();
+            kc.strokeStyle = 'rgba(255,255,255,0.16)';
+            kc.lineWidth = 1.5;
+            kc.stroke();
+        }
+    }
+    // Trackpad
+    rr(kc, 342, 392, 340, 206, 18);
+    kc.fillStyle = '#242830';
+    kc.fill();
+    kc.strokeStyle = 'rgba(255,255,255,0.18)';
+    kc.lineWidth = 2;
+    kc.stroke();
+
+    const kbTex = new THREE.CanvasTexture(kbCanvas);
+    kbTex.colorSpace = THREE.SRGBColorSpace;
+    kbTex.anisotropy = maxAniso;
+
+    const baseTopMat = new THREE.MeshStandardMaterial({
+        map: kbTex,
+        metalness: 0.65,
+        roughness: 0.34,
+        transparent: true,
+        opacity: 0
+    });
+    const baseDeck = new THREE.Mesh(
+        new THREE.BoxGeometry(5.96, 0.14, 3.85),
+        [aluminumMat, aluminumMat, baseTopMat, aluminumMat, aluminumMat, aluminumMat]
+    );
+    baseDeck.position.set(0, -1.94, 1.78);
+    laptopGroup.add(baseDeck);
+
+    // Subtle dark reflective studio table beneath laptop
+    const floorMat = new THREE.MeshStandardMaterial({
+        color: 0x0b0c10,
+        metalness: 0.35,
+        roughness: 0.42,
+        transparent: true,
+        opacity: 0
+    });
+    const studioFloor = new THREE.Mesh(new THREE.PlaneGeometry(30, 18), floorMat);
+    studioFloor.rotation.x = -Math.PI / 2;
+    studioFloor.position.set(0, -2.02, 1.5);
+    laptopGroup.add(studioFloor);
+
+    // Root container
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+    rootGroup.add(laptopGroup);
+    rootGroup.add(topFlare);
+
+    // Subtle Floating Ambient Dust Motes in 3D Space (extra depth & polish)
+    const moteCount = 70;
+    const motePos = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+        motePos[i * 3] = (Math.random() - 0.5) * 14;
+        motePos[i * 3 + 1] = (Math.random() - 0.5) * 7;
+        motePos[i * 3 + 2] = (Math.random() - 0.5) * 5;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+    const moteMat = new THREE.PointsMaterial({
+        color: 0xe2e8f0,
+        size: 0.035,
+        transparent: true,
+        opacity: 0.32,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+    });
+    const dustMotes = new THREE.Points(moteGeo, moteMat);
+    scene.add(dustMotes);
+
+    // =========================================================================
+    // 9 GLASS LAYERS: ASSEMBLED (p0) -> EXPLODED (pMid) -> LOCKED ON LAPTOP (pEnd)
+    // =========================================================================
+    const cards = [
+        {
+            // Back main glass frame
+            mesh: createGlassCardMesh(5.55, 3.50, texOuterFrame, 0.03),
+            p0: [0, 0, -0.05],
+            pMid: [-1.45, 0.02, -1.55],
+            pEnd: [0, 0, -0.06],
+            rMid: [0.01, 0.06, 0]
+        },
+        {
+            // Translucent front shell (splits cleanly like frame_0060)
+            mesh: createGlassCardMesh(5.55, 3.50, texMidShell, 0.02),
+            p0: [0, 0, 0.01],
+            pMid: [0.15, 0.06, -0.45],
+            pEnd: [0, 0, -0.02],
+            rMid: [0.01, 0.02, 0]
+        },
+        {
+            // Top-center Hero Banner
+            mesh: createGlassCardMesh(2.40, 1.04, texBanner),
+            p0: [0.05, 0.80, 0.04],
+            pMid: [0.65, 1.02, 0.65],
+            pEnd: [0.05, 0.80, 0.02],
+            rMid: [-0.03, -0.05, 0]
+        },
+        {
+            // Top-right Profile Card
+            mesh: createGlassCardMesh(1.36, 1.04, texProfile),
+            p0: [2.02, 0.80, 0.04],
+            pMid: [2.58, 1.15, 1.15],
+            pEnd: [2.02, 0.80, 0.02],
+            rMid: [-0.02, -0.10, 0.01]
+        },
+        {
+            // Mid-left Line Chart
+            mesh: createGlassCardMesh(1.16, 0.98, texLineChart),
+            p0: [-0.57, -0.26, 0.05],
+            pMid: [-0.75, -0.22, 1.35],
+            pEnd: [-0.57, -0.26, 0.02],
+            rMid: [0.02, 0.05, -0.01]
+        },
+        {
+            // Mid-center Bar Chart
+            mesh: createGlassCardMesh(1.16, 0.98, texBarChart),
+            p0: [0.67, -0.26, 0.05],
+            pMid: [1.05, -0.26, 0.95],
+            pEnd: [0.67, -0.26, 0.02],
+            rMid: [0.01, -0.04, 0]
+        },
+        {
+            // Mid-right Activity Feed
+            mesh: createGlassCardMesh(1.36, 0.98, texList),
+            p0: [2.02, -0.26, 0.05],
+            pMid: [2.65, -0.30, 0.45],
+            pEnd: [2.02, -0.26, 0.02],
+            rMid: [0.02, -0.08, 0]
+        },
+        {
+            // Bottom-left 3-Tile Grid
+            mesh: createGlassCardMesh(2.40, 0.82, texGrid),
+            p0: [0.05, -1.24, 0.04],
+            pMid: [0.45, -1.32, 1.55],
+            pEnd: [0.05, -1.24, 0.02],
+            rMid: [0.04, -0.02, 0]
+        },
+        {
+            // Bottom-right Widget
+            mesh: createGlassCardMesh(1.36, 0.82, texWidget),
+            p0: [2.02, -1.24, 0.04],
+            pMid: [2.62, -1.35, 0.85],
+            pEnd: [2.02, -1.24, 0.02],
+            rMid: [0.03, -0.09, 0]
+        }
+    ];
+
+    cards.forEach((c) => {
+        c.mesh.position.set(c.p0[0], c.p0[1], c.p0[2]);
+        rootGroup.add(c.mesh);
+    });
 
     function resizeCanvas() {
+        const w = window.innerWidth;
+        const h = Math.max(1, window.innerHeight);
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.floor(window.innerWidth * dpr);
-        const h = Math.floor(window.innerHeight * dpr);
-        canvas.width = w;
-        canvas.height = h;
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+
+        // Gate canvases use 1x backing store for instant split-gate capture without lag
         if (gateLeft) { gateLeft.width = w; gateLeft.height = h; }
         if (gateRight) { gateRight.width = w; gateRight.height = h; }
-        if (gl) {
-            gl.viewport(0, 0, w, h);
-        } else if (ctx) {
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
-        }
-        lastDrawnExact = -1;
         gateCaptured = false;
-        if (isReady) drawFrame(currentProgress, 0);
-    }
-
-    function isFrameReady(f) {
-        if (!f) return false;
-        if (typeof ImageBitmap !== 'undefined' && f instanceof ImageBitmap) return true;
-        return f.complete && f.naturalWidth > 0;
-    }
-
-    function drawCoverImage(img) {
-        if (!isFrameReady(img)) return;
-        const cw = canvas.width;
-        const ch = canvas.height;
-        const iw = img.width || img.naturalWidth;
-        const ih = img.height || img.naturalHeight;
-        const scale = Math.max(cw / iw, ch / ih);
-        const dw = iw * scale;
-        const dh = ih * scale;
-        const dx = (cw - dw) * 0.5;
-        const dy = (ch - dh) * 0.5;
-        ctx.drawImage(img, dx, dy, dw, dh);
-    }
-
-    function getBestLoadedFrame(idx) {
-        if (isFrameReady(frames[idx])) return frames[idx];
-        for (let offset = 1; offset < 20; offset++) {
-            if (idx - offset >= 0 && isFrameReady(frames[idx - offset])) {
-                return frames[idx - offset];
-            }
-            if (idx + offset < TOTAL_FRAMES && isFrameReady(frames[idx + offset])) {
-                return frames[idx + offset];
-            }
-        }
-        return null;
-    }
-
-    function renderWebGLPair(imgA, imgB, blend) {
-        if (!gl || !glProgram || !isFrameReady(imgA)) return;
-        gl.useProgram(glProgram);
-
-        if (glUploadedA !== imgA) {
-            gl.activeTexture(gl.TEXTURE0);
-            gl.bindTexture(gl.TEXTURE_2D, glTexA);
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgA);
-            glUploadedA = imgA;
-        }
-        if (imgB && imgB !== imgA && blend > 0.02 && blend < 0.98 && isFrameReady(imgB)) {
-            if (glUploadedB !== imgB) {
-                gl.activeTexture(gl.TEXTURE1);
-                gl.bindTexture(gl.TEXTURE_2D, glTexB);
-                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgB);
-                glUploadedB = imgB;
-            }
-        } else {
-            blend = 0.0;
-        }
-
-        const iw = imgA.width || imgA.naturalWidth || 2560;
-        const ih = imgA.height || imgA.naturalHeight || 1440;
-        gl.uniform1f(glUniforms.uBlend, blend);
-        gl.uniform2f(glUniforms.uCanvasSize, canvas.width, canvas.height);
-        gl.uniform2f(glUniforms.uImgSize, iw, ih);
-        gl.uniform2f(glUniforms.uMouse, curMouseX, curMouseY);
-        gl.uniform1f(glUniforms.uSharp, 0.55);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-
-    function drawFrame(p, velocity = 0, forceRedraw = false) {
-        const seqP = Math.max(0, Math.min(1, (p - 0.02) / 0.86));
-        const exactFrame = seqP * (TOTAL_FRAMES - 1);
-
-        // Saat berhenti (velocity kecil), kunci ke 1 frame tunggal terdekat agar tidak blur/dobel!
-        const isSettled = velocity < 0.004;
-        const targetExact = isSettled ? Math.round(exactFrame) : exactFrame;
-
-        if (!forceRedraw) {
-            if (isSettled && lastWasSettled && Math.abs(targetExact - lastDrawnExact) < 0.0015 && lastDrawnExact >= 0) return;
-            if (!isSettled && Math.abs(targetExact - lastDrawnExact) < 0.0015 && lastDrawnExact >= 0) return;
-        }
-
-        if (isSettled) {
-            const singleIdx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(exactFrame)));
-            const img = getBestLoadedFrame(singleIdx);
-            if (img) {
-                if (gl) {
-                    renderWebGLPair(img, null, 0);
-                } else if (ctx) {
-                    ctx.globalAlpha = 1;
-                    drawCoverImage(img);
-                }
-                lastDrawnExact = targetExact;
-                lastWasSettled = true;
-            }
-            return;
-        }
-        lastWasSettled = false;
-
-        const idxA = Math.min(TOTAL_FRAMES - 1, Math.floor(exactFrame));
-        const idxB = Math.min(TOTAL_FRAMES - 1, idxA + 1);
-        const blend = exactFrame - idxA;
-
-        const imgA = getBestLoadedFrame(idxA);
-        const imgB = getBestLoadedFrame(idxB);
-
-        if (imgA) {
-            if (gl) {
-                renderWebGLPair(imgA, imgB, blend);
-            } else if (ctx) {
-                ctx.globalAlpha = 1;
-                drawCoverImage(imgA);
-                if (imgB && imgB !== imgA && blend > 0.04 && blend < 0.96) {
-                    ctx.globalAlpha = blend;
-                    drawCoverImage(imgB);
-                }
-                ctx.globalAlpha = 1;
-            }
-            lastDrawnExact = targetExact;
-        }
     }
 
     function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function smoothstep(t) { return t * t * (3 - 2 * t); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
 
-    function updateMovingTexts(p) {
-        frameTexts.forEach((item) => {
-            if (!item.el) return;
-            if (p < item.start || p > item.end) {
-                item.el.style.opacity = '0';
-                return;
-            }
-            const localP = (p - item.start) / (item.end - item.start); // 0 -> 1
-            let opacity = 1;
-            if (localP < 0.24) opacity = localP / 0.24;
-            else if (localP > 0.76) opacity = (1 - localP) / 0.24;
-            opacity = clamp01(opacity);
+    function render3DScene(p, nowSec) {
+        // Smoother 4-Act Timeline over 850vh:
+        // Intro (0.00 -> 0.18): Card sits cleanly on RIGHT side (unobstructed by left hero text), glides to center on scroll
+        // Act 1 (0.14 -> 0.30): Centered + Starburst Top-Edge Glint sweeps bezel
+        // Act 2 (0.24 -> 0.58): Explode & Orbit 3/4 Isometric
+        // Act 3 (0.58 -> 0.82): Reassemble + Space-Gray Laptop rises underneath
+        // Act 4 (0.82 -> 0.90): Hero Laptop Showcase on Dark Studio Floor
+        const centerGlide = smoothstep(clamp01(p / 0.18));
+        const explodeIn = smoothstep(clamp01((p - 0.22) / 0.30));
+        const reassemble = smoothstep(clamp01((p - 0.58) / 0.24));
+        const explodeAmt = explodeIn * (1.0 - reassemble);
+        const laptopAmt = smoothstep(clamp01((p - 0.64) / 0.22));
 
-            item.el.style.opacity = String(opacity);
-            if (item.dir === 'right') {
-                const x = (1 - opacity) * 90;
-                item.el.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-            } else if (item.dir === 'top') {
-                const y = (1 - opacity) * -80;
-                item.el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-            } else {
-                const x = (1 - opacity) * -90;
-                item.el.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-            }
-        });
+        smokeUniforms.uTime.value = nowSec;
+        smokeUniforms.uMouse.value.set(curMouseX, curMouseY);
+        smokeUniforms.uLaptopP.value = laptopAmt;
+
+        // Gentle 3D dust drift
+        dustMotes.rotation.y = nowSec * 0.018;
+        dustMotes.position.y = Math.sin(nowSec * 0.35) * 0.12;
+
+        // Top-bezel Starburst Flare (peaks around p = 0.24)
+        const flareBell = Math.exp(-Math.pow((p - 0.24) / 0.085, 2));
+        flareMat.opacity = flareBell * 0.95;
+        topFlare.position.set(lerp(-1.5, 1.5, clamp01((p - 0.08) / 0.32)), 1.74, 0.14);
+        const flareScale = 1.6 + flareBell * 1.9;
+        topFlare.scale.set(flareScale, flareScale, 1);
+
+        // Camera Choreography
+        let camX, camY, camZ;
+        if (p < 0.56) {
+            const t = smoothstep(clamp01((p - 0.12) / 0.44));
+            camX = lerp(0.15, -2.75, t);
+            camY = lerp(0.08, 0.34, t);
+            camZ = lerp(8.5, 7.9, t);
+        } else {
+            const t = smoothstep(clamp01((p - 0.56) / 0.30));
+            camX = lerp(-2.75, 0.68, t);
+            camY = lerp(0.34, 0.44, t);
+            camZ = lerp(7.9, 8.7, t);
+        }
+        camera.position.set(camX + curMouseX * 0.36, camY - curMouseY * 0.20, camZ);
+        camera.lookAt(lerp(0.15, 0.0, laptopAmt), lerp(0.0, -0.30, laptopAmt), 0.2);
+
+        // Real 3D Cursor Specular Light
+        cursorLight.position.set(curMouseX * 4.2, -curMouseY * 2.6, 3.6);
+
+        // Position & Rotate all 9 Glass Layers
+        for (let i = 0; i < cards.length; i++) {
+            const c = cards[i];
+            const idleFloat = Math.sin(nowSec * 1.05 + i * 0.85) * 0.025 * (1.0 - laptopAmt);
+            const bx = lerp(c.p0[0], c.pEnd[0], reassemble);
+            const by = lerp(c.p0[1], c.pEnd[1], reassemble);
+            const bz = lerp(c.p0[2], c.pEnd[2], reassemble);
+
+            c.mesh.position.set(
+                lerp(bx, c.pMid[0], explodeAmt),
+                lerp(by, c.pMid[1], explodeAmt) + idleFloat,
+                lerp(bz, c.pMid[2], explodeAmt)
+            );
+            c.mesh.rotation.set(
+                c.rMid[0] * explodeAmt - curMouseY * 0.03 * (1 - laptopAmt * 0.5),
+                c.rMid[1] * explodeAmt + curMouseX * 0.04 * (1 - laptopAmt * 0.5),
+                c.rMid[2] * explodeAmt
+            );
+        }
+
+        // Materialize & Rise 3D Laptop Chassis smoothly during Act 3-4
+        aluminumMat.opacity = laptopAmt;
+        darkBezelMat.opacity = laptopAmt * 0.92;
+        baseTopMat.opacity = laptopAmt;
+        floorMat.opacity = laptopAmt * 0.88;
+        laptopGroup.position.y = lerp(-0.55, 0.0, laptopAmt);
+
+        // Right-corner hero placement at p=0 (avoids left hero text), glides smoothly to center on scroll
+        const isMobile = window.innerWidth < 768;
+        const baseScale = isMobile ? 0.52 : lerp(0.76, 0.96, centerGlide);
+        rootGroup.scale.setScalar(baseScale);
+        rootGroup.position.x = isMobile ? 0.0 : lerp(2.15, 0.0, centerGlide);
+        rootGroup.position.y = isMobile ? lerp(-0.85, 0.15, centerGlide) : lerp(-0.08, 0.22, laptopAmt);
+        rootGroup.rotation.y = isMobile ? 0.0 : lerp(-0.24, 0.0, centerGlide);
+
+        renderer.render(scene, camera);
     }
 
-    let mouseMoved = false;
-    function updateScene(p, velocity = 0, didMouseMove = false) {
-        // 1. Intro phase (0.00 -> 0.08): left text & scrim hide immediately on scroll
-        const introP = clamp01(p / 0.08);
+    function updateScene(p, nowSec) {
+        const introP = clamp01(p / 0.07);
         if (textCol) {
             textCol.style.opacity = String(1 - introP);
             textCol.style.transform = `translate3d(${-introP * 140}px, 0, 0)`;
             textCol.style.pointerEvents = introP > 0.4 ? 'none' : 'auto';
         }
-        if (textScrim) {
-            textScrim.style.opacity = String(1 - introP);
+        if (ctaBar) {
+            ctaBar.style.opacity = String(1 - introP);
+            ctaBar.style.transform = `translate3d(0, ${introP * 40}px, 0)`;
+            ctaBar.style.visibility = introP > 0.8 ? 'hidden' : 'visible';
         }
-        if (scrollCue) {
-            scrollCue.style.opacity = p > 0.02 ? '0' : '1';
+        if (textScrim) textScrim.style.opacity = String(1 - introP);
+        if (scrollCue) scrollCue.style.opacity = p > 0.015 ? '0' : '1';
+
+        if (p < 0.88) {
+            render3DScene(p, nowSec);
         }
 
-        // Canvas is always visible from p=0 as Hero background; vignette fades in once text hides
-        const canvasOpacity = 1;
-        const vignetteOpacity = introP;
-
-        // 2. Gentle, sharp forward zoom (max 1.08x)
-        const seqZoomP = clamp01((p - 0.02) / 0.86);
-        const zoomScale = 1.0 + seqZoomP * 0.08;
-        canvas.style.transform = `scale(${zoomScale.toFixed(4)})`;
-
-        // 3. 3 Aesthetic Quotes moving top-to-bottom
-        updateMovingTexts(p);
-
-        drawFrame(p, velocity, mouseMoved);
-
-        // 4. Finale Split-Gate (0.88 -> 1.00): Belah 2 buka gerbang kiri & kanan langsung ke Section 2!
         if (p >= 0.88 && gateLeft && gateRight && gateLeftCtx && gateRightCtx) {
             const gateP = clamp01((p - 0.88) / 0.12);
             if (!gateCaptured) {
-                // Pastikan frame terakhir digambar tunggal & tajam sebelum dibelah miring /
-                drawFrame(0.88, 0);
-                gateLeftCtx.drawImage(canvas, 0, 0);
-                gateRightCtx.drawImage(canvas, 0, 0);
+                render3DScene(0.88, nowSec);
+                gateLeftCtx.drawImage(canvas, 0, 0, gateLeft.width, gateLeft.height);
+                gateRightCtx.drawImage(canvas, 0, 0, gateRight.width, gateRight.height);
                 gateCaptured = true;
             }
             canvas.style.opacity = '0';
             if (vignette) vignette.style.opacity = '0';
-            if (homeSection) homeSection.style.backgroundColor = '#FFFBF5';
             if (gateBackdrop) gateBackdrop.style.opacity = '1';
-
             gateLeft.style.opacity = '1';
             gateRight.style.opacity = '1';
             gateLeft.style.transform = `translate3d(${(-gateP * 102).toFixed(2)}%, 0, 0)`;
             gateRight.style.transform = `translate3d(${(gateP * 102).toFixed(2)}%, 0, 0)`;
         } else {
             gateCaptured = false;
-            canvas.style.opacity = String(canvasOpacity);
-            if (vignette) vignette.style.opacity = String(vignetteOpacity);
-            if (homeSection) homeSection.style.backgroundColor = '#FFFBF5';
+            canvas.style.opacity = '1';
+            if (vignette) vignette.style.opacity = String(introP);
             if (gateBackdrop) gateBackdrop.style.opacity = '0';
             if (gateLeft) { gateLeft.style.opacity = '0'; gateLeft.style.transform = 'translate3d(0,0,0)'; }
             if (gateRight) { gateRight.style.opacity = '0'; gateRight.style.transform = 'translate3d(0,0,0)'; }
@@ -529,11 +1054,7 @@ include 'header.php';
     function computeTargetProgress() {
         const rect = track.getBoundingClientRect();
         const scrollable = track.offsetHeight - window.innerHeight;
-        if (scrollable <= 0) {
-            targetProgress = 0;
-            return;
-        }
-        targetProgress = clamp01(-rect.top / scrollable);
+        targetProgress = scrollable <= 0 ? 0 : clamp01(-rect.top / scrollable);
     }
 
     let lastTime = performance.now();
@@ -542,24 +1063,28 @@ include 'header.php';
         lastTime = now;
 
         if (lenis) lenis.raf(now);
+        computeTargetProgress();
 
-        if (isReady) {
-            computeTargetProgress();
-            // Frame-rate independent exponential smoothing (same buttery feel on 60Hz, 120Hz, 144Hz)
-            const alpha = 1 - Math.exp(-8.5 * dt);
-            const prevProgress = currentProgress;
+        // Skip WebGL render when scrolled past the hero gate (p >= 1.0) so lower sections run at full FPS
+        if (currentProgress < 0.999 || targetProgress < 0.999) {
+            const alpha = 1 - Math.exp(-16.0 * dt);
             currentProgress += (targetProgress - currentProgress) * alpha;
-            if (Math.abs(targetProgress - currentProgress) < 0.0001) {
-                currentProgress = targetProgress;
-            }
-            const velocity = Math.abs(targetProgress - currentProgress) + Math.abs(currentProgress - prevProgress);
-            const prevMX = curMouseX, prevMY = curMouseY;
-            const mAlpha = 1 - Math.exp(-6.0 * dt);
+            if (Math.abs(targetProgress - currentProgress) < 0.0001) currentProgress = targetProgress;
+
+            const mAlpha = 1 - Math.exp(-7.0 * dt);
             curMouseX += (targetMouseX - curMouseX) * mAlpha;
             curMouseY += (targetMouseY - curMouseY) * mAlpha;
-            mouseMoved = gl && (Math.abs(curMouseX - prevMX) > 0.0005 || Math.abs(curMouseY - prevMY) > 0.0005);
-            updateScene(currentProgress, velocity, mouseMoved);
+
+            updateScene(currentProgress, now * 0.001);
         }
+
+        if (cursorGlow && glowVisible) {
+            const gAlpha = 1 - Math.exp(-14.0 * dt);
+            glowCurX += (glowTargetX - glowCurX) * gAlpha;
+            glowCurY += (glowTargetY - glowCurY) * gAlpha;
+            cursorGlow.style.transform = `translate3d(${glowCurX.toFixed(1)}px, ${glowCurY.toFixed(1)}px, 0)`;
+        }
+
         requestAnimationFrame(tick);
     }
 
@@ -571,73 +1096,21 @@ include 'header.php';
         document.documentElement.style.scrollBehavior = 'auto';
         if (typeof Lenis !== 'undefined') {
             lenis = new Lenis({
-                lerp: 0.075,
+                lerp: 0.09,
                 smoothWheel: true,
                 wheelMultiplier: 0.85,
-                touchMultiplier: 1.2,
+                touchMultiplier: 1.15,
                 anchors: true
             });
-            if (window.location.hash) {
-                const target = document.querySelector(window.location.hash);
-                if (target) {
-                    setTimeout(() => lenis.scrollTo(target, { immediate: true }), 50);
-                }
-            }
         }
-    }
-
-    async function preloadAllFrames() {
-        const prioritySet = new Set();
-        for (let i = 0; i < 6; i++) prioritySet.add(i);
-        for (let i = 0; i < TOTAL_FRAMES; i += 4) prioritySet.add(i);
-        const priorityIndices = Array.from(prioritySet);
-        const restIndices = [];
-        for (let i = 0; i < TOTAL_FRAMES; i++) {
-            if (!prioritySet.has(i)) restIndices.push(i);
-        }
-
-        const loadOne = async (i) => {
-            try {
-                const res = await fetch(FRAME_PATH(i + 1));
-                const blob = await res.blob();
-                if (typeof createImageBitmap !== 'undefined') {
-                    frames[i] = await createImageBitmap(blob);
-                } else {
-                    const img = new Image();
-                    img.src = URL.createObjectURL(blob);
-                    await new Promise((r) => { img.onload = img.onerror = r; });
-                    frames[i] = img;
-                }
-            } catch (e) {
-                const img = new Image();
-                img.src = FRAME_PATH(i + 1);
-                await new Promise((r) => { img.onload = img.onerror = r; });
-                frames[i] = img;
-            }
-        };
-
-        initLenis();
-        computeTargetProgress();
-
-        // Phase 1: Load 28 evenly-spaced keyframes immediately in parallel
-        await Promise.all(priorityIndices.map((idx) => loadOne(idx)));
-        drawFrame(currentProgress);
-
-        // Phase 2: Silently decode remaining frames into GPU ImageBitmaps in background
-        const BATCH_SIZE = 24;
-        for (let start = 0; start < restIndices.length; start += BATCH_SIZE) {
-            const batch = restIndices.slice(start, start + BATCH_SIZE).map((idx) => loadOne(idx));
-            await Promise.all(batch);
-        }
-        lastDrawnExact = -1;
-        drawFrame(currentProgress);
     }
 
     window.addEventListener('scroll', computeTargetProgress, { passive: true });
     window.addEventListener('resize', resizeCanvas, { passive: true });
 
+    initLenis();
     resizeCanvas();
-    preloadAllFrames();
+    computeTargetProgress();
     requestAnimationFrame(tick);
 })();
 </script>
