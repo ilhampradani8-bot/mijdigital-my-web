@@ -74,18 +74,10 @@ include 'header.php';
              cursorDetected: true
          }">
 
-    <!-- Last-Frame Dark-Blur Backdrop Revealed When Diagonal Split-Gate Opens -->
+    <!-- Dark Studio Backdrop Revealed When Diagonal Split-Gate Opens -->
     <div id="hero-gate-backdrop"
-         class="absolute inset-0 z-0 bg-[#09090d] pointer-events-none opacity-0 flex items-center justify-center overflow-hidden">
-        <img src="/assets/frames-glassmorphism-1080p/frame_0120.webp?v=1"
-             alt=""
-             width="1920"
-             height="1080"
-             loading="lazy"
-             decoding="async"
-             style="filter: brightness(0.58) contrast(1.14) saturate(1.08);"
-             class="absolute inset-0 w-full h-full object-cover scale-105 select-none">
-        <div class="absolute inset-0 bg-black/65"></div>
+         class="absolute inset-0 z-0 bg-[#050608] pointer-events-none opacity-0 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.12)_0%,rgba(5,6,8,0.95)_68%)]"></div>
         <div class="relative z-10 text-center px-6">
             <p class="text-orange-400 font-modernica font-bold tracking-[0.35em] text-xs uppercase mb-2">MIJ Digital ENT</p>
             <p class="font-modernica text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">What Clients Say ↓</p>
