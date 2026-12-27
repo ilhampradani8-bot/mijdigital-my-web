@@ -10,19 +10,26 @@ $headerLogoClass = 'h-9 md:h-12';
 include 'header.php'; 
 ?>
 <style>
+    @font-face {
+        font-family: 'Avalon';
+        src: url('/assets/fonts/Avalon.ttf') format('truetype');
+        font-weight: 400 900;
+        font-style: normal;
+        font-display: swap;
+    }
     .hero-holo-white {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 800;
+        font-family: 'Avalon', 'Montserrat', sans-serif;
+        font-weight: 400;
         color: transparent;
-        -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.88);
+        -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.9);
         paint-order: stroke fill;
         background-image: radial-gradient(circle 95px at var(--hx, -999px) var(--hy, -999px), #ffffff 0%, rgba(255, 255, 255, 0.92) 45%, transparent 72%);
         -webkit-background-clip: text;
         background-clip: text;
     }
     .hero-holo-orange {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 800;
+        font-family: 'Avalon', 'Montserrat', sans-serif;
+        font-weight: 400;
         color: transparent;
         -webkit-text-stroke: 1.5px #f97316;
         paint-order: stroke fill;

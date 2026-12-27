@@ -16,6 +16,13 @@
   font-style: italic;
   font-display: swap;
 }
+@font-face {
+  font-family: 'TypoGraphica';
+  src: url('/assets/fonts/TypoGraphica_demo.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
 /* Professional Footer Styling */
 .footer-section {
   background-color: #ffffff;
@@ -356,13 +363,34 @@
             </div>
         </div>
 
-        <!-- Giant Full-Width Sharp Display Wordmark (Edge-to-Edge Top/Bottom/Left/Right) -->
-        <div class="w-full overflow-hidden m-0 p-0 select-none pointer-events-none relative z-10">
-            <div class="w-full text-center font-black uppercase tracking-[-0.03em] leading-[0.76] whitespace-nowrap text-black origin-center scale-x-[1.03] scale-y-[1.12]"
-                 style="font-size: 16.4vw; font-family: 'Anallop', Arial, Helvetica, sans-serif;">
-                MIJ DIGITAL
-            </div>
+        <!-- Giant Full-Width Sharp Display Wordmark (Auto-Fitted Edge-to-Edge SVG, Zero Clipping) -->
+        <div class="w-full m-0 p-0 select-none pointer-events-none relative z-10 leading-none">
+            <svg id="footer-wordmark-svg" class="w-full h-auto block" viewBox="0 0 1000 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <text id="footer-wordmark-text" x="0" y="150" fill="#000000"
+                      style="font-family: 'TypoGraphica', Arial, Helvetica, sans-serif; font-size: 160px; font-weight: 400; text-transform: uppercase;">MIJ DIGITAL</text>
+            </svg>
         </div>
+        <script>
+            (function() {
+                function fitFooterWordmark() {
+                    var svg = document.getElementById('footer-wordmark-svg');
+                    var txt = document.getElementById('footer-wordmark-text');
+                    if (!svg || !txt) return;
+                    try {
+                        var bb = txt.getBBox();
+                        if (bb.width > 0 && bb.height > 0) {
+                            var padY = bb.height * 0.04;
+                            svg.setAttribute('viewBox', bb.x.toFixed(2) + ' ' + (bb.y - padY).toFixed(2) + ' ' + bb.width.toFixed(2) + ' ' + (bb.height + padY * 2).toFixed(2));
+                        }
+                    } catch (e) {}
+                }
+                fitFooterWordmark();
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(fitFooterWordmark);
+                }
+                window.addEventListener('load', fitFooterWordmark);
+            })();
+        </script>
 
         <!-- Copyright Bar -->
         <div class="copyright-area">
