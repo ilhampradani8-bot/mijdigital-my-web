@@ -151,9 +151,15 @@
    <!-- AUTO-ARTICLES-START -->
    <url>
       <loc>https://mijdigital.my/articles</loc>
-      <lastmod>2026-12-26</lastmod>
+      <lastmod>2026-12-27</lastmod>
       <changefreq>daily</changefreq>
       <priority>0.90</priority>
+   </url>
+   <url>
+      <loc>https://mijdigital.my/articles/web-application-development-malaysia-2026-scaling-guide</loc>
+      <lastmod>2026-12-27</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.85</priority>
    </url>
    <url>
       <loc>https://mijdigital.my/articles/corporate-website-design-malaysia-2026-lead-generation-guide</loc>
