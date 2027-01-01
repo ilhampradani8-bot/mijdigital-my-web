@@ -151,9 +151,15 @@
    <!-- AUTO-ARTICLES-START -->
    <url>
       <loc>https://mijdigital.my/articles</loc>
-      <lastmod>2026-12-31</lastmod>
+      <lastmod>2027-01-01</lastmod>
       <changefreq>daily</changefreq>
       <priority>0.90</priority>
+   </url>
+   <url>
+      <loc>https://mijdigital.my/articles/lhdn-myinvois-api-integration-custom-systems-2027-guide</loc>
+      <lastmod>2027-01-01</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.85</priority>
    </url>
    <url>
       <loc>https://mijdigital.my/articles/lead-follow-up-automation-malaysia-2026-guide</loc>
